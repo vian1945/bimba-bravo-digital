@@ -1,0 +1,647 @@
+/* ==========================================================================
+   BIMBA BRAVO Digital - Official Design System & Theme Stylesheet
+   Based on BIMBA BRAVO Brand Palette & Figma UI/UX Specifications
+   ========================================================================== */
+
+:root {
+  /* Brand Main Colours */
+  --bb-orange: #FF8A00;
+  --bb-orange-hover: #E67A00;
+  --bb-orange-active: #CC6D00;
+  --bb-blue: #0096C7;
+  --bb-blue-hover: #0077A8;
+  --bb-blue-active: #005F87;
+
+  /* Brand Secondary Colours */
+  --bb-light-blue: #E6F4FB;
+  --bb-light-orange: #FFF4E6;
+  --bb-extra-light: #F8FBFF;
+
+  /* Accent Colours */
+  --bb-yellow: #FFC857;
+  --bb-yellow-hover: #E6B245;
+  --bb-dark-blue: #0077A8;
+  --bb-navy-dark: #004D70;
+
+  /* Neutral Colours */
+  --bb-text-primary: #333333;
+  --bb-text-secondary: #666666;
+  --bb-text-muted: #888888;
+  --bb-border: #E0E0E0;
+  --bb-border-subtle: #ECEFF1;
+
+  /* Backgrounds */
+  --bb-bg-main: #F5FAFF;
+  --bb-bg-alt: #FFF9F2;
+  --bb-bg-white: #FFFFFF;
+
+  /* Gradients */
+  --bb-gradient-brand: linear-gradient(135deg, #FF8A00 0%, #0096C7 100%);
+  --bb-gradient-blue: linear-gradient(135deg, #0096C7 0%, #0077A8 100%);
+  --bb-gradient-hero: linear-gradient(180deg, #F5FAFF 0%, #E6F4FB 100%);
+  --bb-gradient-warm: linear-gradient(180deg, #FFFFFF 0%, #FFF9F2 100%);
+
+  /* Shadows */
+  --bb-shadow-xs: 0 1px 3px rgba(0, 0, 0, 0.05);
+  --bb-shadow-sm: 0 4px 12px rgba(0, 119, 168, 0.05);
+  --bb-shadow-md: 0 8px 24px -4px rgba(0, 119, 168, 0.10);
+  --bb-shadow-lg: 0 16px 36px -8px rgba(0, 119, 168, 0.14);
+  --bb-shadow-orange: 0 8px 20px -4px rgba(255, 138, 0, 0.35);
+  --bb-shadow-blue: 0 8px 20px -4px rgba(0, 150, 199, 0.30);
+
+  /* Radius */
+  --bb-radius-sm: 8px;
+  --bb-radius-md: 12px;
+  --bb-radius-lg: 18px;
+  --bb-radius-xl: 26px;
+  --bb-radius-pill: 9999px;
+
+  /* Transitions */
+  --bb-transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Base Typography & Defaults */
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: var(--bb-text-primary);
+  background-color: var(--bb-bg-main);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--bb-text-primary);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+p {
+  color: var(--bb-text-secondary);
+}
+
+/* ==========================================================================
+   Bootstrap Global Palette Overrides
+   ========================================================================== */
+.btn-primary {
+  background-color: var(--bb-orange) !important;
+  border-color: var(--bb-orange) !important;
+  color: #FFFFFF !important;
+  font-weight: 700;
+  border-radius: var(--bb-radius-md);
+  transition: var(--bb-transition);
+  box-shadow: 0 2px 8px rgba(255, 138, 0, 0.2);
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+  background-color: var(--bb-orange-hover) !important;
+  border-color: var(--bb-orange-hover) !important;
+  transform: translateY(-1.5px);
+  box-shadow: var(--bb-shadow-orange) !important;
+}
+
+.btn-primary:active {
+  background-color: var(--bb-orange-active) !important;
+  transform: translateY(0);
+}
+
+.btn-outline-primary {
+  color: var(--bb-blue) !important;
+  border-color: var(--bb-blue) !important;
+  border-radius: var(--bb-radius-md);
+  font-weight: 600;
+  transition: var(--bb-transition);
+}
+
+.btn-outline-primary:hover,
+.btn-outline-primary:focus {
+  background-color: var(--bb-blue) !important;
+  border-color: var(--bb-blue) !important;
+  color: #FFFFFF !important;
+  transform: translateY(-1.5px);
+  box-shadow: var(--bb-shadow-blue);
+}
+
+.text-primary {
+  color: var(--bb-blue) !important;
+}
+
+.bg-primary {
+  background-color: var(--bb-blue) !important;
+}
+
+.badge.bg-primary {
+  background-color: var(--bb-blue) !important;
+  color: #FFFFFF !important;
+}
+
+.badge.bg-warning {
+  background-color: var(--bb-yellow) !important;
+  color: #333333 !important;
+}
+
+.border-primary {
+  border-color: var(--bb-blue) !important;
+}
+
+/* ==========================================================================
+   BIMBA Dedicated Custom Buttons
+   ========================================================================== */
+
+/* Button Primary: Energetic Orange #FF8A00 for Main CTA */
+.btn-bimba-primary,
+.btn-primary-orange {
+  background-color: var(--bb-orange) !important;
+  border-color: var(--bb-orange) !important;
+  color: #FFFFFF !important;
+  font-weight: 700;
+  border-radius: var(--bb-radius-md);
+  padding: 10px 22px;
+  transition: var(--bb-transition);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 4px 14px rgba(255, 138, 0, 0.25);
+  text-decoration: none;
+}
+
+.btn-bimba-primary:hover,
+.btn-primary-orange:hover {
+  background-color: var(--bb-orange-hover) !important;
+  border-color: var(--bb-orange-hover) !important;
+  transform: translateY(-2px);
+  box-shadow: var(--bb-shadow-orange);
+}
+
+.btn-bimba-primary:active,
+.btn-primary-orange:active {
+  background-color: var(--bb-orange-active) !important;
+  transform: translateY(0);
+}
+
+/* Button Secondary: Trustworthy Blue #0096C7 */
+.btn-bimba-secondary,
+.btn-secondary-blue {
+  background-color: var(--bb-blue) !important;
+  border-color: var(--bb-blue) !important;
+  color: #FFFFFF !important;
+  font-weight: 600;
+  border-radius: var(--bb-radius-md);
+  padding: 10px 22px;
+  transition: var(--bb-transition);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 4px 14px rgba(0, 150, 199, 0.22);
+  text-decoration: none;
+}
+
+.btn-bimba-secondary:hover,
+.btn-secondary-blue:hover {
+  background-color: var(--bb-dark-blue) !important;
+  border-color: var(--bb-dark-blue) !important;
+  transform: translateY(-2px);
+  box-shadow: var(--bb-shadow-blue);
+}
+
+.btn-bimba-secondary:active,
+.btn-secondary-blue:active {
+  background-color: var(--bb-blue-active) !important;
+  transform: translateY(0);
+}
+
+/* Outline Buttons */
+.btn-bimba-outline-orange {
+  background-color: transparent !important;
+  border: 2px solid var(--bb-orange) !important;
+  color: var(--bb-orange) !important;
+  font-weight: 700;
+  border-radius: var(--bb-radius-md);
+  padding: 8px 20px;
+  transition: var(--bb-transition);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-decoration: none;
+}
+
+.btn-bimba-outline-orange:hover {
+  background-color: var(--bb-orange) !important;
+  color: #FFFFFF !important;
+  transform: translateY(-2px);
+  box-shadow: var(--bb-shadow-orange);
+}
+
+.btn-bimba-outline-blue {
+  background-color: transparent !important;
+  border: 2px solid var(--bb-blue) !important;
+  color: var(--bb-blue) !important;
+  font-weight: 600;
+  border-radius: var(--bb-radius-md);
+  padding: 8px 20px;
+  transition: var(--bb-transition);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-decoration: none;
+}
+
+.btn-bimba-outline-blue:hover {
+  background-color: var(--bb-blue) !important;
+  color: #FFFFFF !important;
+  transform: translateY(-2px);
+  box-shadow: var(--bb-shadow-blue);
+}
+
+/* Soft / Light Pill Buttons */
+.btn-bimba-soft-blue {
+  background-color: var(--bb-light-blue) !important;
+  border: 1px solid rgba(0, 150, 199, 0.25) !important;
+  color: var(--bb-dark-blue) !important;
+  font-weight: 600;
+  border-radius: var(--bb-radius-md);
+  padding: 7px 16px;
+  transition: var(--bb-transition);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+}
+
+.btn-bimba-soft-blue:hover {
+  background-color: var(--bb-blue) !important;
+  color: #FFFFFF !important;
+  transform: translateY(-1px);
+}
+
+.btn-bimba-soft-orange {
+  background-color: var(--bb-light-orange) !important;
+  border: 1px solid rgba(255, 138, 0, 0.25) !important;
+  color: var(--bb-orange) !important;
+  font-weight: 700;
+  border-radius: var(--bb-radius-md);
+  padding: 7px 16px;
+  transition: var(--bb-transition);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+}
+
+.btn-bimba-soft-orange:hover {
+  background-color: var(--bb-orange) !important;
+  color: #FFFFFF !important;
+  transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   Cards & Containers
+   ========================================================================== */
+.bimba-card,
+.bb-card {
+  background-color: #FFFFFF;
+  border: 1px solid var(--bb-border);
+  border-radius: var(--bb-radius-lg);
+  box-shadow: var(--bb-shadow-sm);
+  transition: var(--bb-transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.bimba-card:hover,
+.bb-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--bb-shadow-md);
+  border-color: rgba(0, 150, 199, 0.35);
+}
+
+.bimba-card-highlight {
+  background-color: var(--bb-light-orange);
+  border: 1.5px solid rgba(255, 138, 0, 0.25);
+}
+
+.bimba-card-blue {
+  background-color: var(--bb-light-blue);
+  border: 1.5px solid rgba(0, 150, 199, 0.25);
+}
+
+/* ==========================================================================
+   Badges & Tags
+   ========================================================================== */
+.badge-bimba-orange {
+  background-color: var(--bb-light-orange);
+  color: var(--bb-orange);
+  border: 1px solid rgba(255, 138, 0, 0.3);
+  font-weight: 700;
+  border-radius: var(--bb-radius-pill);
+  padding: 5px 14px;
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.8rem;
+  letter-spacing: 0.3px;
+}
+
+.badge-bimba-blue {
+  background-color: var(--bb-light-blue);
+  color: var(--bb-dark-blue);
+  border: 1px solid rgba(0, 150, 199, 0.3);
+  font-weight: 600;
+  border-radius: var(--bb-radius-pill);
+  padding: 5px 14px;
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.8rem;
+  letter-spacing: 0.3px;
+}
+
+.badge-bimba-yellow {
+  background-color: #FFF9E6;
+  color: #B45309;
+  border: 1px solid rgba(255, 200, 87, 0.5);
+  font-weight: 700;
+  border-radius: var(--bb-radius-pill);
+  padding: 5px 14px;
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.8rem;
+  letter-spacing: 0.3px;
+}
+
+/* ==========================================================================
+   Form Controls
+   ========================================================================== */
+.form-control,
+.form-select {
+  border: 1.5px solid var(--bb-border);
+  border-radius: var(--bb-radius-md);
+  padding: 10px 15px;
+  color: var(--bb-text-primary);
+  background-color: #FFFFFF;
+  transition: var(--bb-transition);
+  font-size: 0.95rem;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--bb-blue);
+  box-shadow: 0 0 0 3.5px rgba(0, 150, 199, 0.16);
+  outline: none;
+}
+
+.form-label {
+  font-weight: 600;
+  color: var(--bb-text-primary);
+  margin-bottom: 6px;
+  font-size: 0.92rem;
+}
+
+/* ==========================================================================
+   Navbar BIMBA Styling
+   ========================================================================== */
+.navbar-bimba {
+  background-color: #FFFFFF;
+  border-bottom: 1px solid var(--bb-border);
+  box-shadow: 0 2px 14px rgba(0, 119, 168, 0.04);
+  padding: 12px 0;
+  transition: var(--bb-transition);
+}
+
+.navbar-bimba .nav-link {
+  font-weight: 600;
+  color: var(--bb-text-secondary);
+  padding: 8px 16px;
+  border-radius: var(--bb-radius-sm);
+  transition: var(--bb-transition);
+}
+
+.navbar-bimba .nav-link:hover {
+  color: var(--bb-blue);
+  background-color: var(--bb-light-blue);
+}
+
+.navbar-bimba .nav-link.active {
+  color: var(--bb-blue);
+  background-color: var(--bb-light-blue);
+  font-weight: 700;
+}
+
+/* Top Notification / Info Bar */
+.top-info-bar {
+  background-color: var(--bb-dark-blue);
+  color: #FFFFFF;
+  font-size: 0.85rem;
+  padding: 7px 0;
+}
+
+.top-info-bar a {
+  color: #FFFFFF;
+  text-decoration: none;
+}
+
+.top-info-bar a:hover {
+  color: var(--bb-yellow);
+}
+
+/* ==========================================================================
+   Footer BIMBA Styling (Figma match: Deep Blue)
+   ========================================================================== */
+.footer-bimba {
+  background-color: var(--bb-dark-blue);
+  color: #FFFFFF;
+  position: relative;
+  overflow: hidden;
+}
+
+.footer-bimba h5,
+.footer-bimba h6 {
+  color: #FFFFFF;
+  font-weight: 700;
+}
+
+.footer-bimba a {
+  color: rgba(255, 255, 255, 0.82);
+  text-decoration: none;
+  transition: var(--bb-transition);
+}
+
+.footer-bimba a:hover {
+  color: var(--bb-yellow);
+  padding-left: 4px;
+}
+
+.footer-bimba .footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* ==========================================================================
+   Stat Cards & Widgets
+   ========================================================================== */
+.stat-card {
+  background-color: #FFFFFF;
+  border: 1px solid var(--bb-border);
+  border-radius: var(--bb-radius-lg);
+  padding: 22px;
+  box-shadow: var(--bb-shadow-sm);
+  transition: var(--bb-transition);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--bb-shadow-md);
+}
+
+.stat-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: var(--bb-radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+}
+
+.stat-icon.orange {
+  background-color: var(--bb-light-orange);
+  color: var(--bb-orange);
+}
+
+.stat-icon.blue {
+  background-color: var(--bb-light-blue);
+  color: var(--bb-blue);
+}
+
+.stat-icon.yellow {
+  background-color: #FFF9E6;
+  color: #b45309;
+}
+
+/* Table Headings */
+.table thead th {
+  font-weight: 600;
+  color: var(--bb-text-primary);
+  border-bottom: 1.5px solid var(--bb-border);
+}
+
+.table-hover tbody tr:hover {
+  background-color: var(--bb-extra-light);
+}
+
+/* ==========================================================================
+   Floating WhatsApp Button
+   ========================================================================== */
+.btn-whatsapp-float {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background-color: #25D366;
+  color: #FFFFFF;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  box-shadow: 0 8px 24px rgba(37, 211, 102, 0.4);
+  z-index: 1030;
+  transition: var(--bb-transition);
+  text-decoration: none;
+}
+
+.btn-whatsapp-float:hover {
+  background-color: #20BA5A;
+  color: #FFFFFF;
+  transform: scale(1.08) translateY(-2px);
+  box-shadow: 0 12px 28px rgba(37, 211, 102, 0.5);
+}
+
+/* ==========================================================================
+   Sidebar & Offcanvas Navigation Styles
+   ========================================================================== */
+.nav-link-side {
+  color: var(--bb-text-primary);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  padding: 10px 14px;
+  border-radius: var(--bb-radius-md);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: var(--bb-transition);
+}
+
+.nav-link-side:hover {
+  background-color: var(--bb-light-blue);
+  color: var(--bb-blue);
+  transform: translateX(4px);
+}
+
+.nav-link-side.active {
+  background-color: var(--bb-light-orange);
+  color: var(--bb-orange);
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   Accordion BIMBA BRAVO (FAQ)
+   ========================================================================== */
+.accordion-bimba .accordion-item {
+  border: 1.5px solid var(--bb-border);
+  border-radius: var(--bb-radius-lg) !important;
+  margin-bottom: 14px;
+  overflow: hidden;
+  box-shadow: var(--bb-shadow-xs);
+  transition: var(--bb-transition);
+}
+
+.accordion-bimba .accordion-item:hover {
+  border-color: var(--bb-blue);
+  box-shadow: var(--bb-shadow-sm);
+}
+
+.accordion-bimba .accordion-button {
+  font-weight: 700;
+  color: var(--bb-text-primary);
+  background-color: #FFFFFF;
+  padding: 18px 22px;
+  font-size: 0.98rem;
+  box-shadow: none !important;
+}
+
+.accordion-bimba .accordion-button:not(.collapsed) {
+  color: var(--bb-dark-blue);
+  background-color: var(--bb-light-blue);
+}
+
+.accordion-bimba .accordion-button::after {
+  background-size: 1.1rem;
+}
+
+.accordion-bimba .accordion-body {
+  padding: 20px 24px;
+  color: var(--bb-text-secondary);
+  line-height: 1.75;
+  font-size: 0.93rem;
+  background-color: #FFFFFF;
+  border-top: 1px solid var(--bb-border-subtle);
+}
+
+/* ==========================================================================
+   Reduced Motion
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 90" fill="none">
+  <!-- House Roof & Window (Orange #FF8A00) -->
+  <g id="roof-and-window">
+    <path d="M12 42 L52 10 L92 42" stroke="#FF8A00" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="42" y="24" width="9" height="9" rx="1.5" fill="#FFC857"/>
+    <rect x="53" y="24" width="9" height="9" rx="1.5" fill="#FFC857"/>
+    <rect x="42" y="35" width="9" height="9" rx="1.5" fill="#FFC857"/>
+    <rect x="53" y="35" width="9" height="9" rx="1.5" fill="#FFC857"/>
+  </g>
+
+  <!-- Reading Children Silhouettes & Open Book (White / Light Blue) -->
+  <g id="reading-children-and-book">
+    <circle cx="36" cy="46" r="6.5" fill="#E6F4FB"/>
+    <path d="M28 62 C28 54 35 53 40 54 C40 58 37 62 31 63 Z" fill="#E6F4FB"/>
+    <circle cx="68" cy="46" r="6.5" fill="#E6F4FB"/>
+    <path d="M76 62 C76 54 69 53 64 54 C64 58 67 62 73 63 Z" fill="#E6F4FB"/>
+    <path d="M46 54 L52 57 L58 54 L58 61 L52 63 L46 61 Z" fill="#E6F4FB"/>
+
+    <path d="M16 54 C28 68 44 72 52 74 C60 72 76 68 88 54" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M22 61 C32 74 46 78 52 82 C58 78 72 74 82 61" stroke="#E6F4FB" stroke-width="4" stroke-linecap="round"/>
+    <line x1="52" y1="74" x2="52" y2="82" stroke="#E6F4FB" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <!-- Brand Typography -->
+  <g id="brand-text">
+    <text x="112" y="48" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif" font-weight="900" font-size="44" fill="#FFFFFF" letter-spacing="1">BIMBA</text>
+    <text x="114" y="76" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif" font-weight="800" font-size="21" fill="#FF8A00" letter-spacing="8.5">BRAVO</text>
+    <circle cx="236" cy="69" r="3.2" fill="#FF8A00"/>
+  </g>
+</svg>

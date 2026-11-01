@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presentasi BIMBA BRAVO Digital - Slide Deck</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+        :root {
+            --bb-orange: #FF8A00;
+            --bb-blue: #0096C7;
+            --bb-dark-blue: #0077A8;
+            --bb-navy-dark: #004D70;
+            --bb-yellow: #FFC857;
+            --bb-light-blue: #E6F4FB;
+            --bb-light-orange: #FFF4E6;
+            --bb-extra-light: #F8FBFF;
+            --bb-text-primary: #1E293B;
+            --bb-text-secondary: #475569;
+            --bb-text-muted: #64748B;
+            --bb-border: #E2E8F0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #0f172a;
+            color: var(--bb-text-primary);
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            flex-direction: column;
+            user-select: none;
+        }
+
+        /* Top Presentation Bar */
+        .pres-header {
+            height: 54px;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+            color: #fff;
+            z-index: 50;
+            flex-shrink: 0;
+        }
+
+        .pres-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.95rem;
+            font-weight: 700;
+        }
+
+        .pres-brand .badge-tag {
+            background: linear-gradient(135deg, var(--bb-orange), #ff6b00);
+            color: #fff;
+            font-size: 0.7rem;
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+        }
+
+        .pres-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .pres-btn {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #fff;
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .pres-btn:hover {
+            background: rgba(255, 255, 255, 0.18);
+            border-color: rgba(255, 255, 255, 0.3);
+            transform: translateY(-1px);
+        }
+
+        .pres-btn.active {
+            background: var(--bb-orange);
+            border-color: var(--bb-orange);
+            color: #fff;
+        }
+
+        /* Slide Stage Container */
+        .stage-wrapper {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            position: relative;
+            background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%);
+            overflow: hidden;
+        }
+
+        /* 16:9 Presentation Slide Canvas */
+        .slide-canvas {
+            width: 100%;
+            max-width: 1280px;
+            aspect-ratio: 16 / 9;
+            background: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .slide-page {
+            display: none;
+            width: 100%;
+            height: 100%;
+            padding: 48px 56px;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            background-size: cover;
+            background-position: center;
+            animation: fadeIn 0.35s ease;
+        }
+
+        .slide-page.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.99); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* Slide Components */
+        .slide-header {
+            margin-bottom: 24px;
+        }
+
+        .slide-kicker {
+            font-size: 0.85rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--bb-orange);
+            margin-bottom: 6px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .slide-title {
+            font-size: 2.25rem;
+            font-weight: 800;
+            color: var(--bb-navy-dark);
+            line-height: 1.2;
+            letter-spacing: -0.5px;
+        }
+
+        .slide-subtitle {
+            font-size: 1.05rem;
+            color: var(--bb-text-secondary);
+            margin-top: 6px;
+            line-height: 1.5;
+        }
+
+        .slide-body {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .slide-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 18px;
+            border-top: 1px solid var(--bb-border);
+            font-size: 0.8rem;
+            color: var(--bb-text-muted);
+            margin-top: 20px;
+        }
+
+        /* Grids & Cards in Slides */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+
+        .card-feature {
+            background: var(--bb-extra-light);
+            border: 1.5px solid var(--bb-border);
+            border-radius: 14px;
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            transition: all 0.2s ease;
+        }
+
+        .card-feature:hover {
+            border-color: var(--bb-blue);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 150, 199, 0.08);
+        }
+
+        .card-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            color: #fff;
+            margin-bottom: 4px;
+        }
+
+        .bg-icon-orange { background: linear-gradient(135deg, var(--bb-orange), #ff6b00); }
+        .bg-icon-blue { background: linear-gradient(135deg, var(--bb-blue), var(--bb-dark-blue)); }
+        .bg-icon-navy { background: linear-gradient(135deg, var(--bb-navy-dark), #002b3f); }
+        .bg-icon-yellow { background: linear-gradient(135deg, var(--bb-yellow), #e6b245); color: #5a3d00; }
+        .bg-icon-green { background: linear-gradient(135deg, #10B981, #059669); }
+
+        .card-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--bb-navy-dark);
+        }
+
+        .card-desc {
+            font-size: 0.9rem;
+            color: var(--bb-text-secondary);
+            line-height: 1.5;
+        }
+
+        .pill-badge {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 20px;
+            text-transform: uppercase;
+            width: fit-content;
+        }
+
+        .pill-orange { background: var(--bb-light-orange); color: var(--bb-orange); border: 1px solid rgba(255, 138, 0, 0.3); }
+        .pill-blue { background: var(--bb-light-blue); color: var(--bb-dark-blue); border: 1px solid rgba(0, 150, 199, 0.3); }
+
+        /* Slide 1 Hero Theme */
+        .hero-slide {
+            background: linear-gradient(135deg, #004D70 0%, #0077A8 60%, #0096C7 100%);
+            color: #ffffff;
+            justify-content: center;
+            text-align: center;
+            padding: 60px 80px;
+        }
+
+        .hero-logo-box {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            padding: 10px 24px;
+            border-radius: 50px;
+            margin-bottom: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+
+        .hero-title {
+            font-size: 3.4rem;
+            font-weight: 900;
+            color: #ffffff;
+            line-height: 1.15;
+            letter-spacing: -1px;
+            margin-bottom: 18px;
+        }
+
+        .hero-title span {
+            color: var(--bb-yellow);
+        }
+
+        .hero-desc {
+            font-size: 1.25rem;
+            color: rgba(255, 255, 255, 0.88);
+            max-width: 820px;
+            margin: 0 auto 36px;
+            line-height: 1.6;
+        }
+
+        .hero-meta {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 24px;
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.75);
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            padding-top: 24px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Speaker Notes Panel */
+        .notes-drawer {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: #ffffff;
+            border-top: 3px solid var(--bb-orange);
+            box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.25);
+            padding: 20px 32px;
+            max-height: 220px;
+            overflow-y: auto;
+            transform: translateY(100%);
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            z-index: 100;
+        }
+
+        .notes-drawer.open {
+            transform: translateY(0);
+        }
+
+        .notes-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .notes-title {
+            font-size: 0.85rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--bb-orange);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .notes-text {
+            font-size: 0.92rem;
+            color: var(--bb-text-primary);
+            line-height: 1.6;
+        }
+
+        /* Floating Nav Arrows */
+        .nav-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            z-index: 40;
+        }
+
+        .nav-arrow:hover {
+            background: var(--bb-orange);
+            border-color: var(--bb-orange);
+            transform: translateY(-50%) scale(1.08);
+        }
+
+        .nav-prev { left: 24px; }
+        .nav-next { right: 24px; }
+
+        /* Thumbnails Modal / Overview */
+        .overview-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.88);
+            backdrop-filter: blur(8px);
+            z-index: 200;
+            display: none;
+            flex-direction: column;
+            padding: 30px;
+        }
+
+        .overview-overlay.open {
+            display: flex;
+        }
+
+        .overview-grid {
+            flex: 1;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            overflow-y: auto;
+            padding: 20px 0;
+        }
+
+        .thumb-card {
+            background: #ffffff;
+            border-radius: 10px;
+            padding: 16px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.2s ease;
+        }
+
+        .thumb-card:hover {
+            border-color: var(--bb-orange);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .thumb-card.active {
+            border-color: var(--bb-blue);
+            background: var(--bb-light-blue);
+        }
+
+        /* Print Mode */
+        @media print {
+            body {
+                background: #ffffff;
+                overflow: visible;
+                height: auto;
+            }
+            .pres-header, .nav-arrow, .notes-drawer, .overview-overlay {
+                display: none !important;
+            }
+            .stage-wrapper {
+                padding: 0;
+                background: none;
+            }
+            .slide-canvas {
+                max-width: none;
+                box-shadow: none;
+                border-radius: 0;
+            }
+            .slide-page {
+                display: flex !important;
+                page-break-after: always;
+                height: 100vh;
+                aspect-ratio: 16 / 9;
+                padding: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Presentation Header Bar -->
+    <header class="pres-header">
+        <div class="pres-brand">
+            <span class="badge-tag">BIMBA BRAVO</span>
+            <span>Presentation Deck</span>
+            <span style="opacity: 0.3;">|</span>
+            <span style="font-weight: 500; font-size: 0.85rem; color: #94a3b8;" id="slideTitleBar">Slide 1 dari 12</span>
+        </div>
+
+        <div class="pres-controls">
+            <button class="pres-btn" onclick="toggleOverview()" title="Lihat Semua Slide (Grid)">
+                <i class="bi bi-grid-3x3-gap-fill"></i> Grid Slide
+            </button>
+            <button class="pres-btn" id="btnNotes" onclick="toggleNotes()" title="Buka Catatan Pembicara / Speaker Notes">
+                <i class="bi bi-chat-quote-fill"></i> Speaker Notes
+            </button>
+            <button class="pres-btn" onclick="window.print()" title="Simpan sebagai PDF (Ctrl + P)">
+                <i class="bi bi-file-earmark-pdf-fill"></i> Cetak / PDF
+            </button>
+            <button class="pres-btn" onclick="toggleFullscreen()" title="Layar Penuh (F11)">
+                <i class="bi bi-arrows-fullscreen"></i> Fullscreen
+            </button>
+            <a href="http://127.0.0.1:8000" target="_blank" class="pres-btn" style="background: var(--bb-orange); border-color: var(--bb-orange);" title="Buka Website">
+                <i class="bi bi-box-arrow-up-right"></i> Buka Web Live
+            </a>
+        </div>
+    </header>
+
+    <!-- Stage Area -->
+    <main class="stage-wrapper">
+        <button class="nav-arrow nav-prev" onclick="prevSlide()" title="Slide Sebelumnya (Panah Kiri)"><i class="bi bi-chevron-left"></i></button>
+        <button class="nav-arrow nav-next" onclick="nextSlide()" title="Slide Berikutnya (Panah Kanan / Spasi)"><i class="bi bi-chevron-right"></i></button>
+
+        <!-- 16:9 Slide Canvas -->
+        <div class="slide-canvas">
+
+            <!-- SLIDE 1: COVER -->
+            <div class="slide-page hero-slide active" data-title="Judul & Identitas">
+                <div>
+                    <div class="hero-logo-box">
+                        <i class="bi bi-mortarboard-fill text-warning fs-5"></i>
+                        <span class="fw-bold tracking-wide" style="font-size: 0.95rem; letter-spacing: 1px;">SISTEM BIMBINGAN BELAJAR DIGITAL</span>
+                    </div>
+                    <h1 class="hero-title">
+                        BIMBA BRAVO <span>DIGITAL</span>
+                    </h1>
+                    <p class="hero-desc">
+                        Transformasi Ekosistem Digital Lembaga Bimbingan Belajar Anak (Calistung & SD) Terintegrasi: Website Interaktif, Portal Keluarga, Pemantauan E-Rapor, dan Pembayaran QRIS Dinamis.
+                    </p>
+                </div>
+                <div class="hero-meta">
+                    <span><i class="bi bi-code-slash text-warning me-1"></i> Laravel 12 + Bootstrap 5.3</span>
+                    <span>•</span>
+                    <span><i class="bi bi-shield-check text-warning me-1"></i> Multi-Role RBAC</span>
+                    <span>•</span>
+                    <span><i class="bi bi-qr-code text-warning me-1"></i> QRIS Midtrans</span>
+                </div>
+            </div>
+
+            <!-- SLIDE 2: MASALAH / LATAR BELAKANG -->
+            <div class="slide-page" data-title="Latar Belakang & Masalah">
+                <div class="slide-header">
+                    <div class="slide-kicker"><i class="bi bi-exclamation-triangle-fill"></i> Latar Belakang & Urgensi</div>
+                    <h2 class="slide-title">Tantangan Operasional Bimbel Konvensional</h2>
+                    <p class="slide-subtitle">Kendala utama yang dihadapi pengelola bimbingan belajar anak dan para orang tua murid saat ini.</p>
+                </div>
+                <div class="slide-body">
+                    <div class="grid-4">
+                        <div class="card-feature">
+                            <div class="card-icon bg-icon-orange"><i class="bi bi-journal-x"></i></div>
+                            <span class="pill-badge pill-orange">Pencatatan Fisik</span>
+                            <div class="card-title">Buku Penghubung Manual</div>
+                            <div class="card-desc">Buku presensi dan evaluasi kertas rawan sobek, tertinggal di rumah, atau hilang saat dibawa anak.</div>
+                        </div>
+                        <div class="card-feature">
+                            <div class="card-icon bg-icon-blue"><i class="bi bi-eye-slash-fill"></i></div>
+                            <span class="pill-badge pill-blue">Monitoring Minim</span>
+                            <div class="card-title">Orang Tua Sulit Memantau</div>
+                            <div class="card-desc">Orang tua sibuk bekerja sehingga sulit mengetahui secara pasti tahapan penguasaan membaca & berhitung buah hati.</div>
+                        </div>
+                        <div class="card-feature">
+                            <div class="card-icon bg-icon-navy"><i class="bi bi-receipt-cutoff"></i></div>
+                            <span class="pill-badge pill-orange">Finansial Lambat</span>
+                            <div class="card-title">Rekap SPP Manual</div>
+                            <div class="card-desc">Verifikasi transfer manual melalui WhatsApp merepotkan admin dan rentan terjadi selisih pencatatan kas bimbel.</div>
+                        </div>
+                        <div class="card-feature">
+                            <div class="card-icon bg-icon-yellow"><i class="bi bi-globe2"></i></div>
+                            <span class="pill-badge pill-blue">Informasi Tersebar</span>
+                            <div class="card-title">Pendaftaran Belum Online</div>
+                            <div class="card-desc">Calon wali murid harus datang ke lokasi hanya untuk mengisi formulir pendaftaran fisik dan melihat brosur biaya.</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="slide-footer">
+                    <span>BIMBA BRAVO Digital • Analisis Masalah</span>
+                    <span>Slide 2 / 12</span>
+                </div>
+            </div>
+
+            <!-- SLIDE 3: SOLUSI SISTEM -->
+            <div class="slide-page" data-title="Solusi Terpadu">
+                <div class="slide-header">
+                    <div class="slide-kicker"><i class="bi bi-stars"></i> Solusi Terpadu</div>
+                    <h2 class="slide-title">Ekosistem Digital BIMBA BRAVO</h2>
+                    <p class="slide-subtitle">Satu platform terintegrasi yang menghubungkan Manajemen Lembaga, Tutor, dan Orang Tua Siswa.</p>
+                </div>
+                <div class="slide-body">
+                    <div class="grid-3">
+                        <div class="card-feature" style="background: #ffffff; border-color: var(--bb-blue);">
+                            <div class="card-icon bg-icon-blue"><i class="bi bi-laptop"></i></div>
+                            <div class="card-title">1. Website Publik Responsif</div>
+                            <div class="card-desc">Etalase digital bimbel modern: katalog program, silabus modul, galeri kegiatan siswa, FAQ interaktif, serta pendaftaran siswa baru secara online.</div>
+                        </div>
+                        <div class="card-feature" style="background: #ffffff; border-color: var(--bb-orange);">
+                            <div class="card-icon bg-icon-orange"><i class="bi bi-people-fill"></i></div>
+                            <div class="card-title">2. Portal Khusus Keluarga</div>
+                            <div class="card-desc">Akses eksklusif orang tua: pemantauan presensi harian, grafik milestone nilai, cetak E-Rapor digital, sertifikat piagam, dan riwayat tagihan SPP.</div>
+                        </div>
+                        <div class="card-feature" style="background: #ffffff; border-color: var(--bb-navy-dark);">
+                            <div class="card-icon bg-icon-navy"><i class="bi bi-qr-code-scan"></i></div>
+                            <div class="card-title">3. Otomatisasi Administrasi</div>
+                            <div class="card-desc">Integrasi pembayaran digital instan via QRIS Dinamis Midtrans, manajemen kelas kecil (6-8 anak), dan sinkronisasi data tutor pembimbing.</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="slide-footer">
+                    <span>BIMBA BRAVO Digital • Solusi Terpadu</span>
+                    <span>Slide 3 / 12</span>
+                </div>
+            </div>
+
+            <!-- SLIDE 4: METODE & KARAKTERISTIK BELAJAR -->
+            <div class="slide-page" data-title="Karakteristik Belajar">
+                <div class="slide-header">
+                    <div class="slide-kicker"><i class="bi bi-book-half"></i> Karakteristik Bimbingan</div>
+                    <h2 class="slide-title">Konsep Belajar Ramah Anak & Kelas Kecil</h2>
+                    <p class="slide-subtitle">Pendekatan pedagogis yang membedakan BIMBA BRAVO dari bimbingan belajar konvensional lainnya.</p>
+                </div>
+                <div class="slide-body">
+                    <div class="grid-3">
+                        <div class="card-feature">
+                            <div class="card-icon bg-icon-orange"><i class="bi bi-person-hearts"></i></div>
+                            <span class="pill-badge pill-orange">Rasio 1 : 6 - 8</span>
+                            <div class="card-title">Sistem Kelas Kecil</div>
+                            <div class="card-desc">Kuota dibatasi maksimal 6–8 anak per sesi kelas. Tutor dapat memperhatikan detail genggaman pensil, pengucapan kata, dan karakter tiap siswa.</div>
+                        </div>
+                        <div class="card-feature">
+                            <div class="card-icon bg-icon-blue"><i class="bi bi-music-note-beamed"></i></div>
+                            <span class="pill-badge pill-blue">Metode Fonik Ceria</span>
+                            <div class="card-title">Belajar Tanpa Tekanan</div>
+                            <div class="card-desc">Membaca dan berhitung diajarkan melalui pendekatan bunyi (fonik), visual warna-warni, serta games motorik halus yang disukai anak PAUD/TK.</div>
+                        </div>
+                        <div class="card-feature">
+                            <div class="card-icon bg-icon-green"><i class="bi bi-bar-chart-steps"></i></div>
+                            <span class="pill-badge pill-blue">Kurikulum Terarah</span>
+                            <div class="card-title">Jalur Bertingkat Calistung & SD</div>
+                            <div class="card-desc">Dari Calistung Ceria Level 1-3, Tematik SD Kelas 1-3 (membantu adaptasi sekolah dasar), hingga Pendampingan Sukses SD Kelas 4-6.</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="slide-footer">
+                    <span>BIMBA BRAVO Digital • Pendekatan Edukasi</span>
+                    <span>Slide 4 / 12</span>
+                </div>
+            </div>
+
+            <!-- SLIDE 5: ARSITEKTUR HAK AKSES -->
+            <div class="slide-page" data-title="Hak Akses & Pengguna">
+                <div class="slide-header">
+                    <div class="slide-kicker"><i class="bi bi-shield-lock-fill"></i> Arsitektur Peran</div>
+                    <h2 class="slide-title">3 Aktor Utama Sistem (Multi-Role RBAC)</h2>
+                    <p class="slide-subtitle">Sistem keamanan berbasis peran menjamin integritas data dan hak akses yang terisolasi secara tepat.</p>
+                </div>
+                <div class="slide-body">
+                    <div class="grid-3">
+                        <div class="card-feature" style="border-top: 4px solid var(--bb-navy-dark);">
+                            <div class="d-flex align-items-center gap-2 mb-2">
+                                <span class="badge-tag" style="background: var(--bb-navy-dark);">ROLE 1</span>
+                                <span class="fw-bold fs-5">Administrator</span>
+                            </div>
+                            <ul style="padding-left: 20px; font-size: 0.88rem; color: var(--bb-text-secondary); line-height: 1.8;">
+                                <li>Verifikasi pendaftaran siswa baru & penempatan kelas</li>
+                                <li>Manajemen master data modul, tutor, dan jadwal</li>
+                                <li>Monitoring rekonsiliasi kas & tagihan pembayaran SPP</li>
+                                <li>Broadcast pengumuman lembaga ke seluruh wali murid</li>
+                            </ul>
+                        </div>
+                        <div class="card-feature" style="border-top: 4px solid var(--bb-blue);">
+                            <div class="d-flex align-items-center gap-2 mb-2">
+                                <span class="badge-tag" style="background: var(--bb-blue);">ROLE 2</span>
+                                <span class="fw-bold fs-5">Tutor Pembimbing</span>
+                            </div>
+                            <ul style="padding-left: 20px; font-size: 0.88rem; color: var(--bb-text-secondary); line-height: 1.8;">
+                                <li>Input absensi harian per sesi bimbingan</li>
+                                <li>Evaluasi nilai materi belajar harian & catatan perkembangan</li>
+                                <li>Upload materi pelajaran dan modul pendamping</li>
+                                <li>Penerbitan draft E-Rapor berkala siswa bimbingan</li>
+                            </ul>
+                        </div>
+                        <div class="card-feature" style="border-top: 4px solid var(--bb-orange);">
+                            <div class="d-flex align-items-center gap-2 mb-2">
+                                <span class="badge-tag" style="background: var(--bb-orange);">ROLE 3</span>
+                                <span class="fw-bold fs-5">Orang Tua / Wali</span>
+                            </div>
+                            <ul style="padding-left: 20px; font-size: 0.88rem; color: var(--bb-text-secondary); line-height: 1.8;">
+                                <li>Fitur Child Switcher (mudah pantau lebih dari 1 anak)</li>
+                                <li>Melihat histori presensi, izin sakit & pengajuan makeup class</li>
+                                <li>Unduh E-Rapor resmi & sertifikat piagam prestasi</li>
+                                <li>Pembayaran SPP instan via scan QRIS Midtrans</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="slide-footer">
+                    <span>BIMBA BRAVO Digital • Hak Akses & Peran</span>
+                    <span>Slide 5 / 12</span>
+                </div>
+            </div>
+
+            <!-- SLIDE 6: FITUR WEBSITE PUBLIK -->
+            <div class="slide-page" data-title="Website Publik">
+                <div class="slide-header">
+                    <div class="slide-kicker"><i class="bi bi-display"></i> Antarmuka Publik</div>
+                    <h2 class="slide-title">Website Publik Modern & Navigasi Cerdas</h2>
+                    <p class="slide-subtitle">Dirancang dengan palet warna ceria, profesional, dan struktur navigasi samping yang ramah pengguna.</p>
+                </div>
+                <div class="slide-body">
+                    <div class="grid-4">
+                        <div class="card-feature">
+                            <i class="bi bi-compass fs-2 text-primary"></i>
+                            <div class="card-title">Navigasi Bersih & Sidebar Drawer</div>
+                            <div class="card-desc">Header ringkas dengan menu laci samping (offcanvas) untuk kemudahan navigasi tanpa mengorbankan ruang layar.</div>
+                        </div>
+                        <div class="card-feature">
+                            <i class="bi bi-mortarboard fs-2 text-warning"></i>
+                            <div class="card-title">Katalog & Silabus Program</div>
+                            <div class="card-desc">Informasi lengkap biaya, jumlah pertemuan, fasilitas, dan deskripsi jenjang Calistung hingga SD.</div>
+                        </div>
+                        <div class="card-feature">
+                            <i class="bi bi-question-circle fs-2 text-info"></i>
+                            <div class="card-title">FAQ Interaktif</div>
+                            <div class="card-desc">Menjawab 6 keraguan utama orang tua terkait usia belajar, sistem kelas kecil, izin sakit, dan metode belajar.</div>
+                        </div>
+                        <div class="card-feature">
+                            <i class="bi bi-pencil-square fs-2 text-success"></i>
+                            <div class="card-title">Pendaftaran Online Terarah</div>
+                            <div class="card-desc">Formulir registrasi siswa baru digital yang cepat, validasi real-time, dan verifikasi status instan.</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="slide-footer">
+                    <span>BIMBA BRAVO Digital • Fitur Publik</span>
+                    <span>Slide 6 / 12</span>
+                </div>
+            </div>
+
+            <!-- SLIDE 7: PORTAL ORANG TUA -->
+            <div class="slide-page" data-title="Portal Orang Tua">
+                <div class="slide-header">
+                    <div class="slide-kicker"><i class="bi bi-heart-pulse-fill"></i> Pengalaman Pengguna</div>
+                    <h2 class="slide-title">Portal Orang Tua: Pemantauan Real-Time</h2>
+                    <p class="slide-subtitle">Membuka transparansi penuh bagi orang tua untuk mendampingi masa emas tumbuh kembang ananda.</p>
+                </div>
+                <div class="slide-body">
+                    <div class="grid-2">
+                        <div class="card-feature" style="background: #ffffff;">
+                            <div class="d-flex align-items-center gap-3 mb-2">
+                                <div class="card-icon bg-icon-blue"><i class="bi bi-person-badge"></i></div>
+                                <div>
+                                    <h4 class="mb-1 fw-bold text-dark">Quick Student Switcher</h4>
+                                    <small class="text-muted">Desain kompak untuk keluarga dengan lebih dari satu anak</small>
+                                </div>
+                            </div>
+                            <p class="card-desc">
+                                Orang tua tidak perlu logout untuk melihat progres anak lainnya. Cukup satu klik pada tombol switcher di topbar, data rapor, nilai, dan absensi akan otomatis menyesuaikan dengan anak yang dipilih.
+                            </p>
+                        </div>
+
+                        <div class="card-feature" style="background: #ffffff;">
+                            <div class="d-flex align-items-center gap-3 mb-2">
+                                <div class="card-icon bg-icon-orange"><i class="bi bi-calendar-check"></i></div>
+                                <div>
+                                    <h4 class="mb-1 fw-bold text-dark">Monitoring Presensi & Nilai</h4>
+                                    <small class="text-muted">Notifikasi kehadiran langsung dan grafik kompetensi</small>
+                                </div>
+                            </div>
+                            <p class="card-desc">
+                                Rekap persentase kehadiran lengkap (Hadir, Izin, Sakit, Alpa) dan status kelas pengganti (makeup class). Dilengkapi catatan perkembangan harian langsung dari tutor bimbingan.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="slide-footer">
+                    <span>BIMBA BRAVO Digital • Portal Orang Tua</span>
+                    <span>Slide 7 / 12</span>
+                </div>
+            </div>
+
+            <!-- SLIDE 8: E-RAPOR & PIAGAM -->
+            <div class="slide-page" data-title="E-Rapor & Piagam">
+                <div class="slide-header">
+                    <div class="slide-kicker"><i class="bi bi-award-fill"></i> Laporan Digital</div>
+                    <h2 class="slide-title">E-Rapor Terstandar & Piagam Prestasi</h2>
+                    <p class="slide-subtitle">Dokumentasi hasil evaluasi belajar terstruktur yang siap diunduh dan dicetak kapan saja.</p>
+                </div>
+                <div class="slide-body">
+                    <div class="grid-3">
+                        <div class="card-feature">
+                            <div class="card-icon bg-icon-navy"><i class="bi bi-file-earmark-text"></i></div>
+                            <div class="card-title">E-Rapor Digital Berkala</div>
+                            <div class="card-desc">Format rapor formal mencakup penilaian kognitif (fonik, dikte, logika hitung) serta aspek afektif (fokus, kemandirian, dan interaksi sosial anak).</div>
+                        </div>
+                        <div class="card-feature">
+                            <div class="card-icon bg-icon-yellow"><i class="bi bi-trophy-fill"></i></div>
+                            <div class="card-title">Piagam Prestasi Otomatis</div>
+                            <div class="card-desc">Penghargaan visual menarik saat anak berhasil menyelesaikan level modul belajar, memotivasi kepercayaan diri anak secara psikologis.</div>
+                        </div>
+                        <div class="card-feature">
+                            <div class="card-icon bg-icon-green"><i class="bi bi-cloud-arrow-down-fill"></i></div>
+                            <div class="card-title">Arsip Portofolio Seumur Hidup</div>
+                            <div class="card-desc">Seluruh riwayat nilai dan sertifikat tersimpan aman di cloud. Orang tua tidak perlu khawatir kehilangan lembar fisik nilai sekolah.</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="slide-footer">
+                    <span>BIMBA BRAVO Digital • E-Rapor & Piagam</span>
+                    <span>Slide 8 / 12</span>
+                </div>
+            </div>
+
+            <!-- SLIDE 9: INTEGRASI QRIS MIDTRANS -->
+            <div class="slide-page" data-title="Pembayaran QRIS">
+                <div class="slide-header">
+                    <div class="slide-kicker"><i class="bi bi-qr-code-scan"></i> Finansial Digital</div>
+                    <h2 class="slide-title">Sistem Pembayaran Instan QRIS Dinamis</h2>
+                    <p class="slide-subtitle">Mendukung pembayaran SPP dan modul tanpa repot konfirmasi manual bukti transfer.</p>
+                </div>
+                <div class="slide-body">
+                    <div class="grid-2">
+                        <div class="card-feature" style="background: var(--bb-light-orange); border-color: rgba(255, 138, 0, 0.4);">
+                            <h4 class="fw-bold mb-2 text-dark"><i class="bi bi-phone text-warning me-2"></i> Cara Kerja bagi Orang Tua:</h4>
+                            <ol style="padding-left: 20px; font-size: 0.95rem; line-height: 1.8; color: var(--bb-text-secondary);">
+                                <li>Orang tua memilih tagihan SPP di menu Administrasi.</li>
+                                <li>Sistem menampilkan <strong>Kode QRIS Dinamis</strong> sesuai nominal tepat.</li>
+                                <li>Pindai dengan GoPay, OVO, Dana, ShopeePay, atau m-Banking (BCA, Mandiri, BRI, BSI).</li>
+                                <li>Status tagihan otomatis berubah menjadi <strong>"Lunas"</strong> dalam 3 detik!</li>
+                            </ol>
+                        </div>
+                        <div class="card-feature" style="background: var(--bb-light-blue); border-color: rgba(0, 150, 199, 0.4);">
+                            <h4 class="fw-bold mb-2 text-dark"><i class="bi bi-shield-check text-primary me-2"></i> Keuntungan bagi Lembaga Bimbel:</h4>
+                            <ul style="padding-left: 20px; font-size: 0.95rem; line-height: 1.8; color: var(--bb-text-secondary);">
+                                <li><strong>Nol Human Error:</strong> Tidak ada risiko salah cek mutasi bank manual.</li>
+                                <li><strong>Otomatisasi Kwitansi:</strong> Bukti bayar digital langsung terbit.</li>
+                                <li><strong>Laporan Keuangan Real-Time:</strong> Admin dapat memantau penerimaan kas harian dan bulanan secara terperinci.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="slide-footer">
+                    <span>BIMBA BRAVO Digital • Pembayaran QRIS</span>
+                    <span>Slide 9 / 12</span>
+                </div>
+            </div>
+
+            <!-- SLIDE 10: TECH STACK & KEAMANAN -->
+            <div class="slide-page" data-title="Tech Stack & Arsitektur">
+                <div class="slide-header">
+                    <div class="slide-kicker"><i class="bi bi-cpu-fill"></i> Arsitektur Teknis</div>
+                    <h2 class="slide-title">Spesifikasi Teknologi & Keamanan</h2>
+                    <p class="slide-subtitle">Dibangun dengan fondasi teknologi modern, ringan, cepat, dan mudah di-maintain jangka panjang.</p>
+                </div>
+                <div class="slide-body">
+                    <div class="grid-4">
+                        <div class="card-feature">
+                            <span class="pill-badge pill-orange">BACKEND</span>
+                            <div class="card-title">Laravel 12</div>
+                            <div class="card-desc">Arsitektur MVC tangguh, Eloquent ORM, route caching cepat, dan proteksi CSRF bawaan.</div>
+                        </div>
+                        <div class="card-feature">
+                            <span class="pill-badge pill-blue">FRONTEND</span>
+                            <div class="card-title">Blade & Bootstrap 5.3</div>
+                            <div class="card-desc">Desain responsif mobile-first, kustom tema BIMBA BRAVO, tanpa beban library JavaScript berat.</div>
+                        </div>
+                        <div class="card-feature">
+                            <span class="pill-badge pill-orange">DATABASE</span>
+                            <div class="card-title">SQLite / MySQL</div>
+                            <div class="card-desc">Relasi database terstruktur dengan foreign keys, indexing presensi, dan integritas data terjamin.</div>
+                        </div>
+                        <div class="card-feature">
+                            <span class="pill-badge pill-blue">SECURITY</span>
+                            <div class="card-title">Bcrypt & RBAC</div>
+                            <div class="card-desc">Enkripsi kata sandi standar industri, middleware validasi peran, dan sanitasi input form ketat.</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="slide-footer">
+                    <span>BIMBA BRAVO Digital • Teknologi</span>
+                    <span>Slide 10 / 12</span>
+                </div>
+            </div>
+
+            <!-- SLIDE 11: DAMPAK & NILAI BISNIS -->
+            <div class="slide-page" data-title="Dampak & Manfaat">
+                <div class="slide-header">
+                    <div class="slide-kicker"><i class="bi bi-graph-up-arrow"></i> Dampak Implementasi</div>
+                    <h2 class="slide-title">Nilai Tambah & Efisiensi Operasional</h2>
+                    <p class="slide-subtitle">Transformasi nyata yang dirasakan oleh murid, orang tua, dan pengelola lembaga.</p>
+                </div>
+                <div class="slide-body">
+                    <div class="grid-3">
+                        <div class="card-feature text-center py-4">
+                            <div class="display-5 fw-extrabold text-primary mb-2" style="font-size: 2.8rem; font-weight: 800; color: var(--bb-dark-blue);">80%</div>
+                            <div class="card-title">Efisiensi Administrasi</div>
+                            <div class="card-desc">Menghemat waktu input presensi, rekap SPP bulanan, dan penerbitan buku rapor fisik.</div>
+                        </div>
+                        <div class="card-feature text-center py-4">
+                            <div class="display-5 fw-extrabold text-warning mb-2" style="font-size: 2.8rem; font-weight: 800; color: var(--bb-orange);">100%</div>
+                            <div class="card-title">Transparansi Nilai</div>
+                            <div class="card-desc">Orang tua memiliki akses 24/7 memantau tahapan belajar anak tanpa perlu menunggu rapat semesteran.</div>
+                        </div>
+                        <div class="card-feature text-center py-4">
+                            <div class="display-5 fw-extrabold text-success mb-2" style="font-size: 2.8rem; font-weight: 800; color: #10B981;">0 Detik</div>
+                            <div class="card-title">Verifikasi Bayar Instan</div>
+                            <div class="card-desc">Pencatatan uang masuk otomatis melalui gateway QRIS tanpa antrean konfirmasi resi di WhatsApp.</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="slide-footer">
+                    <span>BIMBA BRAVO Digital • Dampak & Nilai Tambah</span>
+                    <span>Slide 11 / 12</span>
+                </div>
+            </div>
+
+            <!-- SLIDE 12: PENUTUP & DEMO -->
+            <div class="slide-page hero-slide" data-title="Penutup & Demo">
+                <div>
+                    <span class="badge-tag mb-3" style="font-size: 0.85rem; padding: 6px 16px;">SESI TANYA JAWAB & LIVE DEMO</span>
+                    <h2 class="hero-title" style="font-size: 3rem;">
+                        Terima Kasih!
+                    </h2>
+                    <p class="hero-desc">
+                        <em>"Learn Today For A Brighter Tomorrow."</em><br>
+                        Mari kita saksikan demonstrasi langsung operasional platform BIMBA BRAVO Digital.
+                    </p>
+                    <div class="d-flex justify-content-center gap-3 mt-4">
+                        <a href="http://127.0.0.1:8000" target="_blank" class="pres-btn" style="background: var(--bb-yellow); color: #000; font-size: 1rem; padding: 12px 28px;">
+                            <i class="bi bi-play-circle-fill"></i> Mulai Demo Langsung
+                        </a>
+                        <a href="http://127.0.0.1:8000/parent/dashboard" target="_blank" class="pres-btn" style="background: rgba(255,255,255,0.2); font-size: 1rem; padding: 12px 28px;">
+                            <i class="bi bi-people-fill"></i> Masuk Portal Orang Tua
+                        </a>
+                    </div>
+                </div>
+                <div class="hero-meta">
+                    <span>BIMBA BRAVO Digital • Tim Pengembang Sistem</span>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Speaker Notes Drawer (Toggled by Button or 'N' Key) -->
+        <div class="notes-drawer" id="notesDrawer">
+            <div class="notes-header">
+                <div class="notes-title"><i class="bi bi-megaphone-fill"></i> Skrip Catatan Pembicara (Speaker Notes)</div>
+                <button class="pres-btn" onclick="toggleNotes()" style="padding: 2px 8px; font-size: 0.75rem; color: #64748b; background: transparent; border-color: #cbd5e1;">Tutup (N)</button>
+            </div>
+            <div class="notes-text" id="notesContent">
+                Memuat catatan...
+            </div>
+        </div>
+    </main>
+
+    <!-- Slide Overview Grid Modal -->
+    <div class="overview-overlay" id="overviewModal" onclick="if(event.target === this) toggleOverview()">
+        <div class="d-flex align-items-center justify-content-between text-white mb-3" style="display: flex; justify-content: space-between; align-items: center;">
+            <h3 class="fw-bold mb-0"><i class="bi bi-grid-3x3-gap-fill text-warning me-2"></i> Pilih Slide Presentasi</h3>
+            <button class="pres-btn" onclick="toggleOverview()"><i class="bi bi-x-lg"></i> Tutup (Esc)</button>
+        </div>
+        <div class="overview-grid" id="overviewGrid">
+            <!-- Dynamically populated -->
+        </div>
+    </div>
+
+    <script>
+        // Speaker notes repository for all 12 slides
+        const speakerNotes = [
+            "Selamat pagi / siang rekan-rekan dan bapak/ibu penguji. Hari ini saya mempersembahkan 'BIMBA BRAVO Digital', platform ekosistem bimbingan belajar anak terintegrasi yang mendigitalisasi operasional bimbel, monitoring perkembangan anak, dan transaksi SPP secara transparan.",
+            "Mari kita mulai dari latar belakang. Di bimbingan belajar anak usia dini dan SD konvensional, buku komunikasi kertas sering kali hilang atau rusak. Orang tua yang sibuk bekerja kesulitan memantau apakah anaknya sudah lancar mengeja atau belum. Ditambah lagi, proses pembayaran SPP yang manual sering memicu selisih kas dan keterlambatan verifikasi.",
+            "Sebagai jawabannya, BIMBA BRAVO Digital hadir sebagai solusi terpadu dengan 3 pilar: Website Publik informatif untuk menjaring calon siswa baru, Portal Khusus Keluarga untuk monitoring nilai dan presensi, serta otomatisasi pembayaran instan berbasis QRIS Dinamis Midtrans.",
+            "Keunggulan utama BIMBA BRAVO terletak pada konsep 'Kelas Kecil'. Setiap sesi bimbingan dibatasi hanya 6 hingga 8 anak. Mengapa? Agar tutor memiliki atensi penuh terhadap motorik halus, konsentrasi, dan cara anak membaca. Metode yang digunakan adalah fonik ceria yang membuat anak belajar tanpa merasa dipaksa.",
+            "Sistem ini dirancang dengan Multi-Role Access Control yang terbagi dalam 3 aktor utama: Administrator yang mengelola master data dan keuangan lembaga, Tutor Pembimbing yang menginput absensi serta evaluasi materi harian, dan Orang Tua/Wali Murid yang memiliki akses penuh terhadap portofolio anak.",
+            "Pada website publik, kami mendesain tata letak yang bersih dan ramah keluarga. Ada menu laci samping (sidebar drawer) untuk eksplorasi jadwal, profil guru, modul bimbingan, serta FAQ interaktif yang menjawab 6 pertanyaan yang paling sering dikhawatirkan orang tua.",
+            "Ini adalah fitur unggulan di Portal Orang Tua: 'Quick Student Switcher'. Bagi orang tua yang mendaftarkan 2 atau 3 anak sekaligus, mereka cukup berpindah profil anak dalam satu klik di topbar tanpa repot membuat banyak akun. Semua rekap absensi dan nilai langsung disesuaikan secara real-time.",
+            "Setiap semester atau tahapan modul yang selesai, sistem menerbitkan E-Rapor Digital yang terstandarisasi. Dokumen ini dapat langsung dicetak atau disimpan sebagai PDF. Selain itu, ada Piagam Prestasi Otomatis yang dapat dibagikan untuk meningkatkan semangat dan kepercayaan diri buah hati.",
+            "Untuk pembayaran, sistem tidak lagi menuntut orang tua mengirim resi transfer manual di WhatsApp. Dengan integrasi QRIS Dinamis Midtrans, orang tua cukup scan dari aplikasi dompet digital apa saja (GoPay, OVO, Dana) atau mobile banking. Transaksi terverifikasi otomatis dalam 3 detik.",
+            "Dari segi teknis, sistem ini dibangun di atas Laravel 12 dengan standar arsitektur MVC modern, dipadu dengan Blade template engine dan Bootstrap 5.3. Keamanan data dilindungi oleh enkripsi Bcrypt, CSRF token, dan sanitasi input berlapis.",
+            "Implementasi sistem ini memberikan dampak nyata: efisiensi waktu administrasi lembaga meningkat 80%, transparansi perkembangan belajar anak mencapai 100%, dan verifikasi pembayaran menjadi instan tanpa margin human error.",
+            "Demikian presentasi dari platform BIMBA BRAVO Digital. 'Learn Today For A Brighter Tomorrow.' Sekarang mari kita beralih ke sesi Live Demo dan tanya jawab. Terima kasih!"
+        ];
+
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide-page');
+        const totalSlides = slides.length;
+        const slideTitleBar = document.getElementById('slideTitleBar');
+        const notesContent = document.getElementById('notesContent');
+        const notesDrawer = document.getElementById('notesDrawer');
+        const overviewModal = document.getElementById('overviewModal');
+        const overviewGrid = document.getElementById('overviewGrid');
+
+        function updateSlide() {
+            slides.forEach((slide, idx) => {
+                slide.classList.toggle('active', idx === currentSlide);
+            });
+
+            const slideTitle = slides[currentSlide].getAttribute('data-title');
+            slideTitleBar.innerText = `Slide ${currentSlide + 1} dari ${totalSlides}: ${slideTitle}`;
+            notesContent.innerHTML = speakerNotes[currentSlide] || "Tidak ada catatan khusus untuk slide ini.";
+
+            // Update overview highlights
+            document.querySelectorAll('.thumb-card').forEach((card, idx) => {
+                card.classList.toggle('active', idx === currentSlide);
+            });
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides - 1) {
+                currentSlide++;
+                updateSlide();
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                updateSlide();
+            }
+        }
+
+        function goToSlide(index) {
+            if (index >= 0 && index < totalSlides) {
+                currentSlide = index;
+                updateSlide();
+                overviewModal.classList.remove('open');
+            }
+        }
+
+        function toggleNotes() {
+            notesDrawer.classList.toggle('open');
+            document.getElementById('btnNotes').classList.toggle('active');
+        }
+
+        function toggleFullscreen() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen().catch(() => {});
+            } else {
+                if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                }
+            }
+        }
+
+        function toggleOverview() {
+            overviewModal.classList.toggle('open');
+        }
+
+        // Initialize Thumbnails in Overview Grid
+        function initOverview() {
+            overviewGrid.innerHTML = '';
+            slides.forEach((slide, idx) => {
+                const title = slide.getAttribute('data-title');
+                const card = document.createElement('div');
+                card.className = `thumb-card ${idx === currentSlide ? 'active' : ''}`;
+                card.innerHTML = `
+                    <div style="font-size: 0.75rem; font-weight: 800; color: var(--bb-orange); margin-bottom: 4px;">SLIDE ${idx + 1}</div>
+                    <div style="font-size: 0.9rem; font-weight: 700; color: var(--bb-navy-dark);">${title}</div>
+                `;
+                card.onclick = () => goToSlide(idx);
+                overviewGrid.appendChild(card);
+            });
+        }
+
+        // Keyboard navigation
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') {
+                e.preventDefault();
+                nextSlide();
+            } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+                e.preventDefault();
+                prevSlide();
+            } else if (e.key.toLowerCase() === 'n') {
+                toggleNotes();
+            } else if (e.key.toLowerCase() === 'f') {
+                toggleFullscreen();
+            } else if (e.key === 'Escape') {
+                overviewModal.classList.remove('open');
+                notesDrawer.classList.remove('open');
+            }
+        });
+
+        // Initialize on load
+        initOverview();
+        updateSlide();
+    </script>
+</body>
+</html>
