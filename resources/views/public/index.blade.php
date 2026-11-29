@@ -268,7 +268,7 @@
                         </h2>
                         <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#faqAccordion">
                             <div class="accordion-body">
-                                Kelompok belajar terdiri dari Calistung serta kelas 1 sampai 6 SD. Jadwal setiap kelompok tersedia pada halaman Jadwal Bimbingan.
+                                Belajar dilakukan dalam kelompok agar anak dapat berlatih bersama dan memperoleh pendampingan dari tutor. Di BIMBA BRAVO tersedia kelompok Calistung dan kelas 1–6 SD. Jumlah peserta serta penempatan kelompok dapat ditanyakan kepada admin; jadwalnya bisa dilihat pada menu Jadwal Bimbingan.
                             </div>
                         </div>
                     </div>
@@ -283,7 +283,7 @@
                         </h2>
                         <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#faqAccordion">
                             <div class="accordion-body">
-                                Batas usia dan persyaratan pendaftaran Calistung dapat dikonfirmasi langsung kepada Bimba Bravo.
+                                Program Calistung ditujukan untuk membangun kemampuan dasar membaca, menulis, dan berhitung. Kesiapan belajar setiap anak berbeda, sehingga pemilihan program sebaiknya mempertimbangkan kemampuan awal dan kenyamanan anak, bukan usia saja. Sampaikan usia serta kemampuan anak kepada admin untuk konsultasi program dan persyaratan penerimaan.
                             </div>
                         </div>
                     </div>
@@ -298,7 +298,7 @@
                         </h2>
                         <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#faqAccordion">
                             <div class="accordion-body">
-                                Silakan konsultasikan kemampuan awal anak kepada Bimba Bravo agar dapat memperoleh informasi program yang sesuai.
+                                Orang tua dapat mengajukan pendaftaran dan menuliskan bahwa anak belum mengenal huruf pada kolom catatan perkembangan. Informasi tersebut membantu admin dan tutor memahami kebutuhan belajar awal anak. Penempatan kelompok dan penerimaan siswa akan dikonfirmasi setelah pendaftaran diperiksa.
                             </div>
                         </div>
                     </div>
@@ -313,7 +313,7 @@
                         </h2>
                         <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="headingFour" data-bs-parent="#faqAccordion">
                             <div class="accordion-body">
-                                Hubungi Bimba Bravo untuk menyampaikan izin. Ketentuan penggantian sesi perlu dikonfirmasi kepada admin.
+                                Kabari admin atau tutor melalui WhatsApp dengan menyebutkan nama anak, kelompok belajar, tanggal, dan alasan tidak hadir. Kehadiran dapat dicatat sebagai sakit atau izin. Untuk kemungkinan sesi pengganti, tanyakan kepada admin karena penjadwalannya perlu disesuaikan dengan ketentuan dan ketersediaan kelas.
                             </div>
                         </div>
                     </div>
@@ -328,7 +328,7 @@
                         </h2>
                         <div id="collapseFive" class="accordion-collapse collapse" aria-labelledby="headingFive" data-bs-parent="#faqAccordion">
                             <div class="accordion-body">
-                                Orang tua dapat melihat absensi, nilai, dan progres yang sudah dicatat tutor melalui portal orang tua.
+                                Masuk menggunakan akun orang tua, lalu buka menu Absensi & Kehadiran, Hasil Nilai Siswa, atau Progres & Milestone. Jika memiliki beberapa anak, pilih profil anak yang ingin dilihat terlebih dahulu. Informasi akan muncul setelah dicatat oleh pengelola; jika belum ada data, hubungi admin untuk konfirmasi.
                             </div>
                         </div>
                     </div>
@@ -343,7 +343,7 @@
                         </h2>
                         <div id="collapseSix" class="accordion-collapse collapse" aria-labelledby="headingSix" data-bs-parent="#faqAccordion">
                             <div class="accordion-body">
-                                Biaya serta mekanisme pembayaran program dan produk perlu dikonfirmasi kepada Bimba Bravo.
+                                Buka menu Tagihan & Pembayaran pada akun orang tua, pilih tagihan, lalu tekan Bayar. Pilihan pembayaran yang tersedia akan ditampilkan melalui Midtrans, misalnya transfer Virtual Account dan QRIS jika diaktifkan. Setelah pembayaran diverifikasi, status tagihan menjadi Lunas dan struk dapat dibuka. Saat ini transaksi masih dalam mode Sandbox untuk pengujian, sehingga tidak perlu mentransfer uang sungguhan.
                             </div>
                         </div>
                     </div>
