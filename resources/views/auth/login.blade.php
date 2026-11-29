@@ -78,6 +78,7 @@
                             Daftar Akun Baru
                         </a>
                     </div>
+                </div>
             </div>
         </div>
     </div>
