@@ -32,7 +32,7 @@
         <!-- Foto & Preview Modul -->
         <div class="col-lg-5">
             <div class="bimba-card overflow-hidden p-3 text-center sticky-top" style="top: 100px;">
-                <img src="{{ $product->image ?: asset('images/logo-bimba-bravo.svg') }}" alt="{{ $product->name }}" class="img-fluid rounded-4 w-100 shadow-sm" style="max-height: 420px; object-fit: cover;">
+                <img src="{{ $product->image ?: asset('images/logo-bimba-bravo.svg') }}" alt="{{ $product->name }}" class="img-fluid rounded-4 w-100 bg-white p-3" style="max-height: 420px; object-fit: contain;">
                 
                 <div class="mt-3 p-3 rounded-3 text-start small" style="background-color: var(--bb-extra-light); border: 1px solid var(--bb-border);">
                     <div class="d-flex align-items-center gap-2 mb-2">

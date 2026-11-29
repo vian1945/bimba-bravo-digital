@@ -19,7 +19,7 @@
         @forelse($products as $prod)
             <div class="col-lg-3 col-md-6">
                 <div class="bimba-card h-100 d-flex flex-column overflow-hidden">
-                    <img src="{{ $prod->image ?: asset('images/logo-bimba-bravo.svg') }}" alt="{{ $prod->name }}" class="img-fluid w-100" style="height: 200px; object-fit: cover;">
+                    <img src="{{ $prod->image ?: asset('images/logo-bimba-bravo.svg') }}" alt="{{ $prod->name }}" class="img-fluid w-100 bg-white p-4" style="height: 200px; object-fit: contain;" loading="lazy">
                     <div class="p-4 d-flex flex-column flex-grow-1">
                         <span class="badge-bimba-blue mb-2 align-self-start small">{{ $prod->category }}</span>
                         <h5 class="fw-bold mb-2 fs-6" style="color: var(--bb-text-primary);">{{ $prod->name }}</h5>
