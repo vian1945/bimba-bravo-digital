@@ -5,7 +5,7 @@
     <div class="row justify-content-center"><div class="col-lg-8 col-md-10">
         <div class="bimba-card border-0 shadow-lg overflow-hidden mb-4">
             <div class="p-4 text-white text-center" style="background: linear-gradient(135deg, var(--bb-dark-blue), #005F87);">
-                <h4 class="fw-bold mb-0">Pembayaran Tagihan</h4>
+                <h4 class="mb-0" style="color: #fff !important; font-family: inherit; font-size: 1.5rem; font-weight: 700; line-height: 1.35;">Pembayaran Tagihan</h4>
             </div>
             <div class="card-body p-4 p-md-5">
                 <div class="small text-secondary">{{ $invoice->invoice_number }}</div>
