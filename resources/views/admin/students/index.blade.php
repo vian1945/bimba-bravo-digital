@@ -118,7 +118,7 @@
         </table>
     </div>
 
-    <div class="p-3 border-top d-flex justify-content-between align-items-center">
+    <div class="p-3 border-top d-flex flex-wrap gap-3 justify-content-between align-items-center">
         <small class="text-muted">Menampilkan {{ $students->firstItem() ?? 0 }} - {{ $students->lastItem() ?? 0 }} dari {{ $students->total() }} siswa</small>
         {{ $students->links() }}
     </div>

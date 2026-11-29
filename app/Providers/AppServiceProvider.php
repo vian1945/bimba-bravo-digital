@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Models\Setting;
+use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
@@ -21,6 +22,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        Paginator::useBootstrapFive();
+
         View::composer(['layouts.public', 'public.*'], function ($view) {
             $profile = array_replace(config('bimba.profile'), Setting::pluck('value', 'key')->all());
             $number = preg_replace('/\D/', '', $profile['institution_whatsapp'] ?? '');
