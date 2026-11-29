@@ -19,7 +19,7 @@
     
     @yield('styles')
 </head>
-<body>
+<body class="public-site">
 
     <!-- Main Navbar (Clean & Spacious) -->
     <nav class="navbar navbar-expand-lg navbar-bimba sticky-top py-2">
@@ -43,12 +43,12 @@
             </ul>
 
             <!-- Right Actions & Sidebar Drawer Trigger -->
-            <div class="d-flex align-items-center gap-2">
+            <div class="public-nav-actions d-flex align-items-center gap-2">
                 @guest
                     <a href="{{ route('login') }}" class="btn btn-bimba-outline-blue btn-sm px-3">
                         <i class="bi bi-box-arrow-in-right me-1"></i> Masuk
                     </a>
-                    <a href="{{ route('public.registration') }}" class="btn btn-bimba-primary btn-sm px-3 shadow-sm">
+                    <a href="{{ route('public.registration') }}" class="btn btn-bimba-primary btn-sm px-3 shadow-sm d-none d-sm-inline-flex">
                         <i class="bi bi-pencil-square me-1"></i> Daftar Bimbel
                     </a>
                 @else
@@ -67,7 +67,7 @@
                 @endguest
 
                 <!-- Tombol Menu Samping (Offcanvas Drawer) -->
-                <button class="btn btn-light rounded-pill px-3 py-1 border d-inline-flex align-items-center gap-2 shadow-xs ms-1" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebarPublicMenu" aria-controls="sidebarPublicMenu">
+                <button class="public-menu-toggle btn btn-light rounded-pill px-3 py-1 border d-inline-flex align-items-center gap-2 shadow-xs ms-1" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebarPublicMenu" aria-controls="sidebarPublicMenu" aria-label="Buka menu navigasi">
                     <i class="bi bi-grid-fill" style="color: var(--bb-blue);"></i>
                     <span class="fw-bold small d-none d-sm-inline" style="color: var(--bb-text-primary);">Menu</span>
                 </button>
@@ -86,6 +86,9 @@
 
         <div class="offcanvas-body p-4 d-flex flex-column justify-content-between">
             <div>
+                @guest
+                <a href="{{ route('public.registration') }}" class="btn btn-bimba-primary w-100 mb-3 d-sm-none">Daftar Bimbel</a>
+                @endguest
                 <!-- Brand Info Greeting -->
                 <div class="p-3 rounded-4 mb-4" style="background-color: var(--bb-light-blue); border: 1px solid rgba(0,150,199,0.2);">
                     <div class="d-flex align-items-center gap-2 mb-1">

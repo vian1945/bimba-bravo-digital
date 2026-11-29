@@ -60,6 +60,42 @@
   --bb-transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+/* Public pages on phones: retain readable text and compact touch targets. */
+@media (max-width: 767.98px) {
+  .public-site .navbar-bimba > .container {
+    flex-wrap: nowrap;
+    gap: 12px;
+    padding-inline: 16px;
+  }
+  .public-site .navbar-brand { flex-shrink: 1; min-width: 0; }
+  .public-site .navbar-brand img { width: 112px; height: auto; max-width: 100%; }
+  .public-site .public-nav-actions { flex-shrink: 0; gap: 8px !important; }
+  .public-site .public-nav-actions .btn {
+    min-height: 42px;
+    padding: 9px 12px !important;
+    font-size: .8125rem;
+    line-height: 1.25;
+    white-space: nowrap;
+    border-radius: 12px !important;
+  }
+  .public-site .public-menu-toggle { min-width: 42px; justify-content: center; margin-left: 0 !important; }
+  .public-site .home-hero { padding-block: 32px !important; }
+  .public-site .home-hero .row { --bs-gutter-y: 1.5rem; }
+  .public-site .home-hero h1 { font-size: clamp(1.75rem, 6.8vw, 2.5rem); line-height: 1.25 !important; }
+  .public-site .home-hero .lead { font-size: 1rem !important; line-height: 1.65 !important; margin-bottom: 20px !important; }
+  .public-site .home-hero-actions { gap: 10px !important; margin-bottom: 0 !important; }
+  .public-site .home-hero-actions .btn { font-size: .9375rem; padding: 12px 16px; line-height: 1.35; min-height: 46px; border-radius: 12px; justify-content: center; }
+  .public-site main > section.py-5:not(.home-hero) { padding-block: 32px !important; }
+  .public-site .btn-whatsapp-float { width: 48px; height: 48px; right: 16px; bottom: 20px; font-size: 25px; }
+}
+
+@media (max-width: 575.98px) {
+  .public-site .home-hero-actions { flex-direction: column; }
+  .public-site .home-hero-actions .btn { width: 100%; }
+  .public-site .home-hero .container { padding-inline: 20px; }
+  .public-site .offcanvas-body { padding: 20px !important; }
+}
+
 /* Base Typography & Defaults */
 body {
   font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;

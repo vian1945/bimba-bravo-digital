@@ -4,7 +4,7 @@
 
 @section('content')
 <!-- Hero Section (Figma Match: Warm, Bright & Friendly) -->
-<section class="py-5" style="background: linear-gradient(180deg, var(--bb-bg-main) 0%, var(--bb-light-blue) 100%);">
+<section class="home-hero py-5" style="background: linear-gradient(180deg, var(--bb-bg-main) 0%, var(--bb-light-blue) 100%);">
     <div class="container py-lg-4">
         <div class="row align-items-center g-5">
             <div class="col-lg-10">
@@ -18,7 +18,7 @@
                     Bimbingan belajar anak ramah dan terpercaya untuk fondasi <strong>Calistung</strong> dan <strong>Sekolah Dasar</strong>. Memadukan tutor berdedikasi, metode <em>fun learning</em> yang ceria, serta portal pemantauan akademik digital yang mudah diakses orang tua kapan saja.
                 </p>
 
-                <div class="d-flex flex-wrap gap-3 mb-4">
+                <div class="home-hero-actions d-flex flex-wrap gap-3 mb-4">
                     <a href="{{ route('public.registration') }}" class="btn btn-bimba-primary btn-lg shadow-sm">
                         <i class="bi bi-pencil-square"></i> Daftar Sekarang
                     </a>
