@@ -5,6 +5,30 @@ use App\Services\MidtransService;
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;
 
+Artisan::command('admin:create', function () {
+    $email = trim((string) $this->ask('Email admin'));
+    if (! filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        $this->error('Email tidak valid.');
+        return 1;
+    }
+    if (\App\Models\User::where('email', $email)->exists()) {
+        $this->error('Email sudah digunakan. Akun yang ada tidak diubah.');
+        return 1;
+    }
+    $name = trim((string) $this->ask('Nama admin'));
+    $password = (string) $this->secret('Password baru (minimal 12 karakter)');
+    $confirmation = (string) $this->secret('Ulangi password');
+    if ($name === '' || strlen($password) < 12 || $password !== $confirmation) {
+        $this->error('Nama wajib diisi; password minimal 12 karakter dan harus sama.');
+        return 1;
+    }
+    \App\Models\User::create([
+        'name' => $name, 'email' => $email, 'password' => $password,
+        'role' => 'admin', 'is_active' => true,
+    ]);
+    $this->info('Admin berhasil dibuat. Login menggunakan email dan password yang baru diisi.');
+})->purpose('Buat admin melalui console dengan password tersembunyi');
+
 Artisan::command('inspire', function () {
     $this->comment(Inspiring::quote());
 })->purpose('Display an inspiring quote');
