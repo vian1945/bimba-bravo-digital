@@ -5,6 +5,37 @@ use App\Services\MidtransService;
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;
 
+Artisan::command('modul:import', function () {
+    $packages = json_decode(file_get_contents(resource_path('data/module-packages.json')), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($packages as $package) {
+        $path = storage_path('app/private/'.$package['file']);
+        if (! is_file($path) || filesize($path) !== $package['bytes'] || hash_file('sha256', $path) !== $package['sha256']) {
+            $this->error('Upload belum lengkap atau berkas berbeda: '.$package['file'].'. Tidak ada data diimpor.');
+            return 1;
+        }
+        if (! \App\Models\Program::where('slug', $package['program'])->exists()) {
+            $this->error('Program belum tersedia. Jalankan DatabaseSeeder dahulu.');
+            return 1;
+        }
+    }
+    \Illuminate\Support\Facades\DB::transaction(function () use ($packages) {
+        foreach ($packages as $package) {
+            \App\Models\LearningMaterial::firstOrCreate([
+                'slug' => 'paket-'.pathinfo($package['file'], PATHINFO_FILENAME),
+            ], [
+                'program_id' => \App\Models\Program::where('slug', $package['program'])->value('id'),
+                'tutor_id' => null, 'class_id' => null,
+                'title' => $package['title'],
+                'subject' => $package['program'] === 'program-sd' ? 'Pembelajaran SD' : 'Calistung',
+                'category' => 'modul',
+                'description' => 'Paket gambar pembelajaran BIMBA BRAVO dalam format ZIP.',
+                'file_path' => $package['file'], 'file_type' => 'zip', 'is_published' => true,
+            ]);
+        }
+    });
+    $this->info('11 paket diverifikasi dan didaftarkan. Data materi yang sudah ada tidak ditimpa.');
+})->purpose('Verifikasi dan impor paket modul privat yang telah diunggah');
+
 Artisan::command('admin:create', function () {
     $email = trim((string) $this->ask('Email admin'));
     if (! filter_var($email, FILTER_VALIDATE_EMAIL)) {

@@ -38,7 +38,7 @@
 
             <div class="border-top pt-3">
                 @if($mat->file_path)
-                    <a href="{{ asset($mat->file_path) }}" target="_blank" class="btn btn-primary rounded-pill w-100 btn-sm">
+                    <a href="{{ str_starts_with($mat->file_path, 'modul-') ? route('materials.download', $mat) : asset($mat->file_path) }}" target="_blank" class="btn btn-primary rounded-pill w-100 btn-sm">
                         <i class="bi bi-download me-1"></i> Unduh Berkas Materi
                     </a>
                 @elseif($mat->external_link)

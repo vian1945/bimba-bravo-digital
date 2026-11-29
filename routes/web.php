@@ -8,6 +8,9 @@ use App\Http\Controllers\PublicController;
 use App\Http\Controllers\Tutor as TutorControllers;
 use Illuminate\Support\Facades\Route;
 
+Route::get('/materi/{material}/unduh', \App\Http\Controllers\MaterialDownloadController::class)
+    ->middleware(['auth', 'role:admin,parent'])->name('materials.download');
+
 /*
 |--------------------------------------------------------------------------
 | Public Routes (Pengunjung)

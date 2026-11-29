@@ -1,0 +1,79 @@
+[
+  {
+    "file": "modul-01.zip",
+    "title": "Matematika SD",
+    "program": "program-sd",
+    "sha256": "45720536b56d6e8a4957383a53d723c20b41ccd7595e75312d2e979ff1cd4932",
+    "bytes": 47093925
+  },
+  {
+    "file": "modul-02.zip",
+    "title": "Membaca 2 huruf vokal",
+    "program": "calistung",
+    "sha256": "af03d3f8cef9c7a39c6c275f188b2d5196ad14ea801e5a6272293a216a0286de",
+    "bytes": 34854342
+  },
+  {
+    "file": "modul-03.zip",
+    "title": "Membaca bunyi sengau",
+    "program": "calistung",
+    "sha256": "7937f2becc714db2ec944c6e862b18930ba099a2d16524ce447baee2ca2f110b",
+    "bytes": 2401674
+  },
+  {
+    "file": "modul-04.zip",
+    "title": "2. Membaca rangkaian tiga huruf",
+    "program": "calistung",
+    "sha256": "225faa2be52d87bf33b2a09306e58eca25a757c10ff2de2ca254d1236ee525ad",
+    "bytes": 31507420
+  },
+  {
+    "file": "modul-05.zip",
+    "title": "50  Berhitung",
+    "program": "calistung",
+    "sha256": "1862441182601a9c54a3a8413e779db75427da5e8e13d068e938ae41bdd54e6a",
+    "bytes": 15208439
+  },
+  {
+    "file": "modul-06.zip",
+    "title": "Bimba baca",
+    "program": "calistung",
+    "sha256": "ecad841ef88f42b745ce2283ca993aa25914058e6818212e4151a5d6a9a9100a",
+    "bytes": 6607692
+  },
+  {
+    "file": "modul-07.zip",
+    "title": "Bimba matematika",
+    "program": "calistung",
+    "sha256": "96c16589172fff3101f133837341549032da2643ef48ea56ba24c36e26a2f860",
+    "bytes": 6092932
+  },
+  {
+    "file": "modul-08.zip",
+    "title": "Bimba SD",
+    "program": "program-sd",
+    "sha256": "cc77c54ef076a2c276a1d88c77be7b84f57822f3787abe98ee28ec19e2ccb0fc",
+    "bytes": 8957467
+  },
+  {
+    "file": "modul-09.zip",
+    "title": "Bimba Tulis",
+    "program": "calistung",
+    "sha256": "934d56eb76aa5b6fac1ecab35e7b095deacf436453ce0b0857fb2d517b3a7c6c",
+    "bytes": 23553980
+  },
+  {
+    "file": "modul-10.zip",
+    "title": "Fun fact ular tangga",
+    "program": "calistung",
+    "sha256": "6ee76b9692d1aa1360b47c24025bab16bcd771f0729fe5c73d3a17431a87f326",
+    "bytes": 12711930
+  },
+  {
+    "file": "modul-11.zip",
+    "title": "Media ular tangga",
+    "program": "calistung",
+    "sha256": "c31756fb393723f32faa6620a4167c210f58b2921a59f851464c4e78366bddd7",
+    "bytes": 3055719
+  }
+]
