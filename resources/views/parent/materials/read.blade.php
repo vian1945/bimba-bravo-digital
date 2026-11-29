@@ -28,20 +28,54 @@
         <button id="reader-zoom" type="button" class="btn btn-sm btn-outline-secondary" aria-pressed="false">Perbesar gambar</button>
     </form>
 </div>
-<div id="reader-canvas" class="bg-white border rounded-4 overflow-auto p-2 mb-4" style="height: min(72vh, 760px); min-height: 280px;">
-    <img id="reader-image" src="{{ route('materials.page', ['material' => $material, 'page' => $page]) }}" alt="{{ $material->title }}, halaman {{ $page }}" style="display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;margin:auto;">
+<div id="reader-canvas" class="bg-white border rounded-4 overflow-auto p-2 mb-4" style="height: min(72vh, 760px); min-height: 280px; touch-action: pan-y pinch-zoom;">
+    <img id="reader-image" draggable="false" src="{{ route('materials.page', ['material' => $material, 'page' => $page]) }}" alt="{{ $material->title }}, halaman {{ $page }}" style="display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;margin:auto;">
 </div>
-<p class="text-muted small">Gunakan tombol Berikutnya untuk melanjutkan. Setelah diperbesar, geser gambar untuk melihat bagian lainnya.</p>
+<p id="reader-hint" class="text-muted small" aria-live="polite">Di HP, geser gambar ke kiri untuk halaman berikutnya atau ke kanan untuk sebelumnya. Tombol navigasi tetap dapat digunakan.</p>
 @endsection
 @section('scripts')
 <script>
-document.getElementById('reader-zoom').addEventListener('click', function () {
+(() => {
+const canvas = document.getElementById('reader-canvas');
+const zoomButton = document.getElementById('reader-zoom');
+const hint = document.getElementById('reader-hint');
+const previous = @json($page > 1 ? route('materials.read', ['material' => $material, 'page' => $page - 1]) : null);
+const next = @json($page < $total ? route('materials.read', ['material' => $material, 'page' => $page + 1]) : null);
+let start = null;
+let navigating = false;
+zoomButton.addEventListener('click', function () {
     const image = document.getElementById('reader-image');
     const enlarged = this.getAttribute('aria-pressed') !== 'true';
     image.style.maxWidth = enlarged ? 'none' : '100%';
     image.style.maxHeight = enlarged ? 'none' : '100%';
     this.setAttribute('aria-pressed', String(enlarged));
     this.textContent = enlarged ? 'Sesuaikan layar' : 'Perbesar gambar';
+    canvas.style.touchAction = enlarged ? 'auto' : 'pan-y pinch-zoom';
+    start = null;
+    hint.textContent = enlarged
+        ? 'Gambar diperbesar. Geser untuk melihat gambar; gunakan tombol untuk mengganti halaman.'
+        : 'Geser ke kiri untuk halaman berikutnya atau ke kanan untuk sebelumnya.';
 });
+canvas.addEventListener('touchstart', event => {
+    start = event.touches.length === 1 && zoomButton.getAttribute('aria-pressed') !== 'true'
+        ? {x: event.touches[0].clientX, y: event.touches[0].clientY, time: Date.now()} : null;
+}, {passive: true});
+canvas.addEventListener('touchcancel', () => { start = null; }, {passive: true});
+canvas.addEventListener('touchend', event => {
+    const origin = start;
+    start = null;
+    if (!origin || navigating || event.touches.length || event.changedTouches.length !== 1 || zoomButton.getAttribute('aria-pressed') === 'true') return;
+    const dx = event.changedTouches[0].clientX - origin.x;
+    const dy = event.changedTouches[0].clientY - origin.y;
+    if (Date.now() - origin.time > 1000 || Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+    const destination = dx < 0 ? next : previous;
+    if (!destination) {
+        hint.textContent = dx < 0 ? 'Ini halaman terakhir.' : 'Ini halaman pertama.';
+        return;
+    }
+    navigating = true;
+    window.location.assign(destination);
+}, {passive: true});
+})();
 </script>
 @endsection
