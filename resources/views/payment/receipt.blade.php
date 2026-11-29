@@ -82,7 +82,12 @@
         <hr class="divider">
         <div class="center"><span class="status">LUNAS</span></div>
         <div class="center footer"><span class="thanks">Terima kasih</span><br>Simpan struk ini sebagai bukti pembayaran.</div>
-        <div class="center print-time">Dicetak {{ now('Asia/Jakarta')->format('d/m/Y H:i') }} WIB<br>Salinan struk dari catatan sistem@if($isSandbox)<br>Lingkungan: Sandbox@endif</div>
+        <div class="center print-time">
+            Dicetak {{ now('Asia/Jakarta')->format('d/m/Y H:i') }} WIB<br>Salinan struk dari catatan sistem
+            @if($isSandbox)
+                <br>Lingkungan: Sandbox
+            @endif
+        </div>
     </main>
     <script>
         document.getElementById('paper-size').addEventListener('change', function () {
