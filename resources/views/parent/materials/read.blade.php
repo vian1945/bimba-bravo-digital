@@ -28,8 +28,8 @@
         <button id="reader-zoom" type="button" class="btn btn-sm btn-outline-secondary" aria-pressed="false">Perbesar gambar</button>
     </form>
 </div>
-<div id="reader-canvas" class="bg-white border rounded-4 overflow-auto p-2 mb-4" style="max-height:85vh">
-    <img id="reader-image" src="{{ route('materials.page', ['material' => $material, 'page' => $page]) }}" alt="{{ $material->title }}, halaman {{ $page }}" style="display:block;max-width:100%;height:auto;margin:auto;">
+<div id="reader-canvas" class="bg-white border rounded-4 overflow-auto p-2 mb-4" style="height: min(72vh, 760px); min-height: 280px;">
+    <img id="reader-image" src="{{ route('materials.page', ['material' => $material, 'page' => $page]) }}" alt="{{ $material->title }}, halaman {{ $page }}" style="display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;margin:auto;">
 </div>
 <p class="text-muted small">Gunakan tombol Berikutnya untuk melanjutkan. Setelah diperbesar, geser gambar untuk melihat bagian lainnya.</p>
 @endsection
@@ -39,6 +39,7 @@ document.getElementById('reader-zoom').addEventListener('click', function () {
     const image = document.getElementById('reader-image');
     const enlarged = this.getAttribute('aria-pressed') !== 'true';
     image.style.maxWidth = enlarged ? 'none' : '100%';
+    image.style.maxHeight = enlarged ? 'none' : '100%';
     this.setAttribute('aria-pressed', String(enlarged));
     this.textContent = enlarged ? 'Sesuaikan layar' : 'Perbesar gambar';
 });
