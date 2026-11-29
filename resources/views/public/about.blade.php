@@ -88,7 +88,7 @@
         @foreach($tutors as $tutor)
             <div class="col-md-6 col-lg-4">
                 <div class="bimba-card text-center p-4 h-100">
-                    <img src="{{ $tutor->photo ?: 'https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=300&q=80' }}" alt="{{ $tutor->user->name }}" class="rounded-circle shadow-sm mb-3 border border-3 border-white mx-auto" style="width: 110px; height: 110px; object-fit: cover;">
+                    <img src="{{ $tutor->photo_url ?: 'https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=300&q=80' }}" alt="{{ $tutor->user->name }}" class="rounded-circle shadow-sm mb-3 border border-3 border-white mx-auto" style="width: 110px; height: 110px; object-fit: cover;">
                     <h5 class="fw-bold mb-1" style="color: var(--bb-text-primary);">{{ $tutor->user->name }}</h5>
                     <div class="badge-bimba-blue mb-2 small d-inline-block">{{ $tutor->specializations }}</div>
                     <p class="small text-muted mb-3">{{ $tutor->education }}</p>

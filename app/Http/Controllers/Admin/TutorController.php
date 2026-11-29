@@ -45,6 +45,7 @@ class TutorController extends Controller
             'education' => 'nullable|string|max:255',
             'specializations' => 'nullable|string|max:255',
             'bio' => 'nullable|string',
+            'photo_upload' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
             'is_published' => 'boolean',
             'is_active' => 'boolean',
         ]);
@@ -60,6 +61,7 @@ class TutorController extends Controller
             ]);
 
             $user->tutorProfile()->create([
+                'photo' => $request->hasFile('photo_upload') ? $request->file('photo_upload')->store('tutors', 'public') : null,
                 'nip' => $validated['nip'],
                 'education' => $validated['education'],
                 'specializations' => $validated['specializations'],
@@ -100,6 +102,7 @@ class TutorController extends Controller
             'education' => 'nullable|string|max:255',
             'specializations' => 'nullable|string|max:255',
             'bio' => 'nullable|string',
+            'photo_upload' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
         ]);
 
         $tutor->user->update([
@@ -114,6 +117,7 @@ class TutorController extends Controller
         }
 
         $tutor->update([
+            'photo' => $request->hasFile('photo_upload') ? $request->file('photo_upload')->store('tutors', 'public') : $tutor->photo,
             'nip' => $validated['nip'],
             'education' => $validated['education'],
             'specializations' => $validated['specializations'],

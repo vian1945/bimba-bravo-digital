@@ -8,6 +8,8 @@ use App\Http\Controllers\PublicController;
 use App\Http\Controllers\Tutor as TutorControllers;
 use Illuminate\Support\Facades\Route;
 
+Route::get('/foto-tutor/{tutor}', \App\Http\Controllers\TutorPhotoController::class)->name('tutors.photo');
+
 Route::get('/admin/students/{student}/photo', \App\Http\Controllers\StudentPhotoController::class)
     ->middleware(['auth', 'role:admin'])->name('admin.students.photo');
 

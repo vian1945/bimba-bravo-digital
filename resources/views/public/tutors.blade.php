@@ -20,7 +20,7 @@
             <div class="col-lg-6">
                 <div class="bimba-card p-4 p-md-5 h-100">
                     <div class="d-flex align-items-center gap-4 flex-wrap flex-sm-nowrap">
-                        <img src="{{ $tutor->photo ?: asset('images/logo-bimba-bravo.svg') }}" alt="{{ $tutor->user->name }}" class="rounded-4 shadow-sm border border-3 border-white flex-shrink-0" style="width: 130px; height: 130px; object-fit: cover;">
+                        <img src="{{ $tutor->photo_url ?: asset('images/logo-bimba-bravo.svg') }}" alt="{{ $tutor->user->name }}" class="rounded-4 shadow-sm border border-3 border-white flex-shrink-0" style="width: 130px; height: 130px; object-fit: cover;">
                         <div>
                             <span class="badge-bimba-blue small mb-1 d-inline-block"><i class="bi bi-patch-check-fill me-1"></i> Tutor Bimba Bravo</span>
                             <h4 class="fw-bold mb-1" style="color: var(--bb-text-primary);">{{ $tutor->user->name }}</h4>

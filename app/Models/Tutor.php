@@ -9,6 +9,14 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Tutor extends Model
 {
+    public function getPhotoUrlAttribute(): ?string
+    {
+        if (! $this->photo) {
+            return null;
+        }
+        return str_starts_with($this->photo, 'tutors/') ? route('tutors.photo', $this) : $this->photo;
+    }
+
     use HasFactory;
 
     protected $fillable = [
