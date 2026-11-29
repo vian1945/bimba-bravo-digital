@@ -9,7 +9,11 @@
     <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
         <div class="d-flex align-items-center gap-3">
             <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center shadow" style="width: 64px; height: 64px; font-size: 1.5rem; font-weight: 800;">
-                {{ substr($student->full_name, 0, 1) }}
+                @if($student->private_photo)
+                    <img src="{{ route('admin.students.photo', $student) }}" alt="Foto siswa" class="rounded-circle" style="width:64px;height:64px;object-fit:cover">
+                @else
+                    {{ substr($student->full_name, 0, 1) }}
+                @endif
             </div>
             <div>
                 <div class="d-flex align-items-center gap-2 mb-1">

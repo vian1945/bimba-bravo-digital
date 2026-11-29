@@ -13,6 +13,9 @@ class Student extends Model
 
     protected $fillable = [
         'parent_id',
+        'private_photo',
+        'import_reference',
+        'guardian_is_fictional',
         'program_id',
         'class_id',
         'registration_number',
@@ -87,7 +90,11 @@ class Student extends Model
 
     public function getGenderLabelAttribute(): string
     {
-        return $this->gender === 'L' ? 'Laki-laki' : 'Perempuan';
+        return match ($this->gender) {
+            'L' => 'Laki-laki',
+            'P' => 'Perempuan',
+            default => 'Belum diisi',
+        };
     }
 
     public function getStatusBadgeAttribute(): string
