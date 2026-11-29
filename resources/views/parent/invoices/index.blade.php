@@ -53,7 +53,7 @@
                                     <i class="bi bi-credit-card me-1"></i> Lihat Pembayaran
                                 </a>
                             @else
-                                <a href="{{ route('payment.show', $inv->invoice_number) }}" class="btn btn-sm btn-outline-success rounded-pill px-3">
+                                <a href="{{ route(in_array($inv->gateway_status, ['refund', 'partial_refund']) ? 'payment.show' : 'payment.receipt', $inv->invoice_number) }}" class="btn btn-sm btn-outline-success rounded-pill px-3">
                                     <i class="bi bi-receipt me-1"></i> Kuitansi
                                 </a>
                             @endif

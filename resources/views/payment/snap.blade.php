@@ -16,6 +16,9 @@
                 <h3 style="color: var(--bb-blue);">Rp {{ number_format($invoice->amount, 0, ',', '.') }}</h3>
                 <p>Status: {!! $invoice->status_badge !!}</p>
                 <p class="small text-secondary">Jatuh tempo {{ $invoice->due_date->format('d M Y') }}</p>
+                @if($invoice->status === 'paid' && !in_array($invoice->gateway_status, ['refund', 'partial_refund']))
+                    <a href="{{ route('payment.receipt', $invoice->invoice_number) }}" target="_blank" rel="noopener" class="btn btn-bimba-primary mb-3">Cetak / Unduh Struk</a>
+                @endif
                 @if(!$midtransReady)
                     <div class="alert alert-warning">Pembayaran Sandbox belum tersedia. Admin perlu mengisi Server Key dan Client Key Sandbox pada konfigurasi lokal.</div>
                 @elseif($invoice->status !== 'paid' && !in_array($invoice->gateway_status, ['refund', 'partial_refund']) && auth()->user()->isParent())

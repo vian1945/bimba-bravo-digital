@@ -99,6 +99,9 @@
                 </div>
 
                 <!-- Action Buttons -->
+                @if($invoice->status === 'paid' && !in_array($invoice->gateway_status, ['refund', 'partial_refund']))
+                    <a href="{{ route('payment.receipt', $invoice->invoice_number) }}" target="_blank" rel="noopener" class="btn btn-outline-primary mb-3">Cetak Struk Pembayaran</a>
+                @endif
                 <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
                     <a href="{{ route('admin.invoices.index') }}" class="btn btn-outline-secondary">
                         <i class="bi bi-arrow-left me-1"></i> Kembali ke Daftar Tagihan
