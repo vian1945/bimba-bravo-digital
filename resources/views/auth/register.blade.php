@@ -61,9 +61,15 @@
                             <label for="phone" class="form-label fw-semibold" style="color: var(--bb-text-primary);">Nomor WhatsApp Aktif <span class="text-danger">*</span></label>
                             <div class="input-group">
                                 <span class="input-group-text bg-white" style="border-color: var(--bb-border);"><i class="bi bi-whatsapp text-success"></i></span>
-                                <input type="text" class="form-control @error('phone') is-invalid @enderror" id="phone" name="phone" value="{{ old('phone') }}" required placeholder="081234567890">
+                                @if(config('whatsapp.required'))
+                                    <input type="text" class="form-control" id="phone" name="phone" value="{{ session('wa_verified.phone') }}" readonly required>
+                                @else
+                                    <input type="tel" class="form-control" id="phone" name="phone" value="{{ old('phone') }}" placeholder="081234567890" required>
+                                @endif
                             </div>
-                            <small class="text-muted" style="font-size: 0.78rem;">Digunakan untuk konfirmasi jadwal belajar dan tagihan resmi.</small>
+                            @if(config('whatsapp.required'))
+                                <small class="text-success">Nomor WhatsApp sudah terverifikasi.</small>
+                            @endif
                             @error('phone')
                                 <div class="text-danger small mt-1">{{ $message }}</div>
                             @enderror

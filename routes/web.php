@@ -57,7 +57,12 @@ Route::post('/midtrans/callback', [MidtransController::class, 'webhook']);
 |--------------------------------------------------------------------------
 */
 Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
-Route::post('/register', [AuthController::class, 'register'])->name('register.attempt');
+Route::post('/register', [AuthController::class, 'register'])->middleware('throttle:10,1')->block(30, 30)->name('register.attempt');
+Route::middleware('guest')->group(function () {
+    Route::get('/verifikasi-whatsapp', [\App\Http\Controllers\WhatsappVerificationController::class, 'show'])->name('whatsapp.verify');
+    Route::post('/verifikasi-whatsapp/kirim', [\App\Http\Controllers\WhatsappVerificationController::class, 'send'])->middleware('throttle:5,10')->block(30, 30)->name('whatsapp.send');
+    Route::post('/verifikasi-whatsapp/cek', [\App\Http\Controllers\WhatsappVerificationController::class, 'verify'])->middleware('throttle:10,5')->block(30, 30)->name('whatsapp.check');
+});
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
 Route::post('/login', [AuthController::class, 'login'])->name('login.attempt');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
