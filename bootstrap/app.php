@@ -12,6 +12,11 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        // Enable only behind the hosting platform's reverse proxy.
+        if (env('TRUST_HOSTED_PROXY', false)) {
+            $middleware->trustProxies(at: '*');
+        }
+
         $middleware->alias([
             'role' => CheckRole::class,
         ]);
