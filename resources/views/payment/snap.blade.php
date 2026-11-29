@@ -5,9 +5,7 @@
     <div class="row justify-content-center"><div class="col-lg-8 col-md-10">
         <div class="bimba-card border-0 shadow-lg overflow-hidden mb-4">
             <div class="p-4 text-white text-center" style="background: linear-gradient(135deg, var(--bb-dark-blue), #005F87);">
-                <span class="badge-bimba-yellow">MIDTRANS SANDBOX</span>
-                <h4 class="fw-bold mt-3 mb-1">Pembayaran Tagihan</h4>
-                <p class="small mb-0">Pengujian pembayaran tanpa uang sungguhan</p>
+                <h4 class="fw-bold mb-0">Pembayaran Tagihan</h4>
             </div>
             <div class="card-body p-4 p-md-5">
                 <div class="small text-secondary">{{ $invoice->invoice_number }}</div>
