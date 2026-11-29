@@ -21,7 +21,6 @@
         .receipt-title { display: block; font-size: {{ $paper === '58' ? '13' : '16' }}px; letter-spacing: 1.2px; margin-top: 3mm; }
         .muted { font-size: 10px; font-weight: normal; }
         .divider { border: 0; border-top: 1px dashed #000; margin: 12px 0; }
-        .sandbox { border: 1px dashed #000; padding: 7px 3px; margin: 12px 0; font-size: 11px; font-weight: bold; letter-spacing: .6px; text-align: center; }
         dl { margin: 0; }
         dt { font-size: 9px; letter-spacing: .6px; text-transform: uppercase; margin-top: 9px; }
         dd { margin: 2px 0 0; font-weight: 600; }
@@ -65,9 +64,6 @@
             <div class="tagline">Bimbingan Belajar Calistung dan SD</div>
             <strong class="receipt-title">STRUK PEMBAYARAN</strong>
         </header>
-        @if($isSandbox)
-            <div class="sandbox">UJI SANDBOX<br><span class="muted">Simulasi tanpa uang sungguhan</span></div>
-        @endif
         <dl>
             <dt>No. struk / tagihan</dt><dd class="reference">{{ $invoice->invoice_number }}</dd>
             <dt>Waktu pembayaran</dt><dd>{{ $invoice->paid_at->timezone('Asia/Jakarta')->format('d/m/Y H:i:s') }} WIB</dd>
@@ -84,9 +80,9 @@
             <dt>Order ID</dt><dd class="reference">{{ $payment->order_id }}</dd>
         </dl>
         <hr class="divider">
-        <div class="center"><span class="status">{{ $isSandbox ? 'LUNAS SIMULASI' : 'LUNAS' }}</span></div>
-        <div class="center footer"><span class="thanks">Terima kasih</span><br>Simpan struk ini sebagai bukti pembayaran{{ $isSandbox ? ' uji' : '' }}.</div>
-        <div class="center print-time">Dicetak {{ now('Asia/Jakarta')->format('d/m/Y H:i') }} WIB<br>Salinan struk dari catatan sistem</div>
+        <div class="center"><span class="status">LUNAS</span></div>
+        <div class="center footer"><span class="thanks">Terima kasih</span><br>Simpan struk ini sebagai bukti pembayaran.</div>
+        <div class="center print-time">Dicetak {{ now('Asia/Jakarta')->format('d/m/Y H:i') }} WIB<br>Salinan struk dari catatan sistem@if($isSandbox)<br>Lingkungan: Sandbox@endif</div>
     </main>
     <script>
         document.getElementById('paper-size').addEventListener('change', function () {

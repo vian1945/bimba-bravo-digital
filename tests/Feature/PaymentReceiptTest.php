@@ -36,7 +36,7 @@ class PaymentReceiptTest extends TestCase
         foreach (['58', '80', 'a4'] as $paper) {
             $this->actingAs($invoice->user)->get(route('payment.receipt', ['invoiceNumber' => $invoice->invoice_number, 'paper' => $paper, 'download' => 1]))
                 ->assertOk()->assertHeader('Content-Disposition', 'attachment; filename="struk-'.$invoice->id.'-'.$paper.'.html"')
-                ->assertSee('UJI SANDBOX')->assertSee('Rp 10.000')->assertSee('LUNAS SIMULASI')
+                ->assertSee('Lingkungan: Sandbox')->assertSee('Rp 10.000')->assertSee('LUNAS')
                 ->assertSee('sandbox-verified-transaction')->assertDontSee('do-not-print-this');
         }
         $this->get(route('payment.receipt', ['invoiceNumber' => $invoice->invoice_number, 'paper' => 'invalid']))->assertRedirect();
