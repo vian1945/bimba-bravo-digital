@@ -32,18 +32,6 @@
 
                 <hr class="my-4" style="border-color: var(--bb-border);">
 
-                <h5 class="fw-bold mb-3" style="color: var(--bb-text-primary);"><i class="bi bi-star-fill me-2" style="color: var(--bb-yellow);"></i> Fasilitas & Layanan Siswa</h5>
-                <ul class="list-group list-group-flush mb-4">
-                    @foreach($program->facilities_list as $f)
-                        <li class="list-group-item px-0 d-flex align-items-center gap-2 border-0" style="color: var(--bb-text-secondary);">
-                            <i class="bi bi-check-circle-fill text-success fs-5"></i>
-                            <span>{{ $f }}</span>
-                        </li>
-                    @endforeach
-                </ul>
-
-                <hr class="my-4" style="border-color: var(--bb-border);">
-
                 <h5 class="fw-bold mb-3" style="color: var(--bb-text-primary);"><i class="bi bi-calendar-week-fill me-2" style="color: var(--bb-blue);"></i> Jadwal Bimbingan Tersedia</h5>
                 @if($schedules->count() > 0)
                     <div class="table-responsive">
