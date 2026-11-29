@@ -3,9 +3,6 @@
 @section('title', 'Dashboard Orang Tua & Siswa')
 
 @section('content')
-@foreach($allChildren as $registeredChild)
-    @include('partials.registration-whatsapp', ['student' => $registeredChild])
-@endforeach
 <!-- Welcome Banner (Figma Match: Deep Blue with Warm Highlights) -->
 <div class="student-hero-banner position-relative overflow-hidden">
     <div class="row align-items-center position-relative z-1">

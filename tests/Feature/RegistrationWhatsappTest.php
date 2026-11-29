@@ -10,7 +10,7 @@ class RegistrationWhatsappTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_registration_code_and_whatsapp_link_are_available_only_to_owner(): void
+    public function test_registration_receipt_is_private_and_whatsapp_confirmation_is_removed(): void
     {
         $this->seed(\Database\Seeders\DatabaseSeeder::class);
         Setting::set('institution_whatsapp', '081234567890');
@@ -25,11 +25,9 @@ class RegistrationWhatsappTest extends TestCase
         $this->get($url)->assertForbidden();
         $this->actingAs($other)->get($url)->assertForbidden();
         $this->actingAs($owner)->get($url)->assertOk()
-            ->assertSee('REG-TEST-OWNER')->assertSee('Konfirmasi via WhatsApp')
+            ->assertSee('REG-TEST-OWNER')->assertDontSee('Konfirmasi via WhatsApp')
             ->assertDontSee('BimbaBravo2026!');
-        $this->assertStringStartsWith('https://wa.me/6281234567890?text=', $student->registration_whatsapp_url);
-        $this->assertStringContainsString('REG-TEST-OWNER', rawurldecode($student->registration_whatsapp_url));
-        $this->actingAs($owner)->get(route('parent.dashboard'))->assertOk()->assertSee('REG-TEST-OWNER');
+        $this->actingAs($owner)->get(route('parent.dashboard'))->assertOk()->assertDontSee('Konfirmasi via WhatsApp');
         $this->actingAs($other)->get(route('parent.dashboard'))->assertOk()->assertDontSee('REG-TEST-OWNER');
         $this->assertSame('pending', $student->fresh()->status);
     }

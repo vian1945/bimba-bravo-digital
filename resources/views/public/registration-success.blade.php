@@ -95,7 +95,6 @@
                         </ul>
                     </div>
 
-                    @include('partials.registration-whatsapp', ['student' => $student])
                     <div class="d-flex justify-content-center gap-3 flex-wrap">
                         <a href="{{ route('login') }}" class="btn btn-bimba-secondary px-4">
                             <i class="bi bi-box-arrow-in-right"></i> Masuk ke Portal Orang Tua
