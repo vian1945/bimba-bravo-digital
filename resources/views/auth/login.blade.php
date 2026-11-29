@@ -34,6 +34,7 @@
                         </div>
                     @endif
 
+                    @include('partials.google-login')
                     <form action="{{ route('login.attempt') }}" method="POST">
                         @csrf
                         <div class="mb-3">

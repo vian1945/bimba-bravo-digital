@@ -28,6 +28,7 @@
                         </div>
                     @endif
 
+                    @include('partials.google-login')
                     <form action="{{ route('register.attempt') }}" method="POST">
                         @csrf
 

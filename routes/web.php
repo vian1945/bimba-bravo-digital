@@ -57,6 +57,10 @@ Route::post('/midtrans/callback', [MidtransController::class, 'webhook']);
 |--------------------------------------------------------------------------
 */
 Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
+Route::middleware(['guest', 'throttle:15,1'])->group(function () {
+    Route::get('/auth/google', [\App\Http\Controllers\GoogleLoginController::class, 'redirect'])->block(30, 30)->name('google.login');
+    Route::get('/auth/google/callback', [\App\Http\Controllers\GoogleLoginController::class, 'callback'])->block(30, 30)->name('google.callback');
+});
 Route::post('/register', [AuthController::class, 'register'])->middleware('throttle:10,1')->block(30, 30)->name('register.attempt');
 Route::middleware('guest')->group(function () {
     Route::get('/verifikasi-whatsapp', [\App\Http\Controllers\WhatsappVerificationController::class, 'show'])->name('whatsapp.verify');
