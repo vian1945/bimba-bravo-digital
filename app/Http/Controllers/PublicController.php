@@ -194,8 +194,7 @@ class PublicController extends Controller
 
             // Generate registration number: REG-YYYYMM-XXXX
             $datePrefix = Carbon::now()->format('Ym');
-            $countToday = Student::where('registration_number', 'LIKE', "REG-{$datePrefix}-%")->count();
-            $regNumber = sprintf('REG-%s-%04d', $datePrefix, $countToday + 1);
+            $regNumber = 'REG-'.$datePrefix.'-'.strtoupper((string) \Illuminate\Support\Str::uuid());
 
             // Create student record with status 'pending'
             $student = Student::create([
@@ -243,6 +242,7 @@ class PublicController extends Controller
     public function registrationSuccess($regNumber)
     {
         $student = Student::where('registration_number', $regNumber)->with(['parent', 'program'])->firstOrFail();
+        abort_unless(Auth::check() && (Auth::id() === $student->parent_id || Auth::user()->role === 'admin'), 403);
         $invoice = Invoice::where('student_id', $student->id)->where('type', 'pendaftaran')->latest()->first();
 
         return view('public.registration-success', compact('student', 'invoice'));

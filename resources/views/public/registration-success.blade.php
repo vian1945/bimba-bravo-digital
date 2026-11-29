@@ -91,10 +91,11 @@
                         </p>
                         <ul class="list-unstyled small mb-0 font-monospace">
                             <li><strong>Email:</strong> {{ $student->parent->email }}</li>
-                            <li><strong>Kata Sandi Sementara:</strong> BimbaBravo2026!</li>
+                            <li>Gunakan kata sandi yang Anda buat saat mendaftar akun.</li>
                         </ul>
                     </div>
 
+                    @include('partials.registration-whatsapp', ['student' => $student])
                     <div class="d-flex justify-content-center gap-3 flex-wrap">
                         <a href="{{ route('login') }}" class="btn btn-bimba-secondary px-4">
                             <i class="bi bi-box-arrow-in-right"></i> Masuk ke Portal Orang Tua
