@@ -7,6 +7,7 @@ use App\Models\Product;
 use App\Models\Program;
 use App\Models\Schedule;
 use App\Models\Setting;
+use App\Models\Subject;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 
@@ -46,6 +47,23 @@ class DatabaseSeeder extends Seeder
                 'is_featured' => true,
             ]);
 
+            foreach ([
+                [$calistung, 'CAL', ['Membaca', 'Menulis', 'Berhitung']],
+                [$sd, 'SD', ['Bahasa Inggris', 'Matematika', 'Bahasa Indonesia', 'IPAS']],
+            ] as [$program, $prefix, $subjects]) {
+                foreach ($subjects as $index => $subject) {
+                    Subject::firstOrCreate([
+                        'program_id' => $program->id,
+                        'name' => $subject,
+                    ], [
+                        'code' => $prefix.'-'.($index + 1),
+                        'description' => $subject === 'IPAS'
+                            ? 'Untuk kelas 3–6 SD. Kelas 1 dan 2 tidak mendapatkan IPAS.'
+                            : 'Bagian dari '.$program->name.'. Materi mengikuti tingkat dan kebutuhan belajar siswa.',
+                    ]);
+                }
+            }
+
             foreach (config('bimba.timetable') as $day => $sessions) {
                 foreach ($sessions as [$start, $end, $groups]) {
                     foreach ($groups as $group) {
@@ -72,11 +90,21 @@ class DatabaseSeeder extends Seeder
                 }
             }
 
-            foreach (['modul-pembelajaran' => 'Modul Pembelajaran', 'ular-tangga-pembelajaran' => 'Ular Tangga Pembelajaran'] as $slug => $name) {
+            foreach ([
+                'modul-pembelajaran' => 'Modul Pembelajaran',
+                'ular-tangga-pembelajaran' => 'Ular Tangga Pembelajaran',
+                'flashcard' => 'Flashcard',
+                'worksheet' => 'Worksheet',
+            ] as $slug => $name) {
                 Product::firstOrCreate(['slug' => $slug], [
                     'name' => $name,
                     'description' => $name.' Bimba Bravo. Hubungi lembaga untuk informasi harga dan ketersediaan.',
-                    'category' => $slug === 'modul-pembelajaran' ? 'Modul Belajar' : 'Permainan Edukasi',
+                    'category' => match ($slug) {
+                        'modul-pembelajaran' => 'Modul Belajar',
+                        'flashcard' => 'Flashcard',
+                        'worksheet' => 'Worksheet',
+                        default => 'Permainan Edukasi',
+                    },
                     'price' => null,
                     'stock' => null,
                     'is_active' => true,

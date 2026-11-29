@@ -26,7 +26,8 @@ class BimbaInformationTest extends TestCase
         $this->assertDatabaseCount('programs', 2);
         $this->assertDatabaseCount('classes', 7);
         $this->assertDatabaseCount('schedules', 21);
-        $this->assertDatabaseCount('products', 2);
+        $this->assertDatabaseCount('products', 4);
+        $this->assertDatabaseCount('subjects', 7);
         $this->assertDatabaseCount('users', 0);
         $this->assertSame('0211234567', Setting::get('institution_phone'));
         $this->assertNull(Program::first()->monthly_fee);
