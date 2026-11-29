@@ -15,7 +15,8 @@
         button.primary { background: #006887; color: white; border-color: #006887; }
         .receipt { width: {{ $paper === 'a4' ? '80' : $paper }}mm; margin: 24px auto; padding: 4mm; background: white; font: {{ $paper === '58' ? '10' : '11' }}px/1.45 'Courier New', monospace; overflow-wrap: anywhere; }
         .center { text-align: center; }
-        .brand { font-size: 17px; font-weight: bold; letter-spacing: 1px; }
+        .receipt-logo { width: 46mm; max-width: 100%; aspect-ratio: 2.8; overflow: hidden; margin: 0 auto 2mm; }
+        .receipt-logo img { display: block; width: 100%; height: auto; transform: translateY(-29%); }
         .muted { font-size: 10px; }
         .divider { border: 0; border-top: 1px dashed #111; margin: 10px 0; }
         .sandbox { border: 2px solid #111; padding: 6px; margin: 10px 0; font-weight: bold; text-align: center; }
@@ -30,6 +31,7 @@
         @media print {
             html, body { background: white; margin: 0; padding: 0; }
             .toolbar { display: none !important; }
+            .receipt-logo img { filter: grayscale(1) contrast(1.6); }
             .receipt { margin: {{ $paper === 'a4' ? '0 auto' : '0' }}; max-width: 100%; break-inside: avoid; }
         }
     </style>
@@ -52,7 +54,7 @@
     </aside>
     <main class="receipt" aria-label="Struk pembayaran">
         <header class="center">
-            <div class="brand">BIMBA BRAVO</div>
+            <div class="receipt-logo"><img src="data:image/jpeg;base64,{{ base64_encode(file_get_contents(public_path('images/logo-bimba-bravo-receipt.jpg'))) }}" alt="Logo BIMBA BRAVO"></div>
             <div>Bimbingan Belajar Calistung dan SD</div>
             <hr class="divider">
             <strong>STRUK PEMBAYARAN</strong>
