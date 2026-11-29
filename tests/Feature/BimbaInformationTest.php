@@ -30,7 +30,7 @@ class BimbaInformationTest extends TestCase
         $this->assertDatabaseCount('subjects', 7);
         $this->assertDatabaseCount('users', 0);
         $this->assertSame('0211234567', Setting::get('institution_phone'));
-        $this->assertNull(Program::first()->monthly_fee);
+        $this->assertEquals(135000, Program::first()->monthly_fee);
         $this->assertSame(0, Schedule::whereNotNull('tutor_id')->count());
     }
 
@@ -82,7 +82,7 @@ class BimbaInformationTest extends TestCase
                 ->assertDontSee('6281234567890')
                 ->assertDontSee('98%');
         }
-        $this->get('/program/calistung')->assertSee('Hubungi admin')->assertDontSee('Gratis');
+        $this->get('/program/calistung')->assertSee('Rp 135.000')->assertSee('Rp 100.000')->assertDontSee('Gratis');
         $this->get('/jadwal?day=Minggu')->assertOk()->assertSee('10:00 - 11:00 WIB');
         $this->get('/jadwal?day=Minggu')->assertViewHas('schedules', fn ($items) => $items->count() === 7 && $items->every(fn ($s) => $s->day_of_week === 'Minggu'));
     }
@@ -120,6 +120,7 @@ class BimbaInformationTest extends TestCase
     public function test_registration_with_unknown_fees_does_not_issue_an_invoice(): void
     {
         $this->seed();
+        Program::query()->update(['registration_fee' => null, 'monthly_fee' => null]);
         $parent = User::factory()->create();
         $this->actingAs($parent)->post('/daftar', [
             'parent_name' => $parent->name, 'parent_email' => $parent->email,

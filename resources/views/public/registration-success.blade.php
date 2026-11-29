@@ -70,10 +70,10 @@
 
                             @if($invoice->status !== 'paid')
                                 <p class="small mb-3" style="color: var(--bb-text-secondary);">
-                                    Selesaikan biaya pendaftaran untuk mengaktifkan status siswa dan mengamankan kuota kelompok belajar pilihan Anda.
+                                    Selesaikan biaya pendaftaran. Aktivasi siswa dan penempatan kelompok belajar tetap menunggu verifikasi admin.
                                 </p>
                                 <a href="{{ route('payment.show', $invoice->invoice_number) }}" class="btn btn-bimba-primary py-2 fw-bold d-inline-flex align-items-center justify-content-center gap-2">
-                                    <i class="bi bi-qr-code-scan fs-5"></i> Bayar Sekarang Melalui QRIS Dinamis
+                                    <i class="bi bi-credit-card fs-5"></i> Bayar Pendaftaran melalui Midtrans
                                 </a>
                             @else
                                 <div class="text-success small fw-bold">

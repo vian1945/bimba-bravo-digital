@@ -5,6 +5,17 @@ use App\Services\MidtransService;
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;
 
+Artisan::command('tarif:sync', function () {
+    \Illuminate\Support\Facades\DB::transaction(function () {
+        foreach (config('fees.monthly') as $slug => $amount) {
+            \App\Models\Program::where('slug', $slug)->update([
+                'registration_fee' => config('fees.registration'), 'monthly_fee' => $amount,
+            ]);
+        }
+    });
+    $this->info('Tarif SD dan Calistung: pendaftaran Rp100.000; SPP Rp135.000/bulan. Tagihan lama tidak diubah.');
+})->purpose('Terapkan tarif program yang dikonfirmasi mitra tanpa mengubah riwayat transaksi');
+
 Artisan::command('modul:import', function () {
     $packages = json_decode(file_get_contents(resource_path('data/module-packages.json')), true, 512, JSON_THROW_ON_ERROR);
     foreach ($packages as $package) {
