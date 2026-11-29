@@ -6,10 +6,12 @@ use App\Http\Controllers\Controller;
 use App\Models\Invoice;
 use App\Models\Notification;
 use App\Models\Payment;
+use App\Models\PaymentAttempt;
 use App\Models\Student;
-use App\Services\MidtransService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 
 class InvoiceController extends Controller
 {
@@ -68,7 +70,7 @@ class InvoiceController extends Controller
 
         $student = Student::findOrFail($validated['student_id']);
 
-        $invNumber = sprintf('INV-%s-%s-%04d', strtoupper(substr($validated['type'], 0, 3)), date('Ym'), Invoice::count() + 1);
+        $invNumber = 'INV-'.strtoupper(substr($validated['type'], 0, 3)).'-'.Str::uuid();
 
         $invoice = Invoice::create([
             'invoice_number' => $invNumber,
@@ -78,14 +80,10 @@ class InvoiceController extends Controller
             'type' => $validated['type'],
             'title' => $validated['title'],
             'amount' => $validated['amount'],
-            'period_month' => $validated['period_month'],
+            'period_month' => $validated['period_month'] ?? null,
             'due_date' => $validated['due_date'],
             'status' => 'unpaid',
         ]);
-
-        // Generate QRIS transaction
-        $midtrans = app(MidtransService::class);
-        $midtrans->createQrisTransaction($invoice);
 
         // Notify parent
         Notification::create([
@@ -108,42 +106,47 @@ class InvoiceController extends Controller
 
     public function markAsPaid(Request $request, $id)
     {
-        $invoice = Invoice::findOrFail($id);
+        return DB::transaction(function () use ($request, $id) {
+            $invoice = Invoice::lockForUpdate()->findOrFail($id);
+            abort_if($invoice->status === 'paid' || $invoice->gateway_status === 'refund'
+                || PaymentAttempt::where('invoice_id', $id)->exists(), 409, 'Tagihan sudah dibayar atau memiliki order Midtrans. Rekonsiliasi status gateway terlebih dahulu.');
 
-        $validated = $request->validate([
-            'payment_method' => 'required|string|max:100',
-            'admin_notes' => 'nullable|string|max:255',
-        ]);
+            $validated = $request->validate([
+                'payment_method' => 'required|string|max:100',
+                'admin_notes' => 'nullable|string|max:255',
+            ]);
 
-        $invoice->update([
-            'status' => 'paid',
-            'paid_at' => Carbon::now(),
-            'payment_method' => $validated['payment_method'],
-        ]);
+            $invoice->update([
+                'status' => 'paid',
+                'paid_at' => Carbon::now(),
+                'payment_method' => $validated['payment_method'],
+            ]);
 
-        Payment::create([
-            'invoice_id' => $invoice->id,
-            'transaction_id' => 'MANUAL-'.time(),
-            'order_id' => $invoice->invoice_number,
-            'gross_amount' => $invoice->amount,
-            'payment_type' => $validated['payment_method'],
-            'transaction_status' => 'settlement',
-            'transaction_time' => Carbon::now(),
-            'settlement_time' => Carbon::now(),
-            'raw_response' => json_encode(['manual_confirmation_by' => auth()->user()->name, 'notes' => $validated['admin_notes']]),
-        ]);
+            Payment::create([
+                'invoice_id' => $invoice->id,
+                'transaction_id' => 'MANUAL-'.Str::uuid(),
+                'order_id' => $invoice->invoice_number,
+                'gross_amount' => $invoice->amount,
+                'payment_type' => $validated['payment_method'],
+                'transaction_status' => 'settlement',
+                'transaction_time' => Carbon::now(),
+                'settlement_time' => Carbon::now(),
+                'raw_response' => json_encode(['manual_confirmation_by' => auth()->user()->name, 'notes' => $validated['admin_notes'] ?? null]),
+            ]);
 
-        // If registration invoice, activate student
-        if ($invoice->type === 'pendaftaran' && $invoice->student) {
-            $invoice->student->update(['status' => 'active', 'enrolled_at' => Carbon::now()]);
-        }
+            // If registration invoice, activate student
+            if ($invoice->type === 'pendaftaran' && $invoice->student) {
+                $invoice->student->update(['status' => 'active', 'enrolled_at' => Carbon::now()]);
+            }
 
-        return back()->with('success', 'Tagihan berhasil ditandai sebagai LUNAS.');
+            return back()->with('success', 'Tagihan berhasil ditandai sebagai LUNAS.');
+        }, 3);
     }
 
     public function destroy($id)
     {
         $invoice = Invoice::findOrFail($id);
+        abort_if($invoice->payments()->exists() || PaymentAttempt::where('invoice_id', $id)->exists(), 409, 'Riwayat transaksi pembayaran harus dipertahankan.');
         if ($invoice->status === 'paid') {
             return back()->with('error', 'Tagihan yang sudah lunas tidak dapat dihapus.');
         }

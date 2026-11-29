@@ -34,9 +34,12 @@ Route::post('/kontak/saran', [PublicController::class, 'storeFeedback'])->name('
 | Payment & Midtrans QRIS Routes
 |--------------------------------------------------------------------------
 */
-Route::get('/pembayaran/{invoiceNumber}', [MidtransController::class, 'show'])->name('payment.show');
-Route::get('/pembayaran/{invoiceNumber}/status', [MidtransController::class, 'checkStatus'])->name('payment.status');
-Route::post('/pembayaran/{invoiceNumber}/simulasi', [MidtransController::class, 'simulatePayment'])->name('payment.simulate');
+Route::middleware(['auth', 'role:admin,parent'])->group(function () {
+    Route::get('/pembayaran/{invoiceNumber}', [MidtransController::class, 'show'])->name('payment.show');
+    Route::get('/pembayaran/{invoiceNumber}/status', [MidtransController::class, 'checkStatus'])->name('payment.status');
+    Route::get('/pembayaran/{invoiceNumber}/struk', [MidtransController::class, 'receipt'])->name('payment.receipt');
+    Route::post('/pembayaran/{invoiceNumber}/snap-token', [MidtransController::class, 'token'])->middleware('throttle:10,1')->name('payment.token');
+});
 Route::post('/api/midtrans/callback', [MidtransController::class, 'webhook'])->name('midtrans.webhook');
 Route::post('/midtrans/callback', [MidtransController::class, 'webhook']);
 
