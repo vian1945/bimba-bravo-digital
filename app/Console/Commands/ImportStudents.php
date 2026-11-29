@@ -35,14 +35,22 @@ class ImportStudents extends Command
                 $photos[$row['hash']] = $bytes;
             }
             $directory = storage_path('app/private/students');
-            if (! is_dir($directory) && ! mkdir($directory, 0750, true)) {
+            if (! is_dir($directory) && ! mkdir($directory, 0755, true)) {
                 throw new \RuntimeException('Folder foto tidak dapat dibuat.');
+            }
+            // Console may run as root while HTTP runs as www-data.
+            // Files remain outside public/ and are served through admin authorization.
+            if (! chmod($directory, 0755)) {
+                throw new \RuntimeException('Izin folder foto tidak dapat diperbarui.');
             }
             // Foto diverifikasi sebelum database diubah. Paket tidak diekstrak bebas.
             foreach ($photos as $hash => $bytes) {
                 $path = $directory.'/photo-'.$hash.'.jpg';
                 if (! is_file($path) && file_put_contents($path, $bytes) === false) {
                     throw new \RuntimeException('Foto tidak dapat disimpan. Periksa izin volume.');
+                }
+                if (! chmod($path, 0644)) {
+                    throw new \RuntimeException('Izin baca foto tidak dapat diperbarui.');
                 }
             }
             $created = 0;
