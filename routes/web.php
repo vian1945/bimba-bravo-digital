@@ -15,6 +15,10 @@ Route::get('/admin/students/{student}/photo', \App\Http\Controllers\StudentPhoto
 
 Route::get('/materi/{material}/unduh', \App\Http\Controllers\MaterialDownloadController::class)
     ->middleware(['auth', 'role:admin,parent'])->name('materials.download');
+Route::middleware(['auth', 'role:admin,parent'])->group(function () {
+    Route::get('/belajar/{material}', [\App\Http\Controllers\ModuleReaderController::class, 'show'])->name('materials.read');
+    Route::get('/belajar/{material}/halaman/{page}', [\App\Http\Controllers\ModuleReaderController::class, 'image'])->whereNumber('page')->name('materials.page');
+});
 
 /*
 |--------------------------------------------------------------------------

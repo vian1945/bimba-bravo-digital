@@ -8,7 +8,7 @@ use Illuminate\Http\Request;
 
 class MaterialDownloadController extends Controller
 {
-    public function __invoke(Request $request, LearningMaterial $material)
+    protected function materialPath(Request $request, LearningMaterial $material): string
     {
         $user = $request->user();
         if ($user->role !== 'admin') {
@@ -23,7 +23,12 @@ class MaterialDownloadController extends Controller
         $path = storage_path('app/private/'.$material->file_path);
         abort_unless(is_file($path), 404);
 
-        return response()->download($path, $material->slug.'.zip', [
+        return $path;
+    }
+
+    public function __invoke(Request $request, LearningMaterial $material)
+    {
+        return response()->download($this->materialPath($request, $material), $material->slug.'.zip', [
             'Content-Type' => 'application/zip',
             'Cache-Control' => 'private, no-store',
             'X-Content-Type-Options' => 'nosniff',

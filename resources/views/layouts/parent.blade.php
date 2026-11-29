@@ -196,7 +196,7 @@
                 <i class="bi bi-patch-check-fill"></i> Piagam & Sertifikat
             </a>
             <a href="{{ route('parent.materials.index') }}" class="nav-link {{ request()->routeIs('parent.materials*') ? 'active' : '' }}">
-                <i class="bi bi-journal-text"></i> Materi & Worksheet
+                <i class="bi bi-journal-text"></i> Belajar & Modul
             </a>
 
             <!-- Nav Section: Administrasi & Lainnya -->
