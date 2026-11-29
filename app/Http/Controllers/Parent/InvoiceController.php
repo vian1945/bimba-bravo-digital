@@ -4,7 +4,6 @@ namespace App\Http\Controllers\Parent;
 
 use App\Http\Controllers\Controller;
 use App\Models\Invoice;
-use App\Services\MidtransService;
 
 class InvoiceController extends Controller
 {
@@ -12,6 +11,8 @@ class InvoiceController extends Controller
     {
         $user = auth()->user();
         $invoices = Invoice::where('user_id', $user->id)
+            ->where(fn ($query) => $query->whereNull('student_id')
+                ->orWhereHas('student', fn ($student) => $student->where('parent_id', $user->id)))
             ->with(['student.program', 'product'])
             ->latest()
             ->paginate(15);
@@ -24,15 +25,10 @@ class InvoiceController extends Controller
         $user = auth()->user();
         $invoice = Invoice::where('id', $id)
             ->where('user_id', $user->id)
+            ->where(fn ($query) => $query->whereNull('student_id')
+                ->orWhereHas('student', fn ($student) => $student->where('parent_id', $user->id)))
             ->with(['student.program', 'product', 'payments'])
             ->firstOrFail();
-
-        // If unpaid and QRIS not generated, generate now
-        if (! $invoice->qr_string && $invoice->status !== 'paid') {
-            $midtrans = app(MidtransService::class);
-            $midtrans->createQrisTransaction($invoice);
-            $invoice->refresh();
-        }
 
         return redirect()->route('payment.show', ['invoiceNumber' => $invoice->invoice_number]);
     }

@@ -44,31 +44,27 @@
                     <div class="col-md-6">
                         <span class="text-muted small">Status Pelunasan:</span>
                         <div class="fw-bold {{ $invoice->status === 'paid' ? 'text-success' : 'text-warning' }}">
-                            {{ $invoice->paid_at ? 'Lunas pada ' . $invoice->paid_at->format('d M Y H:i:s') : 'Belum Lunas' }}
+                            {!! $invoice->status_badge !!}
                         </div>
                     </div>
                 </div>
 
                 <!-- Midtrans QRIS Info Section -->
                 <div class="p-4 bg-light rounded-4 border mb-4">
-                    <h6 class="fw-bold text-dark mb-3"><i class="bi bi-qr-code-scan text-primary me-2"></i> Integrasi Midtrans Dynamic QRIS</h6>
+                    <h6 class="fw-bold text-dark mb-3"><i class="bi bi-qr-code-scan text-primary me-2"></i> Integrasi Midtrans Snap Sandbox</h6>
                     <div class="row align-items-center">
                         <div class="col-sm-4 text-center">
-                            @if($invoice->qr_image_url)
-                                <img src="{{ $invoice->qr_image_url }}" alt="QRIS" class="img-fluid rounded border bg-white p-2 shadow-sm" style="width: 140px; height: 140px;">
-                            @else
-                                <div class="p-3 bg-white border rounded text-muted small">QRIS Belum Dibuat</div>
-                            @endif
+                            <div class="p-3 bg-white border rounded text-muted small">Snap Sandbox<br>QRIS dan metode lain ditampilkan oleh Midtrans</div>
                         </div>
                         <div class="col-sm-8">
                             <ul class="list-unstyled small d-flex flex-column gap-2 mb-0">
                                 <li><strong>Transaction ID:</strong> <span class="font-monospace text-muted">{{ $invoice->midtrans_transaction_id ?: '-' }}</span></li>
-                                <li><strong>Metode:</strong> {{ $invoice->payment_method ?: 'QRIS Dinamis' }}</li>
-                                <li><strong>Mode Sandbox:</strong> <span class="badge bg-warning text-dark">{{ config('midtrans.simulation_mode') ? 'Simulasi Aktif' : 'Real Midtrans API' }}</span></li>
+                                <li><strong>Metode:</strong> {{ $invoice->payment_method ?: 'Midtrans Snap' }}</li>
+                                <li><strong>Mode Sandbox:</strong> <span class="badge bg-warning text-dark">Sandbox API</span></li>
                             </ul>
                             <div class="mt-3">
                                 <a href="{{ route('payment.show', $invoice->invoice_number) }}" target="_blank" class="btn btn-sm btn-outline-primary">
-                                    <i class="bi bi-box-arrow-up-right me-1"></i> Buka Layar QRIS Pembayar
+                                    <i class="bi bi-box-arrow-up-right me-1"></i> Buka Halaman Pembayaran
                                 </a>
                             </div>
                         </div>
@@ -92,7 +88,7 @@
                                 <tr>
                                     <td class="font-monospace">{{ $pm->transaction_id }}</td>
                                     <td>Rp {{ number_format($pm->gross_amount, 0, ',', '.') }}</td>
-                                    <td><span class="badge bg-success">{{ $pm->transaction_status }}</span></td>
+                                    <td><span class="badge {{ in_array($pm->transaction_status, ['settlement', 'capture']) ? 'bg-success' : 'bg-secondary' }}">{{ $pm->transaction_status }}</span></td>
                                     <td>{{ $pm->settlement_time ? $pm->settlement_time->format('d M Y H:i:s') : '-' }}</td>
                                 </tr>
                             @empty
@@ -109,7 +105,7 @@
                     </a>
 
                     <div class="d-flex gap-2">
-                        @if($invoice->status !== 'paid')
+                        @if($invoice->status !== 'paid' && !$invoice->paymentAttempts()->exists() && $invoice->gateway_status !== 'refund')
                             <button type="button" class="btn btn-success fw-bold px-3" data-bs-toggle="modal" data-bs-target="#manualPaidModal">
                                 <i class="bi bi-cash-stack me-1"></i> Konfirmasi Pembayaran Kasir (Manual)
                             </button>

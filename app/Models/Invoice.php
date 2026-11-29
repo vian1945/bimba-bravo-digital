@@ -28,6 +28,7 @@ class Invoice extends Model
         'qr_string',
         'qr_image_url',
         'paid_at',
+        'gateway_status',
     ];
 
     protected $casts = [
@@ -61,8 +62,17 @@ class Invoice extends Model
         return $this->hasMany(Payment::class);
     }
 
+    public function paymentAttempts(): HasMany
+    {
+        return $this->hasMany(PaymentAttempt::class);
+    }
+
     public function getStatusBadgeAttribute(): string
     {
+        if (in_array($this->gateway_status, ['refund', 'partial_refund'])) {
+            return '<span class="badge bg-info text-dark">'.($this->gateway_status === 'refund' ? 'Dana dikembalikan' : 'Dana dikembalikan sebagian').'</span>';
+        }
+
         return match ($this->status) {
             'paid' => '<span class="badge bg-success"><i class="bi bi-check-circle-fill me-1"></i>Lunas</span>',
             'pending' => '<span class="badge bg-warning text-dark"><i class="bi bi-clock-history me-1"></i>Menunggu Pembayaran</span>',

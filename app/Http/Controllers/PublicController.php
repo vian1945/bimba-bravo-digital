@@ -10,7 +10,6 @@ use App\Models\Program;
 use App\Models\Schedule;
 use App\Models\Student;
 use App\Models\Tutor;
-use App\Services\MidtransService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -230,10 +229,6 @@ class PublicController extends Controller
                     'due_date' => Carbon::now()->addDays(3),
                     'status' => 'unpaid',
                 ]);
-
-                // Pre-generate dynamic QRIS for immediate payment option
-                $midtrans = app(MidtransService::class);
-                $midtrans->createQrisTransaction($invoice);
             }
 
             return $regNumber;
@@ -312,11 +307,8 @@ class PublicController extends Controller
             'status' => 'unpaid',
         ]);
 
-        $midtrans = app(MidtransService::class);
-        $midtrans->createQrisTransaction($invoice);
-
         return redirect()->route('payment.show', ['invoiceNumber' => $invoice->invoice_number])
-            ->with('success', 'Pesanan modul berhasil dibuat! Silakan selesaikan pembayaran melalui QRIS dinamis di bawah ini.');
+            ->with('success', 'Pesanan modul berhasil dibuat! Silakan lanjutkan pembayaran melalui Midtrans Sandbox.');
     }
 
     /**

@@ -13,6 +13,7 @@ class PaymentEvent extends Model
 
     protected $fillable = [
         'order_id',
+        'event_key',
         'event_name',
         'payload',
         'ip_address',

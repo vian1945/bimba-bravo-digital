@@ -5,269 +5,155 @@ namespace App\Services;
 use App\Models\Invoice;
 use App\Models\Notification;
 use App\Models\Payment;
+use App\Models\PaymentAttempt;
 use App\Models\PaymentEvent;
-use App\Models\Student;
-use Carbon\Carbon;
-use Illuminate\Support\Facades\Http;
-use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 
 class MidtransService
 {
-    protected string $serverKey;
+    public function __construct(private MidtransGateway $gateway) {}
 
-    protected string $clientKey;
-
-    protected bool $isProduction;
-
-    protected bool $simulationMode;
-
-    protected string $apiBaseUrl;
-
-    public function __construct()
+    public function createSnapToken(Invoice $invoice): string
     {
-        $this->serverKey = config('midtrans.server_key', 'SB-Mid-server-DEMO-BIMBABRAVO');
-        $this->clientKey = config('midtrans.client_key', 'SB-Mid-client-DEMO-BIMBABRAVO');
-        $this->isProduction = (bool) config('midtrans.is_production', false);
-        $this->simulationMode = (bool) config('midtrans.simulation_mode', true);
+        abort_unless($this->gateway->ready(), 503, 'Key Midtrans Sandbox belum dikonfigurasi.');
+        [$attempt, $created] = DB::transaction(function () use ($invoice) {
+            $invoice = Invoice::lockForUpdate()->findOrFail($invoice->id);
+            abort_if($invoice->status === 'paid' || in_array($invoice->gateway_status, ['refund', 'partial_refund']), 409, 'Tagihan sudah dibayar atau dikembalikan.');
+            abort_if($invoice->due_date->endOfDay()->isPast(), 409, 'Tagihan melewati jatuh tempo. Hubungi admin.');
+            abort_if((float) $invoice->amount < 1 || floor((float) $invoice->amount) !== (float) $invoice->amount, 422, 'Nominal harus berupa Rupiah bulat dan positif.');
+            $attempt = PaymentAttempt::where('invoice_id', $invoice->id)->latest('id')->first();
+            if ($attempt && ! in_array($attempt->status, ['deny', 'cancel', 'expire', 'failure'])) {
+                abort_unless($attempt->snap_token, 409, 'Order sebelumnya masih diproses atau perlu rekonsiliasi admin. Jangan membayar ulang.');
 
-        $this->apiBaseUrl = $this->isProduction
-            ? 'https://api.midtrans.com/v2'
-            : 'https://api.sandbox.midtrans.com/v2';
-    }
-
-    public function isSimulation(): bool
-    {
-        // If simulation flag is true or server key is placeholder, use simulation mode
-        return $this->simulationMode || str_contains($this->serverKey, 'DEMO') || str_contains($this->serverKey, 'xxxx');
-    }
-
-    /**
-     * Create Dynamic QRIS transaction
-     */
-    public function createQrisTransaction(Invoice $invoice): array
-    {
-        $orderId = $invoice->invoice_number;
-        $grossAmount = (int) $invoice->amount;
-
-        // If not in simulation mode, attempt real Midtrans Sandbox/Production API
-        if (! $this->isSimulation()) {
-            try {
-                $response = Http::withHeaders([
-                    'Accept' => 'application/json',
-                    'Content-Type' => 'application/json',
-                    'Authorization' => 'Basic '.base64_encode($this->serverKey.':'),
-                ])->post("{$this->apiBaseUrl}/charge", [
-                    'payment_type' => 'qris',
-                    'transaction_details' => [
-                        'order_id' => $orderId,
-                        'gross_amount' => $grossAmount,
-                    ],
-                    'customer_details' => [
-                        'first_name' => $invoice->user->name ?? 'Pelanggan BIMBA',
-                        'email' => $invoice->user->email ?? 'pelanggan@bimbabravo.test',
-                        'phone' => $invoice->user->phone ?? '081234567890',
-                    ],
-                    'item_details' => [
-                        [
-                            'id' => 'ITEM-'.$invoice->id,
-                            'price' => $grossAmount,
-                            'quantity' => 1,
-                            'name' => substr($invoice->title, 0, 50),
-                        ],
-                    ],
-                    'qris' => [
-                        'acquirer' => 'gopay',
-                    ],
-                ]);
-
-                if ($response->successful()) {
-                    $body = $response->json();
-                    $qrString = $body['qr_string'] ?? null;
-                    $qrImageUrl = null;
-
-                    if (! empty($body['actions'])) {
-                        foreach ($body['actions'] as $action) {
-                            if ($action['name'] === 'generate-qr-code') {
-                                $qrImageUrl = $action['url'];
-                                break;
-                            }
-                        }
-                    }
-
-                    if (! $qrImageUrl && $qrString) {
-                        $qrImageUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=300x300&data='.urlencode($qrString);
-                    }
-
-                    $invoice->update([
-                        'midtrans_transaction_id' => $body['transaction_id'] ?? null,
-                        'payment_method' => 'qris_midtrans',
-                        'qr_string' => $qrString,
-                        'qr_image_url' => $qrImageUrl,
-                        'status' => 'pending',
-                    ]);
-
-                    return [
-                        'success' => true,
-                        'is_simulation' => false,
-                        'transaction_id' => $body['transaction_id'] ?? null,
-                        'order_id' => $orderId,
-                        'gross_amount' => $grossAmount,
-                        'qr_string' => $qrString,
-                        'qr_image_url' => $qrImageUrl,
-                        'expire_time' => $body['expiry_time'] ?? Carbon::now()->addMinutes(30)->toDateTimeString(),
-                    ];
-                }
-
-                Log::warning('Midtrans API charge failed: '.$response->body());
-            } catch (\Throwable $e) {
-                Log::error('Midtrans Exception: '.$e->getMessage());
+                return [$attempt, false];
             }
+
+            return [PaymentAttempt::create([
+                'invoice_id' => $invoice->id,
+                'order_id' => 'BB-'.$invoice->id.'-'.Str::uuid(),
+                'amount' => $invoice->amount,
+            ]), true];
+        }, 3);
+
+        if (! $created) {
+            return $attempt->snap_token;
         }
+        // Commit the reservation before the API call; an ambiguous timeout must not create another order.
+        try {
+            $token = $this->gateway->token([
+                'transaction_details' => ['order_id' => $attempt->order_id, 'gross_amount' => (int) $attempt->amount],
+                'customer_details' => array_filter([
+                    'first_name' => $invoice->user->name,
+                    'email' => $invoice->user->email,
+                    'phone' => $invoice->user->phone,
+                ]),
+                'item_details' => [[
+                    'id' => (string) $invoice->id, 'price' => (int) $attempt->amount,
+                    'quantity' => 1, 'name' => Str::limit($invoice->title, 47, ''),
+                ]],
+            ]);
+        } catch (\Throwable $e) {
+            abort(502, 'Midtrans belum dapat membuat token. Order disimpan untuk rekonsiliasi admin; jangan membayar ulang.');
+        }
+        DB::transaction(function () use ($attempt, $token) {
+            $invoice = Invoice::lockForUpdate()->findOrFail($attempt->invoice_id);
+            $locked = PaymentAttempt::lockForUpdate()->findOrFail($attempt->id);
+            $locked->snap_token = $token;
+            if ($locked->status === 'creating') {
+                $locked->status = 'pending';
+                if ($invoice->status !== 'paid') {
+                    $invoice->update(['status' => 'pending', 'payment_method' => 'midtrans_snap']);
+                }
+            }
+            $locked->save();
+        }, 3);
 
-        // Clean, structured Sandbox Simulation Mode
-        $simulatedTransactionId = 'SIM-TRX-'.strtoupper(bin2hex(random_bytes(6)));
-        $simulatedQrString = '00020101021226670016ID.CO.MIDTRANS01189360099990'.$orderId.'51440014ID.LINKAJA.WWW021529360099990520458125303360540'.$grossAmount.'5802ID5911BIMBABRAVO6007JAKARTA6304ABCD';
-        $simulatedQrUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=300x300&data='.urlencode($simulatedQrString);
-
-        $invoice->update([
-            'midtrans_transaction_id' => $simulatedTransactionId,
-            'payment_method' => 'qris_midtrans_simulation',
-            'qr_string' => $simulatedQrString,
-            'qr_image_url' => $simulatedQrUrl,
-            'status' => 'pending',
-        ]);
-
-        return [
-            'success' => true,
-            'is_simulation' => true,
-            'transaction_id' => $simulatedTransactionId,
-            'order_id' => $orderId,
-            'gross_amount' => $grossAmount,
-            'qr_string' => $simulatedQrString,
-            'qr_image_url' => $simulatedQrUrl,
-            'expire_time' => Carbon::now()->addMinutes(30)->toDateTimeString(),
-        ];
+        return $token;
     }
 
-    /**
-     * Verify Midtrans Signature Hash
-     */
-    public function verifySignature(string $orderId, string $statusCode, string $grossAmount, string $receivedSignature): bool
-    {
-        if ($this->isSimulation()) {
-            return true;
-        }
-
-        $calculated = hash('sha512', $orderId.$statusCode.$grossAmount.$this->serverKey);
-
-        return hash_equals($calculated, $receivedSignature);
-    }
-
-    /**
-     * Process Webhook / Notification Callback (Idempotent)
-     */
     public function handleNotification(array $payload, ?string $ip = null): array
     {
-        $orderId = $payload['order_id'] ?? null;
-        $transactionId = $payload['transaction_id'] ?? ('TRX-'.time());
-        $statusCode = $payload['status_code'] ?? '200';
-        $grossAmount = $payload['gross_amount'] ?? '0';
-        $transactionStatus = $payload['transaction_status'] ?? 'pending';
-        $paymentType = $payload['payment_type'] ?? 'qris';
-        $signatureKey = $payload['signature_key'] ?? '';
-
-        if (! $orderId) {
-            return ['status' => 'error', 'message' => 'Order ID is missing'];
+        abort_unless($this->gateway->ready(), 503, 'Midtrans Sandbox belum dikonfigurasi.');
+        $expected = hash('sha512', $payload['order_id'].$payload['status_code'].$payload['gross_amount'].config('midtrans.server_key'));
+        abort_unless(hash_equals($expected, $payload['signature_key']), 403, 'Signature tidak valid.');
+        $attempt = PaymentAttempt::where('order_id', $payload['order_id'])->firstOrFail();
+        // The signature does not sign transaction_status. Verify it server-to-server.
+        try {
+            $verified = $this->gateway->status($attempt->order_id);
+        } catch (\Throwable $e) {
+            abort(503, 'Status Midtrans belum dapat diverifikasi. Kirim ulang notifikasi.');
         }
 
-        // Log raw payment event for audit trail
-        PaymentEvent::create([
-            'order_id' => $orderId,
-            'event_name' => 'webhook_'.$transactionStatus,
-            'payload' => json_encode($payload),
-            'ip_address' => $ip,
-            'created_at' => Carbon::now(),
-        ]);
+        return $this->applyVerifiedStatus($attempt, $verified, $ip);
+    }
 
-        $invoice = Invoice::where('invoice_number', $orderId)->first();
-        if (! $invoice) {
-            return ['status' => 'error', 'message' => 'Invoice not found'];
+    public function syncOrder(string $orderId): array
+    {
+        $attempt = PaymentAttempt::where('order_id', $orderId)->firstOrFail();
+
+        return $this->applyVerifiedStatus($attempt, $this->gateway->status($orderId), null);
+    }
+
+    private function applyVerifiedStatus(PaymentAttempt $attempt, array $data, ?string $ip): array
+    {
+        abort_unless(($data['order_id'] ?? null) === $attempt->order_id
+            && isset($data['gross_amount'], $data['transaction_id'])
+            && is_numeric($data['gross_amount'])
+            && number_format((float) $data['gross_amount'], 2, '.', '') === $attempt->amount, 422, 'Order atau nominal tidak cocok.');
+        $status = $data['transaction_status'] ?? '';
+        abort_unless(in_array($status, ['pending', 'settlement', 'capture', 'deny', 'cancel', 'expire', 'failure', 'refund', 'partial_refund']), 422, 'Status tidak dikenali.');
+        if (in_array($status, ['settlement', 'capture'])) {
+            abort_unless((string) ($data['status_code'] ?? '') === '200'
+                && ($data['fraud_status'] ?? 'accept') === 'accept', 422, 'Transaksi belum lolos pemeriksaan fraud.');
         }
 
-        // Idempotency check: if invoice is already paid and event is settlement/capture, skip re-processing
-        if ($invoice->status === 'paid' && in_array($transactionStatus, ['settlement', 'capture'])) {
-            return ['status' => 'success', 'message' => 'Invoice already paid (idempotent skipped)'];
-        }
-
-        // Verify signature if not in simulation mode
-        if (! $this->isSimulation() && ! empty($signatureKey)) {
-            if (! $this->verifySignature($orderId, $statusCode, (string) $grossAmount, $signatureKey)) {
-                return ['status' => 'error', 'message' => 'Invalid signature key'];
+        return DB::transaction(function () use ($attempt, $data, $status, $ip) {
+            $invoice = Invoice::lockForUpdate()->findOrFail($attempt->invoice_id);
+            $attempt = PaymentAttempt::lockForUpdate()->findOrFail($attempt->id);
+            abort_unless($invoice->amount === $attempt->amount, 422, 'Nominal tagihan berubah; perlu rekonsiliasi admin.');
+            abort_if($attempt->transaction_id && $attempt->transaction_id !== $data['transaction_id'], 422, 'ID transaksi tidak cocok.');
+            $eventKey = hash('sha256', $attempt->order_id.'|'.$status.'|'.($data['refund_amount'] ?? '').'|'.($data['fraud_status'] ?? ''));
+            if (PaymentEvent::where('event_key', $eventKey)->exists()) {
+                return ['status' => 'success', 'message' => 'Notifikasi sudah diproses.'];
             }
-        }
-
-        // Determine target status
-        $isSuccess = in_array($transactionStatus, ['settlement', 'capture']);
-        $isExpired = in_array($transactionStatus, ['expire', 'expired']);
-        $isFailed = in_array($transactionStatus, ['cancel', 'deny', 'failure']);
-
-        if ($isSuccess) {
-            $invoice->update([
-                'status' => 'paid',
-                'paid_at' => Carbon::now(),
-                'midtrans_transaction_id' => $transactionId,
+            $previous = $attempt->status;
+            if ((in_array($previous, ['refund', 'partial_refund']) && ! in_array($status, ['refund', 'partial_refund']))
+                || ($previous === 'refund' && $status === 'partial_refund')
+                || (in_array($previous, ['settlement', 'capture']) && ! in_array($status, ['settlement', 'refund', 'partial_refund']))
+                || (in_array($previous, ['deny', 'cancel', 'expire', 'failure']) && $status === 'pending')) {
+                return ['status' => 'success', 'message' => 'Notifikasi lama diabaikan.'];
+            }
+            $attempt->update(['status' => $status, 'transaction_id' => $data['transaction_id']]);
+            $safeData = array_intersect_key($data, array_flip(['order_id', 'transaction_id', 'transaction_status', 'gross_amount', 'status_code', 'fraud_status', 'payment_type', 'transaction_time', 'settlement_time', 'refund_amount']));
+            PaymentEvent::create([
+                'order_id' => $attempt->order_id, 'event_key' => $eventKey,
+                'event_name' => 'verified_'.$status, 'payload' => json_encode($safeData),
+                'ip_address' => $ip, 'created_at' => now(),
             ]);
-
-            // Record payment entry
-            Payment::updateOrCreate(
-                ['order_id' => $orderId],
-                [
-                    'invoice_id' => $invoice->id,
-                    'transaction_id' => $transactionId,
-                    'gross_amount' => $invoice->amount,
-                    'payment_type' => $paymentType,
-                    'transaction_status' => 'settlement',
-                    'transaction_time' => Carbon::now(),
-                    'settlement_time' => Carbon::now(),
-                    'raw_response' => json_encode($payload),
-                ]
-            );
-
-            // If this is a registration invoice and attached to a student, activate student
-            if ($invoice->type === 'pendaftaran' && $invoice->student) {
-                $invoice->student->update([
-                    'status' => 'active',
-                    'enrolled_at' => Carbon::now(),
-                ]);
-
-                // Create notification for parent
+            Payment::updateOrCreate(['transaction_id' => $data['transaction_id']], [
+                'invoice_id' => $invoice->id, 'order_id' => $attempt->order_id,
+                'gross_amount' => $attempt->amount, 'payment_type' => $data['payment_type'] ?? 'midtrans_snap',
+                'transaction_status' => $status, 'transaction_time' => $data['transaction_time'] ?? now(),
+                'settlement_time' => $data['settlement_time'] ?? null, 'raw_response' => json_encode($safeData),
+            ]);
+            if (in_array($status, ['settlement', 'capture']) && $invoice->status !== 'paid' && ! in_array($invoice->gateway_status, ['refund', 'partial_refund'])) {
+                $invoice->update(['status' => 'paid', 'gateway_status' => $status, 'paid_at' => now(), 'midtrans_transaction_id' => $data['transaction_id']]);
+                // Admission remains subject to admin approval, independently of payment.
                 Notification::create([
-                    'user_id' => $invoice->user_id,
-                    'title' => 'Pembayaran Pendaftaran Berhasil!',
-                    'message' => 'Pembayaran pendaftaran siswa '.$invoice->student->full_name.' telah berhasil diverifikasi. Siswa kini berstatus AKTIF di BIMBA BRAVO.',
-                    'link_url' => route('parent.dashboard'),
-                    'type' => 'success',
+                    'user_id' => $invoice->user_id, 'title' => 'Pembayaran berhasil diterima',
+                    'message' => 'Tagihan '.$invoice->invoice_number.' telah diverifikasi Midtrans Sandbox.',
+                    'link_url' => route('parent.invoices'), 'type' => 'success',
                 ]);
-            } else {
-                // General success notification
-                Notification::create([
-                    'user_id' => $invoice->user_id,
-                    'title' => 'Pembayaran Berhasil Diterima',
-                    'message' => 'Tagihan '.$invoice->invoice_number.' ('.$invoice->title.') sebesar Rp '.number_format($invoice->amount, 0, ',', '.').' telah lunas.',
-                    'link_url' => route('parent.invoices'),
-                    'type' => 'success',
-                ]);
+            } elseif (in_array($status, ['refund', 'partial_refund'])) {
+                $invoice->update(['gateway_status' => $status, 'status' => $status === 'refund' ? 'cancelled' : 'paid']);
+            } elseif ($invoice->status !== 'paid' && (int) PaymentAttempt::where('invoice_id', $invoice->id)->max('id') === $attempt->id) {
+                $invoice->update(['gateway_status' => $status, 'status' => match ($status) {
+                    'expire' => 'expired', 'deny', 'cancel', 'failure' => 'cancelled', default => 'pending',
+                }]);
             }
-        } elseif ($isExpired) {
-            $invoice->update(['status' => 'expired']);
-        } elseif ($isFailed) {
-            $invoice->update(['status' => 'cancelled']);
-        }
 
-        return [
-            'status' => 'success',
-            'message' => 'Notification processed successfully',
-            'invoice_status' => $invoice->status,
-        ];
+            return ['status' => 'success', 'invoice_status' => $invoice->status];
+        }, 3);
     }
 }
