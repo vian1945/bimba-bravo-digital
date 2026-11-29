@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Invoice;
+use App\Models\User;
 use App\Services\MidtransGateway;
 use App\Services\MidtransService;
 use Illuminate\Http\Request;
@@ -12,7 +13,8 @@ class MidtransController extends Controller
     private function authorizedInvoice(string $number): Invoice
     {
         $invoice = Invoice::with(['student', 'user', 'payments'])->where('invoice_number', $number)->firstOrFail();
-        $user = auth()->user();
+        $user = request()->user();
+        abort_unless($user instanceof User, 401);
         abort_unless($user && ($user->isAdmin() || ($user->isParent()
             && $invoice->user_id === $user->id
             && (! $invoice->student_id || $invoice->student?->parent_id === $user->id))), 404);
@@ -27,10 +29,11 @@ class MidtransController extends Controller
         ]);
     }
 
-    public function token(string $invoiceNumber, MidtransService $service)
+    public function token(Request $request, string $invoiceNumber, MidtransService $service)
     {
         $invoice = $this->authorizedInvoice($invoiceNumber);
-        abort_unless(auth()->user()->isParent(), 403);
+        $user = $request->user();
+        abort_unless($user instanceof User && $user->isParent(), 403);
 
         return response()->json(['token' => $service->createSnapToken($invoice)])->header('Cache-Control', 'no-store');
     }
