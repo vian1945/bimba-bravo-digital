@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'BIMBA BRAVO Digital - Platform Bimbingan Belajar Calistung & SD Modern')</title>
     <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="{{ asset('images/logo-bimba-bravo.svg') }}">
+    <link rel="icon" type="image/svg+xml" href="{{ asset('images/logo-bimba-bravo.svg').'?v='.filemtime(public_path('images/logo-bimba-bravo.svg')) }}">
     <!-- Google Fonts: Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,7 +26,7 @@
         <div class="container d-flex align-items-center justify-content-between">
             <!-- Brand Logo -->
             <a class="navbar-brand d-flex align-items-center gap-2 py-1 m-0" href="{{ route('home') }}">
-                <img src="{{ asset('images/logo-bimba-bravo.svg') }}" alt="BIMBA BRAVO Digital" height="42" class="d-inline-block">
+                <img src="{{ asset('images/logo-bimba-bravo.svg').'?v='.filemtime(public_path('images/logo-bimba-bravo.svg')) }}" alt="BIMBA BRAVO Digital" height="42" class="d-inline-block">
             </a>
 
             <!-- Core Essential Links (Center) -->
@@ -79,7 +79,7 @@
     <div class="offcanvas offcanvas-end shadow-lg" tabindex="-1" id="sidebarPublicMenu" aria-labelledby="sidebarPublicMenuLabel" style="width: 380px; max-width: 90vw;">
         <div class="offcanvas-header p-3 border-bottom" style="background: linear-gradient(135deg, var(--bb-dark-blue) 0%, #005F87 100%);">
             <div class="d-flex align-items-center gap-2">
-                <img src="{{ asset('images/logo-bimba-bravo-white.svg') }}" alt="BIMBA BRAVO" height="34">
+                <img src="{{ asset('images/logo-bimba-bravo-white.svg').'?v='.filemtime(public_path('images/logo-bimba-bravo-white.svg')) }}" alt="BIMBA BRAVO" height="34">
             </div>
             <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
         </div>
@@ -232,7 +232,7 @@
             <div class="row g-4 pb-4">
                 <div class="col-lg-4 col-md-6">
                     <div class="mb-3">
-                        <img src="{{ asset('images/logo-bimba-bravo-white.svg') }}" alt="BIMBA BRAVO Digital" height="46">
+                        <img src="{{ asset('images/logo-bimba-bravo-white.svg').'?v='.filemtime(public_path('images/logo-bimba-bravo-white.svg')) }}" alt="BIMBA BRAVO Digital" height="46">
                     </div>
                     <p class="small text-white-50 mb-2">
                         {{ $institution['institution_tagline'] }}

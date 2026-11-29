@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'Portal Orang Tua & Siswa') - BIMBA BRAVO Digital</title>
     <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="{{ asset('images/logo-bimba-bravo.svg') }}">
+    <link rel="icon" type="image/svg+xml" href="{{ asset('images/logo-bimba-bravo.svg').'?v='.filemtime(public_path('images/logo-bimba-bravo.svg')) }}">
     <!-- Google Fonts: Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -161,7 +161,7 @@
         <!-- Brand Header -->
         <div class="brand-header d-flex align-items-center justify-content-between">
             <a href="{{ route('parent.dashboard') }}" class="text-decoration-none d-flex align-items-center gap-2">
-                <img src="{{ asset('images/logo-bimba-bravo-white.svg') }}" height="32" alt="BIMBA BRAVO">
+                <img src="{{ asset('images/logo-bimba-bravo-white.svg').'?v='.filemtime(public_path('images/logo-bimba-bravo-white.svg')) }}" height="32" alt="BIMBA BRAVO">
             </a>
             <button class="btn btn-sm text-white-50 d-lg-none" id="sidebarCloseBtn">
                 <i class="bi bi-x-lg"></i>
