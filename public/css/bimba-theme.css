@@ -79,6 +79,35 @@ p {
   color: var(--bb-text-secondary);
 }
 
+/* Preserve foreground contrast in the shared dark headers. */
+.text-white > h1, .text-white > h2, .text-white > h3,
+.text-white > h4, .text-white > h5, .text-white > h6,
+.text-white > p {
+  color: inherit;
+}
+
+.text-white .text-white-50,
+.student-hero-banner .text-white-50 {
+  color: #e6f4fb !important;
+}
+
+.student-hero-banner {
+  background: linear-gradient(135deg, #005f87, #004d70);
+  color: #fff;
+  padding: 28px;
+  margin-bottom: 24px;
+  border-radius: var(--bb-radius-xl);
+}
+
+.student-hero-banner h3 {
+  color: #fff;
+  line-height: 1.4;
+}
+
+@media (max-width: 575.98px) {
+  .student-hero-banner { padding: 20px; }
+}
+
 /* ==========================================================================
    Bootstrap Global Palette Overrides
    ========================================================================== */

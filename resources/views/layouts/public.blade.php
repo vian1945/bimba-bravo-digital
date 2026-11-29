@@ -15,7 +15,7 @@
     <!-- Bootstrap Icons -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <!-- BIMBA BRAVO Official Theme & Design System -->
-    <link rel="stylesheet" href="{{ asset('css/bimba-theme.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/bimba-theme.css').'?v='.filemtime(public_path('css/bimba-theme.css')) }}">
     
     @yield('styles')
 </head>
