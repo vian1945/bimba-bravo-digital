@@ -291,10 +291,6 @@
 
             <!-- Topbar Right Actions (Compact & Single-Line) -->
             <div class="d-flex align-items-center gap-2 flex-nowrap">
-                <a href="{{ route('public.registration') }}" class="btn btn-bimba-primary btn-sm px-3 shadow-sm text-nowrap d-inline-flex align-items-center gap-1" style="white-space: nowrap;">
-                    <i class="bi bi-plus-circle"></i> <span>Daftar Siswa</span>
-                </a>
-
                 <a href="{{ route('home') }}" class="btn btn-light btn-sm rounded-circle border p-0 d-none d-sm-inline-flex align-items-center justify-content-center" style="width: 36px; height: 36px;" title="Ke Beranda Website" target="_blank">
                     <i class="bi bi-globe text-secondary"></i>
                 </a>
@@ -320,7 +316,6 @@
                         <i class="bi bi-chevron-down small text-muted" style="font-size: 0.7rem;"></i>
                     </button>
                     <ul class="dropdown-menu dropdown-menu-end shadow-md border-0 rounded-4 mt-2">
-                        <li><a class="dropdown-item py-2 fw-semibold" href="{{ route('public.registration') }}" style="color: var(--bb-orange);"><i class="bi bi-pencil-square me-2"></i> Daftar Siswa Baru</a></li>
                         <li><a class="dropdown-item py-2" href="{{ route('home') }}"><i class="bi bi-house-door me-2"></i> Halaman Publik & Modul</a></li>
                         <li><hr class="dropdown-divider"></li>
                         <li><a class="dropdown-item py-2" href="{{ route('parent.students.index') }}"><i class="bi bi-people me-2"></i> Profil Anak</a></li>
