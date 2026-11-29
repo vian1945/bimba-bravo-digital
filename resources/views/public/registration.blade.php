@@ -99,7 +99,7 @@
                                 <option value="">-- Pilih Program Bimbingan Belajar --</option>
                                 @foreach($programs as $prog)
                                     <option value="{{ $prog->id }}" data-fee="{{ $prog->monthly_fee }}" data-reg="{{ $prog->registration_fee }}" data-cat="{{ $prog->category }}" {{ (old('program_id') == $prog->id || $selectedProgramId == $prog->id) ? 'selected' : '' }}>
-                                        {{ $prog->name }} ({{ $prog->level_name }}) — SPP: Rp {{ number_format($prog->monthly_fee, 0, ',', '.') }}/bln
+                                        {{ $prog->name }} ({{ $prog->level_name }}) — SPP: {{ $prog->monthly_fee_label }}/bln
                                     </option>
                                 @endforeach
                             </select>

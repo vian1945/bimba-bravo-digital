@@ -75,7 +75,7 @@ class MidtransService
     public function handleNotification(array $payload, ?string $ip = null): array
     {
         abort_unless($this->gateway->ready(), 503, 'Midtrans Sandbox belum dikonfigurasi.');
-        $expected = hash('sha512', $payload['order_id'].$payload['status_code'].$payload['gross_amount'].config('midtrans.server_key'));
+        $expected = hash('sha512', $payload['order_id'].$payload['status_code'].$payload['gross_amount'].config('midtrans.signature_key'));
         abort_unless(hash_equals($expected, $payload['signature_key']), 403, 'Signature tidak valid.');
         $attempt = PaymentAttempt::where('order_id', $payload['order_id'])->firstOrFail();
         // The signature does not sign transaction_status. Verify it server-to-server.

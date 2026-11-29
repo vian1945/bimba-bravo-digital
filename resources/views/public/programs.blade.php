@@ -68,13 +68,13 @@
                             <div class="col-sm-6 mb-2 mb-sm-0 border-end">
                                 <span class="small text-muted d-block">Biaya Pendaftaran:</span>
                                 <span class="fw-bold fs-6" style="color: var(--bb-text-primary);">
-                                    {{ $prog->registration_fee > 0 ? 'Rp ' . number_format($prog->registration_fee, 0, ',', '.') : 'Gratis' }}
+                                    {{ $prog->registration_fee_label }}
                                 </span>
                             </div>
                             <div class="col-sm-6 ps-sm-4">
                                 <span class="small text-muted d-block">Iuran / SPP Bulanan:</span>
                                 <span class="fw-extrabold fs-5" style="color: var(--bb-blue);">
-                                    Rp {{ number_format($prog->monthly_fee, 0, ',', '.') }}
+                                    {{ $prog->monthly_fee_label }}
                                 </span>
                             </div>
                         </div>

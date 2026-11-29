@@ -28,10 +28,9 @@ class PublicController extends Controller
         $products = Product::where('is_active', true)->take(4)->get();
 
         $stats = [
-            'students' => Student::where('status', 'active')->count() ?: 128,
-            'tutors' => Tutor::where('is_active', true)->count() ?: 12,
-            'programs' => Program::where('is_active', true)->count() ?: 4,
-            'satisfaction' => '98%',
+            'students' => Student::where('status', 'active')->count(),
+            'tutors' => Tutor::where('is_active', true)->count(),
+            'programs' => Program::where('is_active', true)->count(),
         ];
 
         return view('public.index', compact('programs', 'tutors', 'galleries', 'products', 'stats'));
@@ -105,7 +104,7 @@ class PublicController extends Controller
             $query->where('learning_mode', $request->mode);
         }
 
-        $schedules = $query->orderBy('day_of_week')->orderBy('start_time')->get();
+        $schedules = $query->chronological()->get();
         $programs = Program::where('is_active', true)->get();
 
         return view('public.schedule', compact('schedules', 'programs'));
@@ -166,7 +165,7 @@ class PublicController extends Controller
             'learning_mode.required' => 'Pilih mode bimbingan (Tatap Muka / Online).',
         ]);
 
-        $program = Program::findOrFail($validated['program_id']);
+        $program = Program::where('is_active', true)->findOrFail($validated['program_id']);
 
         $registrationNumber = DB::transaction(function () use ($validated, $program) {
             $user = Auth::user();
@@ -204,14 +203,14 @@ class PublicController extends Controller
                 'program_id' => $program->id,
                 'registration_number' => $regNumber,
                 'full_name' => $validated['full_name'],
-                'nickname' => $validated['nickname'],
+                'nickname' => $validated['nickname'] ?? null,
                 'gender' => $validated['gender'],
-                'birth_place' => $validated['birth_place'],
+                'birth_place' => $validated['birth_place'] ?? null,
                 'birth_date' => $validated['birth_date'],
-                'school_origin' => $validated['school_origin'],
-                'school_grade' => $validated['school_grade'],
+                'school_origin' => $validated['school_origin'] ?? null,
+                'school_grade' => $validated['school_grade'] ?? null,
                 'learning_mode' => $validated['learning_mode'],
-                'notes' => $validated['notes'],
+                'notes' => $validated['notes'] ?? null,
                 'status' => 'pending',
             ]);
 
@@ -276,6 +275,10 @@ class PublicController extends Controller
     public function orderProduct(Request $request, $slug)
     {
         $product = Product::where('slug', $slug)->where('is_active', true)->firstOrFail();
+
+        if ($product->price === null) {
+            return back()->with('warning', 'Harga produk belum dikonfirmasi. Silakan hubungi Bimba Bravo.');
+        }
 
         if (! Auth::check()) {
             session()->put('url.intended', route('public.products.show', $slug));
@@ -358,8 +361,8 @@ class PublicController extends Controller
         Feedback::create([
             'user_id' => auth()->id(),
             'name' => $validated['name'],
-            'email' => $validated['email'],
-            'phone' => $validated['phone'],
+            'email' => $validated['email'] ?? null,
+            'phone' => $validated['phone'] ?? null,
             'category' => $validated['category'],
             'subject' => $validated['subject'],
             'message' => $validated['message'],

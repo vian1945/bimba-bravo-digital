@@ -21,27 +21,6 @@
 </head>
 <body>
 
-    <!-- Top Info Bar (Dark Blue) -->
-    <div class="top-info-bar py-1">
-        <div class="container d-flex justify-content-between align-items-center flex-wrap gap-2">
-            <div class="d-flex align-items-center gap-3 small">
-                <span><i class="bi bi-clock me-1" style="color: var(--bb-yellow);"></i> Senin - Sabtu: 08.00 - 17.30 WIB</span>
-                <span class="d-none d-md-inline"><i class="bi bi-geo-alt me-1" style="color: var(--bb-yellow);"></i> Rawamangun, Jakarta Timur</span>
-            </div>
-            <div class="d-flex align-items-center gap-3 small">
-                <a href="https://wa.me/6281234567890?text=Halo%20Admin%20BIMBA%20BRAVO,%20saya%20ingin%20konsultasi%20bimbingan%20belajar" target="_blank" class="text-white text-decoration-none">
-                    <i class="bi bi-whatsapp text-success me-1"></i> WhatsApp: 0812-3456-7890
-                </a>
-                @if(Auth::check())
-                    <span class="text-white-50">|</span>
-                    <a href="{{ Auth::user()->role === 'admin' ? route('admin.dashboard') : (Auth::user()->role === 'tutor' ? route('tutor.dashboard') : route('parent.dashboard')) }}" class="fw-bold text-decoration-none" style="color: var(--bb-yellow);">
-                        <i class="bi bi-speedometer2 me-1"></i> Dashboard ({{ Auth::user()->name }})
-                    </a>
-                @endif
-            </div>
-        </div>
-    </div>
-
     <!-- Main Navbar (Clean & Spacious) -->
     <nav class="navbar navbar-expand-lg navbar-bimba sticky-top py-2">
         <div class="container d-flex align-items-center justify-content-between">
@@ -170,8 +149,8 @@
                 <div class="mb-4 p-3 rounded-4" style="background-color: var(--bb-extra-light); border: 1px solid var(--bb-border);">
                     <div class="fw-bold small mb-2" style="color: var(--bb-text-primary);"><i class="bi bi-headset me-1" style="color: var(--bb-orange);"></i> Butuh Bantuan / Konsultasi?</div>
                     <p class="small text-muted mb-3" style="font-size: 0.8rem;">Konsultasikan kebutuhan belajar ananda atau jadwal kelas bersama tim konselor BIMBA BRAVO.</p>
-                    <a href="https://wa.me/6281234567890?text=Halo%20Admin%20BIMBA%20BRAVO,%20saya%20ingin%20konsultasi%20bimbingan%20belajar" target="_blank" class="btn btn-success btn-sm w-100 py-2 fw-bold d-flex align-items-center justify-content-center gap-2">
-                        <i class="bi bi-whatsapp"></i> Chat WhatsApp Resmi
+                    <a href="{{ $contactUrl }}" target="_blank" class="btn btn-success btn-sm w-100 py-2 fw-bold d-flex align-items-center justify-content-center gap-2">
+                        <i class="bi bi-chat-text"></i> Hubungi Bimba Bravo
                     </a>
                 </div>
             </div>
@@ -238,9 +217,11 @@
     </main>
 
     <!-- Floating WhatsApp Button -->
-    <a href="https://wa.me/6281234567890?text=Halo%20Admin%20BIMBA%20BRAVO,%20saya%20ingin%20konsultasi%20program%20bimbingan%20belajar" target="_blank" class="btn-whatsapp-float" title="Konsultasi via WhatsApp">
+    @if($institution['institution_whatsapp'])
+    <a href="{{ $contactUrl }}" target="_blank" rel="noopener noreferrer" class="btn-whatsapp-float" title="Hubungi Bimba Bravo">
         <i class="bi bi-whatsapp"></i>
     </a>
+    @endif
 
     <!-- Footer (Deep Blue matching Figma) -->
     <footer class="footer-bimba pt-5">
@@ -251,25 +232,25 @@
                         <img src="{{ asset('images/logo-bimba-bravo-white.svg') }}" alt="BIMBA BRAVO Digital" height="46">
                     </div>
                     <p class="small text-white-50 mb-2">
-                        <em>Learn Today For A Brighter Tomorrow.</em>
+                        {{ $institution['institution_tagline'] }}
                     </p>
                     <p class="small text-white-50 mb-3" style="line-height: 1.6;">
-                        Lembaga bimbingan belajar anak ramah dan terpercaya. Mengembangkan fondasi Calistung dan SD dengan metode menyenangkan serta pemantauan akademik terintegrasi secara digital.
+                        {{ $institution['about_short'] }}
                     </p>
                     <div class="d-flex gap-2">
-                        <a href="#" class="btn btn-sm btn-outline-light rounded-circle" style="width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center;"><i class="bi bi-instagram"></i></a>
-                        <a href="#" class="btn btn-sm btn-outline-light rounded-circle" style="width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center;"><i class="bi bi-facebook"></i></a>
-                        <a href="#" class="btn btn-sm btn-outline-light rounded-circle" style="width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center;"><i class="bi bi-youtube"></i></a>
-                        <a href="https://wa.me/6281234567890" target="_blank" class="btn btn-sm btn-outline-success rounded-circle bg-success text-white" style="width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center;"><i class="bi bi-whatsapp"></i></a>
+                        @foreach(['instagram' => 'Instagram', 'tiktok' => 'TikTok', 'facebook' => 'Facebook'] as $network => $label)
+                            @if($institution['social_'.$network])
+                                <a href="{{ $institution['social_'.$network] }}" target="_blank" rel="noopener noreferrer" aria-label="{{ $label }} Bimba Bravo" class="btn btn-sm btn-outline-light"><i class="bi bi-{{ $network }}"></i> {{ $label }}</a>
+                            @endif
+                        @endforeach
                     </div>
                 </div>
 
                 <div class="col-lg-2 col-md-6">
                     <h6 class="text-uppercase fw-bold mb-3" style="color: var(--bb-yellow); letter-spacing: 0.5px;">Program Bimbel</h6>
                     <ul class="list-unstyled small d-flex flex-column gap-2">
-                        <li><a href="{{ route('public.programs', ['category' => 'calistung']) }}"><i class="bi bi-chevron-right text-warning me-1"></i> Calistung Ceria</a></li>
-                        <li><a href="{{ route('public.programs', ['category' => 'sd']) }}"><i class="bi bi-chevron-right text-warning me-1"></i> Tematik SD 1-3</a></li>
-                        <li><a href="{{ route('public.programs', ['category' => 'sd']) }}"><i class="bi bi-chevron-right text-warning me-1"></i> Sukses SD 4-6</a></li>
+                        <li><a href="{{ route('public.programs', ['category' => 'calistung']) }}">Program Calistung</a></li>
+                        <li><a href="{{ route('public.programs', ['category' => 'sd']) }}">Program SD Kelas 1–6</a></li>
                         <li><a href="{{ route('public.programs') }}"><i class="bi bi-chevron-right text-warning me-1"></i> Semua Program</a></li>
                     </ul>
                 </div>
@@ -290,15 +271,10 @@
                 <div class="col-lg-4 col-md-6">
                     <h6 class="text-uppercase fw-bold mb-3" style="color: var(--bb-yellow); letter-spacing: 0.5px;">Kantor & Layanan</h6>
                     <ul class="list-unstyled small d-flex flex-column gap-2 text-white-50">
-                        <li><i class="bi bi-geo-alt-fill text-warning me-2"></i> Jl. Anggrek Ceria Raya No. 12, Rawamangun, Jakarta Timur</li>
-                        <li><i class="bi bi-telephone-fill text-warning me-2"></i> (021) 4786-234</li>
-                        <li><i class="bi bi-whatsapp text-success me-2"></i> 0812-3456-7890 (Layanan WhatsApp)</li>
-                        <li><i class="bi bi-envelope-fill text-warning me-2"></i> halo@bimbabravo.id</li>
-                        <li class="pt-2">
-                            <span class="badge rounded-pill px-3 py-2" style="background-color: rgba(255,255,255,0.12); color: #FFFFFF;">
-                                <i class="bi bi-qr-code-scan me-1 text-warning"></i> Mendukung Pembayaran QRIS Dinamis Midtrans
-                            </span>
-                        </li>
+                        @if($institution['institution_address'])<li>{{ $institution['institution_address'] }}</li>@endif
+                        @if($institution['institution_phone'])<li>Telepon: {{ $institution['institution_phone'] }}</li>@endif
+                        @if($institution['institution_whatsapp'])<li>WhatsApp: {{ $institution['institution_whatsapp'] }}</li>@endif
+                        <li><a href="mailto:{{ $institution['institution_email'] }}">{{ $institution['institution_email'] }}</a></li>
                     </ul>
                 </div>
             </div>

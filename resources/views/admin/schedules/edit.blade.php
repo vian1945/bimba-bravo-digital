@@ -34,8 +34,9 @@
                             </select>
                         </div>
                         <div class="col-md-6">
-                            <label class="form-label small fw-semibold">Tutor Pengampu <span class="text-danger">*</span></label>
-                            <select name="tutor_id" class="form-select" required>
+                            <label class="form-label small fw-semibold">Tutor Pengampu </label>
+                            <select name="tutor_id" class="form-select">
+                                <option value="">Belum ditentukan</option>
                                 @foreach($tutors as $t)
                                     <option value="{{ $t->id }}" {{ old('tutor_id', $schedule->tutor_id) == $t->id ? 'selected' : '' }}>{{ $t->user->name }}</option>
                                 @endforeach

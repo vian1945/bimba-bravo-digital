@@ -1,59 +1,58 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Bimba Bravo Digital
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Sistem informasi bimbingan belajar berbasis Laravel 12 dan PHP 8.2+, dengan halaman publik, portal orang tua, portal tutor, dan pengelolaan admin.
 
-## About Laravel
+## Menjalankan secara lokal
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+1. Jalankan `composer install`.
+2. Salin `.env.example` ke `.env`, lalu jalankan `php artisan key:generate`.
+3. Gunakan SQLite bawaan atau atur koneksi database dalam `.env`.
+4. Jalankan `php artisan migrate --seed`.
+5. Jalankan `php artisan serve`, kemudian buka alamat yang ditampilkan.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Halaman menggunakan CSS di `public/css` dan Bootstrap dari CDN. Jika mengembangkan aset Vite, jalankan `npm install` lalu `npm run dev` atau `npm run build`.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Seeder tidak membuat akun, siswa, tutor, nilai, transaksi, atau galeri contoh. Untuk admin lokal, daftarkan akun sendiri melalui `/register`, lalu lewat `php artisan tinker` ubah role akun yang kamu miliki menjadi admin:
 
-## Learning Laravel
+```php
+$user = App\Models\User::where('email', 'EMAIL_AKUN_YANG_KAMU_DAFTARKAN')->firstOrFail();
+$user->update(['role' => 'admin']);
+```
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+## Data lembaga
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+Pembaruan rincian program dari mitra dapat diterapkan dengan `php artisan db:seed --class=PartnerProgramSeeder`. Perintah ini mengatur SPP SD dan Calistung Rp135.000/bulan, memasukkan mata pelajaran per hari, serta menonaktifkan paket contoh lama tanpa menghapus data siswa atau transaksi. Jam tiap kelompok tetap mengikuti jadwal rinci di bawah. Pembagian mata pelajaran Jumat (Bahasa Inggris), Sabtu (Bahasa Indonesia/IPAS), Minggu (Matematika) masih sementara; kelas 1–2 tidak mendapatkan IPAS.
 
-## Laravel Sponsors
+Untuk pratinjau dengan harga dummy, jalankan `php artisan db:seed --class=DummyProgramPriceSeeder`. Calistung memakai pendaftaran Rp150.000 dan SPP Rp350.000/bulan; SD memakai pendaftaran Rp150.000 dan SPP Rp400.000/bulan. Harga ini bukan tarif resmi. Seeder ini hanya mengisi biaya yang masih kosong dan tidak menimpa biaya yang sudah diatur admin.
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+Data dasar ada di `config/bimba.php`. Jadwal terbaru dari pesan mitra menjadi acuan utama; jadwal sementara dalam CATATAN PROYEK 1 tidak menggantikannya.
 
-### Premium Partners
+- Email: bimbabravo22@gmail.com.
+- Instagram dan TikTok: bimba_bravo; Facebook: tautan yang diberikan mitra.
+- Program Calistung serta Program SD kelas 1–6, tiga sesi per minggu, satu jam per sesi.
+- Program SD mengikuti materi sekolah: Bahasa Inggris, Matematika, Bahasa Indonesia, IPAS. Kelas 1–2 tidak mendapatkan IPAS.
+- Produk yang dikonfirmasi: modul dan ular tangga pembelajaran. Harga, stok, dan foto asli belum tersedia.
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+| Kelompok | Jumat | Sabtu | Minggu |
+| --- | --- | --- | --- |
+| Calistung | 13.00–14.00 | 13.00–14.00 | 10.00–11.00 |
+| Kelas 1 | 13.00–14.00 | 13.00–14.00 | 11.00–12.00 |
+| Kelas 2 | 13.00–14.00 | 14.00–15.00 | 10.00–11.00 |
+| Kelas 3 | 13.00–14.00 | 13.00–14.00 | 11.00–12.00 |
+| Kelas 4 | 13.00–14.00 | 15.00–16.00 | 11.00–12.00 |
+| Kelas 5 | 15.00–16.00 | 12.00–13.00 | 12.00–13.00 |
+| Kelas 6 | 15.00–16.00 | 14.00–15.00 | 13.00–14.00 |
 
-## Contributing
+Semua waktu WIB. Sesi Jumat pukul 13.00 berjalan bersamaan untuk kelompok yang tercantum.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Pengaturan admin menyimpan profil, kontak, tautan media sosial, visi/misi, sejarah, sambutan pemilik, dan pengumuman. Halaman publik membaca pengaturan tersebut. WhatsApp yang belum diisi dialihkan ke email untuk bantuan; jam administrasi dipisahkan dari jadwal les.
 
-## Code of Conduct
+Biaya dan stok yang belum dikonfirmasi disimpan sebagai NULL, bukan angka nol. Pemesanan produk tanpa harga tidak menerbitkan tagihan. Data tutor, alamat, telepon, biaya, dokumen rapor/sertifikat/piagam, flashcard, worksheet, serta aset asli perlu dilengkapi oleh lembaga. Logo SVG yang sudah ada di repositori dipertahankan; belum ada lampiran logo pengganti.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Seeder dapat diulang tanpa menggandakan data awal dan tanpa menimpa suntingan admin. Pada database lama, `migrate --seed` menambahkan data awal yang belum ada; tidak menghapus data lama. Tinjau dan nonaktifkan konten demo lama melalui admin sebelum situs dipublikasikan. Jangan gunakan `migrate:fresh` pada database berisi data nyata.
 
-## Security Vulnerabilities
+## Pengujian
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Jalankan `php artisan test`. Pengujian menggunakan SQLite dalam memori dan mencakup jadwal setiap kelompok, urutan/filter Minggu, data awal berulang, kontak publik, pengaturan admin, biaya belum tersedia, pendaftaran, jadwal anak, dan bentrok tutor.
 
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Mekanisme pembayaran dan format dokumen final masih menunggu konfirmasi mitra. Integrasi Midtrans yang sudah ada dipertahankan; konfigurasi nyata harus disiapkan sebelum dipakai untuk transaksi.

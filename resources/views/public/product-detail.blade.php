@@ -15,7 +15,9 @@
         </nav>
         <div class="d-flex align-items-center gap-2 mb-1">
             <span class="badge-bimba-orange">{{ strtoupper($product->category) }}</span>
-            @if($product->stock > 0)
+            @if($product->stock === null)
+                <span class="badge-bimba-blue">Hubungi admin untuk ketersediaan</span>
+            @elseif($product->stock > 0)
                 <span class="badge-bimba-blue"><i class="bi bi-check-circle me-1"></i> Stok Tersedia ({{ $product->stock }})</span>
             @else
                 <span class="badge bg-secondary">Stok Habis</span>
@@ -30,7 +32,7 @@
         <!-- Foto & Preview Modul -->
         <div class="col-lg-5">
             <div class="bimba-card overflow-hidden p-3 text-center sticky-top" style="top: 100px;">
-                <img src="{{ $product->image ?: 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=600&q=80' }}" alt="{{ $product->name }}" class="img-fluid rounded-4 w-100 shadow-sm" style="max-height: 420px; object-fit: cover;">
+                <img src="{{ $product->image ?: asset('images/logo-bimba-bravo.svg') }}" alt="{{ $product->name }}" class="img-fluid rounded-4 w-100 shadow-sm" style="max-height: 420px; object-fit: cover;">
                 
                 <div class="mt-3 p-3 rounded-3 text-start small" style="background-color: var(--bb-extra-light); border: 1px solid var(--bb-border);">
                     <div class="d-flex align-items-center gap-2 mb-2">
@@ -48,10 +50,10 @@
                 <div class="d-flex justify-content-between align-items-start mb-3 flex-wrap gap-2">
                     <div>
                         <span class="text-muted small">Harga Satuan Modul:</span>
-                        <h2 class="fw-extrabold mb-0" style="color: var(--bb-orange);">Rp {{ number_format($product->price, 0, ',', '.') }}</h2>
+                        <h2 class="fw-extrabold mb-0" style="color: var(--bb-orange);">{{ $product->price_label }}</h2>
                     </div>
                     <span class="badge rounded-pill px-3 py-2" style="background-color: var(--bb-light-orange); color: var(--bb-orange); font-weight: 600;">
-                        <i class="bi bi-qr-code me-1"></i> Bayar QRIS Instan
+                        <i class="bi bi-qr-code me-1"></i> Informasi Produk
                     </span>
                 </div>
 
@@ -64,7 +66,10 @@
 
                 <hr class="my-4" style="border-color: var(--bb-border);">
 
-                @if(Auth::check())
+                @if($product->price === null)
+                    <div class="alert alert-info">Harga belum dikonfirmasi. Silakan hubungi Bimba Bravo sebelum memesan.</div>
+                    <a href="{{ $contactUrl }}" class="btn btn-bimba-primary">Tanyakan Produk</a>
+                @elseif(Auth::check())
                     <!-- Formulir Pemesanan untuk Pengguna yang Sudah Login -->
                     <div class="d-flex align-items-center gap-2 p-3 rounded-4 mb-4" style="background-color: var(--bb-light-blue); border: 1px solid rgba(0, 150, 199, 0.2);">
                         <i class="bi bi-person-check-fill fs-4" style="color: var(--bb-blue);"></i>
@@ -138,7 +143,7 @@
                                     <div>
                                         <span class="badge-bimba-orange mb-2">{{ strtoupper($oth->category) }}</span>
                                         <h6 class="fw-bold mb-1" style="color: var(--bb-text-primary); font-size: 0.95rem;">{{ $oth->name }}</h6>
-                                        <div class="fw-bold small mb-2" style="color: var(--bb-orange);">Rp {{ number_format($oth->price, 0, ',', '.') }}</div>
+                                        <div class="fw-bold small mb-2" style="color: var(--bb-orange);">{{ $oth->price_label }}</div>
                                     </div>
                                     <a href="{{ route('public.products.show', $oth->slug) }}" class="btn btn-sm btn-bimba-outline-blue w-100 mt-2">
                                         Lihat Modul

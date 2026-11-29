@@ -24,24 +24,24 @@
                     <div class="mb-3">
                         <label class="form-label fw-semibold">Nama Lembaga</label>
                         <input type="text" name="institution_name" class="form-control" 
-                               value="{{ $settings['institution_name'] ?? 'BIMBA BRAVO Digital' }}" required>
+                               value="{{ old('institution_name', $settings['institution_name'] ?? config('bimba.profile.institution_name')) }}" required>
                     </div>
 
                     <div class="mb-3">
                         <label class="form-label fw-semibold">Tagline / Slogan</label>
                         <input type="text" name="institution_tagline" class="form-control" 
-                               value="{{ $settings['institution_tagline'] ?? 'Platform Layanan Bimbingan Belajar Ceria, Cerdas & Terpadu' }}">
+                               value="{{ old('institution_tagline', $settings['institution_tagline'] ?? config('bimba.profile.institution_tagline')) }}">
                     </div>
 
                     <div class="mb-3">
                         <label class="form-label fw-semibold">Alamat Lengkap Kantor / Sentra Bimbel</label>
-                        <textarea name="institution_address" rows="3" class="form-control">{{ $settings['institution_address'] ?? 'Jl. Pemuda No. 45, Rawamangun, Pulo Gadung, Jakarta Timur, DKI Jakarta 13220' }}</textarea>
+                        <textarea name="institution_address" rows="3" class="form-control">{{ old('institution_address', $settings['institution_address'] ?? config('bimba.profile.institution_address')) }}</textarea>
                     </div>
 
                     <div class="mb-3">
                         <label class="form-label fw-semibold">Jam Operasional</label>
                         <input type="text" name="operating_hours" class="form-control" 
-                               value="{{ $settings['operating_hours'] ?? 'Senin - Sabtu: 08.00 - 17.00 WIB' }}">
+                               value="{{ old('operating_hours', $settings['operating_hours'] ?? config('bimba.profile.operating_hours')) }}">
                     </div>
                 </div>
             </div>
@@ -57,30 +57,41 @@
                     <div class="mb-3">
                         <label class="form-label fw-semibold">Nomor WhatsApp Resmi (Layanan CS / Ortu)</label>
                         <input type="text" name="institution_whatsapp" class="form-control" 
-                               value="{{ $settings['institution_whatsapp'] ?? '081234567890' }}" placeholder="Contoh: 081234567890">
+                               value="{{ old('institution_whatsapp', $settings['institution_whatsapp'] ?? config('bimba.profile.institution_whatsapp')) }}" placeholder="Contoh: 081234567890">
                         <small class="text-muted">Nomor ini akan terhubung otomatis dengan tombol Chat WA di seluruh halaman publik.</small>
                     </div>
 
                     <div class="mb-3">
                         <label class="form-label fw-semibold">Nomor Telepon Kantor</label>
                         <input type="text" name="institution_phone" class="form-control" 
-                               value="{{ $settings['institution_phone'] ?? '(021) 489-0123' }}">
+                               value="{{ old('institution_phone', $settings['institution_phone'] ?? config('bimba.profile.institution_phone')) }}">
                     </div>
 
                     <div class="mb-3">
                         <label class="form-label fw-semibold">Alamat Email Resmi</label>
                         <input type="email" name="institution_email" class="form-control" 
-                               value="{{ $settings['institution_email'] ?? 'halo@bimbabravo.sch.id' }}">
+                               value="{{ old('institution_email', $settings['institution_email'] ?? config('bimba.profile.institution_email')) }}">
                     </div>
 
                     <div class="mb-3">
                         <label class="form-label fw-semibold">Instagram Lembaga</label>
                         <input type="text" name="social_instagram" class="form-control" 
-                               value="{{ $settings['social_instagram'] ?? '@bimbabravo.official' }}">
+                               value="{{ old('social_instagram', $settings['social_instagram'] ?? config('bimba.profile.social_instagram')) }}">
                     </div>
                 </div>
             </div>
         </div>
+
+        <div class="col-12"><div class="card border-0 shadow-sm rounded-4"><div class="card-body p-4">
+                    <h5 class="fw-bold mb-3">Profil dan Media Sosial Lainnya</h5>
+
+                    @foreach(['social_tiktok' => 'TikTok', 'social_facebook' => 'Facebook', 'about_short' => 'Profil Singkat', 'history' => 'Sejarah Singkat', 'vision' => 'Visi', 'mission' => 'Misi', 'owner_name' => 'Nama Pemilik', 'owner_bio' => 'Profil Pemilik', 'owner_greeting' => 'Sambutan Pemilik', 'tutor_names' => 'Nama Tutor (satu nama per baris)'] as $key => $label)
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold" for="{{ $key }}">{{ $label }}</label>
+                            <textarea id="{{ $key }}" name="{{ $key }}" class="form-control" rows="2">{{ old($key, $settings[$key] ?? config('bimba.profile.'.$key)) }}</textarea>
+                        </div>
+                    @endforeach
+        </div></div></div>
 
         <!-- Rekening & Pembayaran Manual Fallback -->
         <div class="col-lg-6">
@@ -92,19 +103,19 @@
                     <div class="mb-3">
                         <label class="form-label fw-semibold">Nama Bank</label>
                         <input type="text" name="bank_name" class="form-control" 
-                               value="{{ $settings['bank_name'] ?? 'BCA (Bank Central Asia)' }}">
+                               value="{{ old('bank_name', $settings['bank_name'] ?? config('bimba.profile.bank_name')) }}">
                     </div>
 
                     <div class="mb-3">
                         <label class="form-label fw-semibold">Nomor Rekening</label>
                         <input type="text" name="bank_account_number" class="form-control" 
-                               value="{{ $settings['bank_account_number'] ?? '8820-1234-5678' }}">
+                               value="{{ old('bank_account_number', $settings['bank_account_number'] ?? config('bimba.profile.bank_account_number')) }}">
                     </div>
 
                     <div class="mb-3">
                         <label class="form-label fw-semibold">Atas Nama Pemilik Rekening</label>
                         <input type="text" name="bank_account_holder" class="form-control" 
-                               value="{{ $settings['bank_account_holder'] ?? 'Yayasan Pendidikan BIMBA BRAVO' }}">
+                               value="{{ old('bank_account_holder', $settings['bank_account_holder'] ?? config('bimba.profile.bank_account_holder')) }}">
                     </div>
                 </div>
             </div>
@@ -120,8 +131,9 @@
                     <div class="mb-3">
                         <label class="form-label fw-semibold">Teks Pengumuman Utama (Halaman Depan)</label>
                         <textarea name="announcement_text" rows="4" class="form-control" 
-                                  placeholder="Tuliskan promo pendaftaran, libur semester, atau agenda penting...">{{ $settings['announcement_text'] ?? '🎉 Pendaftaran Siswa Baru Periode Tahun Ajaran 2025/2026 telah dibuka! Dapatkan diskon uang pendaftaran 20% bagi pendaftar online awal bulan ini.' }}</textarea>
+                                  placeholder="Tuliskan promo pendaftaran, libur semester, atau agenda penting...">{{ old('announcement_text', $settings['announcement_text'] ?? config('bimba.profile.announcement_text')) }}</textarea>
                     </div>
+                    <input type="hidden" name="announcement_active" value="0">
                     <div class="form-check form-switch">
                         <input class="form-check-input" type="checkbox" name="announcement_active" id="announcement_active" value="1" 
                                {{ ($settings['announcement_active'] ?? '1') == '1' ? 'checked' : '' }}>

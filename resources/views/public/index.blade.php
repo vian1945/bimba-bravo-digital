@@ -7,11 +7,7 @@
 <section class="py-5" style="background: linear-gradient(180deg, var(--bb-bg-main) 0%, var(--bb-light-blue) 100%);">
     <div class="container py-lg-4">
         <div class="row align-items-center g-5">
-            <div class="col-lg-7">
-                <div class="d-inline-flex align-items-center gap-2 px-3 py-1 bg-white border rounded-pill shadow-xs mb-3" style="border-color: rgba(255, 138, 0, 0.3) !important;">
-                    <span class="badge rounded-pill fw-bold" style="background-color: var(--bb-orange); color: #fff;">BARU</span>
-                    <span class="small fw-bold" style="color: var(--bb-dark-blue);">Pendaftaran Siswa Baru Periode 2026/2027 Telah Dibuka</span>
-                </div>
+            <div class="col-lg-10">
                 
                 <h1 class="display-4 fw-extrabold lh-sm mb-3" style="font-weight: 800; color: var(--bb-text-primary);">
                     Belajar Lebih Seru, <br>
@@ -31,96 +27,6 @@
                     </a>
                 </div>
 
-                <div class="d-flex flex-wrap align-items-center gap-4 pt-2 small" style="color: var(--bb-text-secondary);">
-                    <div class="d-flex align-items-center gap-2">
-                        <i class="bi bi-check-circle-fill text-success fs-5"></i>
-                        <span>Kelas Kecil (Maks 6-8 Anak)</span>
-                    </div>
-                    <div class="d-flex align-items-center gap-2">
-                        <i class="bi bi-check-circle-fill text-success fs-5"></i>
-                        <span>Portal Pantau Real-Time</span>
-                    </div>
-                    <div class="d-flex align-items-center gap-2">
-                        <i class="bi bi-check-circle-fill text-success fs-5"></i>
-                        <span>Bayar Instan QRIS</span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-lg-5 text-center">
-                <div class="position-relative d-inline-block">
-                    <!-- Classroom Image -->
-                    <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=700&q=80" alt="Belajar Ceria BIMBA BRAVO" class="img-fluid rounded-4 shadow-md border border-4 border-white" style="max-height: 420px; object-fit: cover; width: 100%;">
-                    
-                    <!-- Floating Satisfaction Badge -->
-                    <div class="position-absolute bottom-0 start-0 translate-middle-y bg-white p-3 rounded-4 shadow-md border d-flex align-items-center gap-3 ms-n2 mb-n3" style="border-color: var(--bb-border) !important;">
-                        <div class="rounded-circle d-flex align-items-center justify-content-center" style="width: 48px; height: 48px; background-color: var(--bb-light-orange); color: var(--bb-orange);">
-                            <i class="bi bi-star-fill fs-5"></i>
-                        </div>
-                        <div class="text-start">
-                            <div class="fw-bold" style="color: var(--bb-text-primary);">98% Orang Tua Puas</div>
-                            <small class="text-muted">Metode terbukti ramah anak</small>
-                        </div>
-                    </div>
-
-                    <!-- Floating Quality Badge -->
-                    <div class="position-absolute top-0 end-0 translate-middle-y bg-white px-3 py-2 rounded-pill shadow-sm border d-flex align-items-center gap-2 me-n2 mt-3" style="border-color: rgba(0, 150, 199, 0.3) !important;">
-                        <span class="badge rounded-circle p-1" style="background-color: var(--bb-blue);"><i class="bi bi-award-fill text-white"></i></span>
-                        <span class="small fw-bold" style="color: var(--bb-dark-blue);">Tutor Bersertifikasi</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- Stats Bar (Clean Modern Card Strip) -->
-<section class="py-4" style="background-color: #FFFFFF; border-bottom: 1px solid var(--bb-border);">
-    <div class="container">
-        <div class="row text-center g-4">
-            <div class="col-6 col-md-3">
-                <div class="d-flex align-items-center justify-content-center gap-3">
-                    <div class="stat-icon blue">
-                        <i class="bi bi-people-fill"></i>
-                    </div>
-                    <div class="text-start">
-                        <h3 class="fw-extrabold mb-0" style="color: var(--bb-blue);">{{ $stats['students'] }}+</h3>
-                        <span class="small text-muted">Siswa Aktif</span>
-                    </div>
-                </div>
-            </div>
-            <div class="col-6 col-md-3">
-                <div class="d-flex align-items-center justify-content-center gap-3">
-                    <div class="stat-icon orange">
-                        <i class="bi bi-mortarboard-fill"></i>
-                    </div>
-                    <div class="text-start">
-                        <h3 class="fw-extrabold mb-0" style="color: var(--bb-orange);">{{ $stats['tutors'] }}+</h3>
-                        <span class="small text-muted">Tutor Berdedikasi</span>
-                    </div>
-                </div>
-            </div>
-            <div class="col-6 col-md-3">
-                <div class="d-flex align-items-center justify-content-center gap-3">
-                    <div class="stat-icon yellow">
-                        <i class="bi bi-journal-bookmark-fill"></i>
-                    </div>
-                    <div class="text-start">
-                        <h3 class="fw-extrabold mb-0" style="color: #b45309;">{{ $stats['programs'] }}</h3>
-                        <span class="small text-muted">Program Unggulan</span>
-                    </div>
-                </div>
-            </div>
-            <div class="col-6 col-md-3">
-                <div class="d-flex align-items-center justify-content-center gap-3">
-                    <div class="stat-icon blue">
-                        <i class="bi bi-emoji-heart-eyes-fill"></i>
-                    </div>
-                    <div class="text-start">
-                        <h3 class="fw-extrabold mb-0" style="color: var(--bb-dark-blue);">{{ $stats['satisfaction'] }}</h3>
-                        <span class="small text-muted">Puas & Rekomendasi</span>
-                    </div>
-                </div>
             </div>
         </div>
     </div>
@@ -142,7 +48,7 @@
 
         <div class="row g-4">
             @foreach($programs as $prog)
-                <div class="col-lg-4 col-md-6">
+                <div class="col-lg-6 col-md-6">
                     <div class="bimba-card h-100 d-flex flex-column p-4">
                         <div class="d-flex justify-content-between align-items-center mb-3">
                             <span class="{{ $prog->category === 'calistung' ? 'badge-bimba-orange' : 'badge-bimba-blue' }}">
@@ -163,11 +69,11 @@
                         <div class="p-3 rounded-4 mb-4" style="background-color: var(--bb-extra-light); border: 1px solid var(--bb-border);">
                             <div class="d-flex justify-content-between align-items-center mb-1">
                                 <span class="small text-muted">Biaya Pendaftaran:</span>
-                                <span class="fw-bold small" style="color: var(--bb-text-primary);">Rp {{ number_format($prog->registration_fee, 0, ',', '.') }}</span>
+                                <span class="fw-bold small" style="color: var(--bb-text-primary);">{{ $prog->registration_fee_label }}</span>
                             </div>
                             <div class="d-flex justify-content-between align-items-center">
                                 <span class="small text-muted">SPP Bulanan:</span>
-                                <span class="fw-extrabold fs-5" style="color: var(--bb-blue);">Rp {{ number_format($prog->monthly_fee, 0, ',', '.') }}</span>
+                                <span class="fw-extrabold fs-5" style="color: var(--bb-blue);">{{ $prog->monthly_fee_label }}</span>
                             </div>
                         </div>
 
@@ -203,7 +109,7 @@
                     </div>
                     <h5 class="fw-bold mb-2" style="color: var(--bb-text-primary);">Metode Fun Learning</h5>
                     <p class="small mb-0" style="color: var(--bb-text-secondary);">
-                        Membaca, menulis, dan berhitung diajarkan melalui lagu, media taktil, dan permainan edukatif tanpa beban paksaan.
+                        Program Calistung berfokus pada membaca, menulis, dan berhitung dengan tiga pertemuan setiap minggu.
                     </p>
                 </div>
             </div>
@@ -213,9 +119,9 @@
                     <div class="stat-icon blue mb-3">
                         <i class="bi bi-people"></i>
                     </div>
-                    <h5 class="fw-bold mb-2" style="color: var(--bb-text-primary);">Kelas Kecil & Personal</h5>
+                    <h5 class="fw-bold mb-2" style="color: var(--bb-text-primary);">Kelompok Belajar</h5>
                     <p class="small mb-0" style="color: var(--bb-text-secondary);">
-                        Maksimal 6 hingga 8 anak per kelompok belajar, memastikan tutor mendampingi secara dekat sesuai kecepatan unik masing-masing anak.
+                        Kelompok Calistung dan kelas 1–6 SD memiliki jadwal masing-masing setiap Jumat, Sabtu, dan Minggu.
                     </p>
                 </div>
             </div>
@@ -237,9 +143,9 @@
                     <div class="stat-icon blue mb-3">
                         <i class="bi bi-qr-code-scan"></i>
                     </div>
-                    <h5 class="fw-bold mb-2" style="color: var(--bb-text-primary);">Bayar Mudah via QRIS</h5>
+                    <h5 class="fw-bold mb-2" style="color: var(--bb-text-primary);">Informasi Biaya</h5>
                     <p class="small mb-0" style="color: var(--bb-text-secondary);">
-                        Pembayaran SPP dan modul langsung otomatis menggunakan QRIS Dinamis Midtrans, tanpa perlu kirim struk manual.
+                        Konfirmasikan biaya program, produk, dan mekanisme pembayaran kepada Bimba Bravo.
                     </p>
                 </div>
             </div>
@@ -261,9 +167,9 @@
                     <div class="stat-icon blue mb-3">
                         <i class="bi bi-shield-check"></i>
                     </div>
-                    <h5 class="fw-bold mb-2" style="color: var(--bb-text-primary);">Fasilitas Bersih & Aman</h5>
+                    <h5 class="fw-bold mb-2" style="color: var(--bb-text-primary);">Informasi Tempat Belajar</h5>
                     <p class="small mb-0" style="color: var(--bb-text-secondary);">
-                        Ruang kelas sejuk ber-AC, karpet empuk, pojok baca menarik, serta standar sanitasi yang dijaga secara higienis setiap hari.
+                        Hubungi Bimba Bravo untuk informasi lokasi dan fasilitas belajar yang tersedia.
                     </p>
                 </div>
             </div>
@@ -271,26 +177,29 @@
     </div>
 </section>
 
-<!-- Sambutan Kepala Lembaga (Warm Card) -->
+<!-- Profil Pemilik -->
 <section class="py-5" style="background: linear-gradient(180deg, #FFFFFF 0%, var(--bb-bg-alt) 100%);">
     <div class="container py-3">
         <div class="row align-items-center g-5">
             <div class="col-lg-4 text-center">
                 <div class="position-relative d-inline-block">
-                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=500&q=80" alt="Ibu Rahmawati, S.Pd" class="img-fluid rounded-4 shadow-sm border border-4 border-white" style="max-height: 350px; object-fit: cover;">
+                    <img src="{{ asset('images/pemilik-bimba-bravo.png') }}" alt="{{ $institution['owner_name'] }} — Pemilik Bimba Bravo" class="img-fluid rounded-4 shadow-sm border border-4 border-white" style="max-height: 420px; width: auto; object-fit: contain;" loading="lazy">
                     <div class="position-absolute bottom-0 start-50 translate-middle-x bg-white px-3 py-1 rounded-pill shadow-xs border text-nowrap mb-n2">
-                        <span class="small fw-bold" style="color: var(--bb-dark-blue);">Ibu Rahmawati, S.Pd</span>
+                        <span class="small fw-bold" style="color: var(--bb-dark-blue);">Pemilik Bimba Bravo</span>
                     </div>
                 </div>
-                <p class="small text-muted mt-3 mb-0">Kepala Lembaga BIMBA BRAVO Digital</p>
+                <p class="small text-muted mt-3 mb-0">Bimbingan Belajar Calistung & SD</p>
             </div>
             
             <div class="col-lg-8">
-                <span class="badge-bimba-yellow mb-2 d-inline-block">SAMBUTAN KEPALA LEMBAGA</span>
-                <h2 class="fw-extrabold mb-3" style="color: var(--bb-text-primary);">Membimbing dengan Kasih Sayang, Membangun Fondasi Prestasi</h2>
-                <p class="lh-lg mb-3" style="color: var(--bb-text-secondary); font-style: italic;">
-                    "Selamat datang di keluarga besar BIMBA BRAVO Digital. Setiap anak memiliki keunikan dan potensi luar biasa. Misi kami bukan memaksa anak menghafal, melainkan membangkitkan rasa ingin tahu, kegemaran membaca, dan kebahagiaan dalam belajar."
+                <span class="badge-bimba-yellow mb-2 d-inline-block">PROFIL PEMILIK</span>
+                <h2 class="fw-extrabold mb-3" style="color: var(--bb-text-primary);">{{ $institution['owner_name'] }}</h2>
+                <p class="lh-lg mb-3" style="color: var(--bb-text-secondary);">
+                    {{ $institution['owner_bio'] }}
                 </p>
+                @if($institution['owner_greeting'])
+                    <p class="lh-lg mb-3" style="color: var(--bb-text-secondary); white-space: pre-line;">{{ $institution['owner_greeting'] }}</p>
+                @endif
                 <p class="lh-lg mb-4" style="color: var(--bb-text-secondary);">
                     Dengan platform digital yang terintegrasi, para orang tua kini dapat senantiasa mendampingi dan memantau langkah demi langkah kemajuan belajar putra-putrinya secara transparan.
                 </p>
@@ -359,7 +268,7 @@
                         </h2>
                         <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#faqAccordion">
                             <div class="accordion-body">
-                                Sistem <strong>Kelas Kecil</strong> adalah pembagian kelompok bimbingan dengan kuota maksimal hanya <strong>6 hingga 8 anak per sesi</strong>. Berbeda dengan kelas sekolah umum yang ramai, kelas kecil memastikan setiap anak mendapatkan pendampingan personal dari tutor, dipantau cara memegang pensil, mengeja, dan menghitungnya tanpa ada anak yang tertinggal.
+                                Kelompok belajar terdiri dari Calistung serta kelas 1 sampai 6 SD. Jadwal setiap kelompok tersedia pada halaman Jadwal Bimbingan.
                             </div>
                         </div>
                     </div>
@@ -374,7 +283,7 @@
                         </h2>
                         <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#faqAccordion">
                             <div class="accordion-body">
-                                Program <strong>Calistung Ceria</strong> ideal diikuti oleh anak mulai usia <strong>3,5 hingga 6 tahun</strong> (kelompok usia PAUD/TK). Metode yang kami terapkan mengusung pendekatan <em>fonik ceria dan learning by doing</em> (bermain sambil belajar dengan gambar warna-warni, lagu fonik, dan aktivitas motorik halus) sehingga anak belajar dengan gembira tanpa merasa tertekan.
+                                Batas usia dan persyaratan pendaftaran Calistung dapat dikonfirmasi langsung kepada Bimba Bravo.
                             </div>
                         </div>
                     </div>
@@ -389,7 +298,7 @@
                         </h2>
                         <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#faqAccordion">
                             <div class="accordion-body">
-                                <strong>Tentu saja bisa!</strong> Pada pertemuan awal, tutor pembimbing kami akan melakukan asesmen santai (*placement evaluation*) yang menyenangkan untuk memetakan daya tangkap ananda. Kurikulum dan modul belajar akan disesuaikan dengan titik awal kemampuan anak, mulai dari pengenalan bunyi huruf (fonik), garis bantu menulis, hingga membaca suku kata.
+                                Silakan konsultasikan kemampuan awal anak kepada Bimba Bravo agar dapat memperoleh informasi program yang sesuai.
                             </div>
                         </div>
                     </div>
@@ -404,7 +313,7 @@
                         </h2>
                         <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="headingFour" data-bs-parent="#faqAccordion">
                             <div class="accordion-body">
-                                Orang tua cukup mengonfirmasi izin ketidakhadiran melalui layanan WhatsApp resmi kami. Kami menyediakan <strong>Sesi Kelas Pengganti (*Makeup Class*)</strong> pada jadwal alternatif yang disepakati, atau tutor akan mengirimkan lembar latihan (*worksheet*) terarah agar ritme belajar ananda tetap terjaga.
+                                Hubungi Bimba Bravo untuk menyampaikan izin. Ketentuan penggantian sesi perlu dikonfirmasi kepada admin.
                             </div>
                         </div>
                     </div>
@@ -419,7 +328,7 @@
                         </h2>
                         <div id="collapseFive" class="accordion-collapse collapse" aria-labelledby="headingFive" data-bs-parent="#faqAccordion">
                             <div class="accordion-body">
-                                Setiap orang tua yang mendaftar akan memiliki akses langsung ke <strong>Portal Keluarga BIMBA BRAVO</strong>. Melalui portal ini di HP atau komputer, Anda dapat memantau presensi harian secara real-time, grafik perkembangan milestone anak, catatan evaluasi nilai dari tutor, hingga mencetak dokumen resmi <strong>E-Rapor</strong> dan sertifikat piagam prestasi ananda.
+                                Orang tua dapat melihat absensi, nilai, dan progres yang sudah dicatat tutor melalui portal orang tua.
                             </div>
                         </div>
                     </div>
@@ -434,7 +343,7 @@
                         </h2>
                         <div id="collapseSix" class="accordion-collapse collapse" aria-labelledby="headingSix" data-bs-parent="#faqAccordion">
                             <div class="accordion-body">
-                                Kami mendukung pembayaran digital instan melalui <strong>QRIS Dinamis Midtrans</strong>. Kode QR dapat dipindai langsung dari GoPay, OVO, Dana, ShopeePay, BCA Mobile, Livin Mandiri, BRImo, BSI, dan seluruh aplikasi perbankan berlogo QRIS. Sistem memverifikasi pembayaran secara otomatis dalam hitungan detik tanpa perlu mengirimkan bukti transfer manual.
+                                Biaya serta mekanisme pembayaran program dan produk perlu dikonfirmasi kepada Bimba Bravo.
                             </div>
                         </div>
                     </div>
@@ -446,8 +355,8 @@
                         <h6 class="fw-bold mb-1" style="color: var(--bb-text-primary);">Masih memiliki pertanyaan lain yang belum terjawab?</h6>
                         <small class="text-secondary">Tim konselor ramah kami siap berdiskusi dan membantu konsultasi jadwal belajar ananda.</small>
                     </div>
-                    <a href="https://wa.me/6281234567890?text=Halo%20Admin%20BIMBA%20BRAVO,%20saya%20ingin%20tanya%20seputar%20pendaftaran%20dan%20program%20belajar" target="_blank" class="btn btn-sm btn-success text-nowrap px-3 py-2 fw-bold d-inline-flex align-items-center gap-2">
-                        <i class="bi bi-whatsapp"></i> Chat WhatsApp
+                    <a href="{{ $contactUrl }}" target="_blank" class="btn btn-sm btn-success text-nowrap px-3 py-2 fw-bold d-inline-flex align-items-center gap-2">
+                        <i class="bi bi-whatsapp"></i> Hubungi Bimba Bravo
                     </a>
                 </div>
             </div>
@@ -469,8 +378,8 @@
                     <a href="{{ route('public.registration') }}" class="btn btn-bimba-primary btn-lg">
                         <i class="bi bi-pencil-square"></i> Daftar Online Sekarang
                     </a>
-                    <a href="https://wa.me/6281234567890?text=Halo%20Admin%20BIMBA%20BRAVO,%20saya%20ingin%20konsultasi%20jadwal%20dan%20biaya" target="_blank" class="btn btn-bimba-secondary btn-lg" style="background-color: #25D366; border-color: #25D366;">
-                        <i class="bi bi-whatsapp"></i> Chat WhatsApp Resmi
+                    <a href="{{ $contactUrl }}" target="_blank" class="btn btn-bimba-secondary btn-lg" style="background-color: #25D366; border-color: #25D366;">
+                        <i class="bi bi-whatsapp"></i> Hubungi Bimba Bravo
                     </a>
                 </div>
             </div>

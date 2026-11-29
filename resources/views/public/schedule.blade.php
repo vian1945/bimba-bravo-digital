@@ -9,7 +9,7 @@
         <span class="badge-bimba-orange mb-2 d-inline-block">JADWAL KELAS</span>
         <h1 class="fw-extrabold mb-2" style="color: var(--bb-text-primary);">Jadwal Bimbingan Belajar</h1>
         <p class="text-secondary max-w-lg mx-auto mb-0" style="max-width: 650px;">
-            Jadwal sesi bimbingan yang telah dipublikasikan secara resmi oleh manajemen akademik BIMBA BRAVO.
+            Jadwal belajar sesuai kelompok Calistung dan SD. Pembagian mata pelajaran masih sementara dan dapat diperbarui oleh admin.
         </p>
 
         <!-- Filter Form -->
@@ -26,7 +26,7 @@
                 <div class="col-md-3">
                     <select name="day" class="form-select form-select-sm">
                         <option value="">-- Semua Hari --</option>
-                        @foreach(['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'] as $d)
+                        @foreach(\App\Models\Schedule::DAYS as $d)
                             <option value="{{ $d }}" {{ request('day') == $d ? 'selected' : '' }}>{{ $d }}</option>
                         @endforeach
                     </select>
@@ -49,6 +49,7 @@
 </div>
 
 <div class="container py-5">
+    <div class="alert alert-info mb-4">Assalamualaikum, Mamah. Mohon anak-anak datang sesuai jadwal agar pembelajaran berlangsung kondusif. Terima kasih.</div>
     <div class="bimba-card overflow-hidden">
         <div class="table-responsive">
             <table class="table table-hover align-middle mb-0">
@@ -74,7 +75,7 @@
                                 <strong style="color: var(--bb-text-primary);">{{ $sched->program->name ?? '-' }}</strong>
                             </td>
                             <td>
-                                <span class="badge bg-light text-secondary border">{{ $sched->bimbaClass->name ?? 'Semua Kelas' }}</span>
+                                <span class="badge bg-light text-secondary border">{{ $sched->bimbaClass->name ?? $sched->subject }}</span>
                             </td>
                             <td>
                                 <div class="fw-semibold" style="color: var(--bb-text-primary);">{{ $sched->subject }}</div>
@@ -86,7 +87,7 @@
                                 </div>
                             </td>
                             <td>
-                                <span class="small text-muted">{{ $sched->room_or_link ?? 'Ruang Belajar BIMBA' }}</span>
+                                <span class="small text-muted">{{ $sched->room_or_link ?: 'Hubungi admin' }}</span>
                             </td>
                             <td class="text-center">
                                 @if($sched->learning_mode === 'offline')

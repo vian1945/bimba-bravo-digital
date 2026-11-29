@@ -66,4 +66,14 @@ class Program extends Model
 
         return array_filter(array_map('trim', explode("\n", str_replace("\r", '', $this->facilities))));
     }
+
+    public function getRegistrationFeeLabelAttribute(): string
+    {
+        return $this->registration_fee === null ? 'Hubungi admin' : ($this->registration_fee > 0 ? 'Rp '.number_format($this->registration_fee, 0, ',', '.') : 'Gratis');
+    }
+
+    public function getMonthlyFeeLabelAttribute(): string
+    {
+        return $this->monthly_fee === null ? 'Hubungi admin' : 'Rp '.number_format($this->monthly_fee, 0, ',', '.');
+    }
 }

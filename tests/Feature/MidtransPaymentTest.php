@@ -34,7 +34,7 @@ class MidtransPaymentTest extends TestCase
 
     private function notification(PaymentAttempt $attempt): array
     {
-        config(['midtrans.server_key' => 'unit-test-secret']);
+        config(['midtrans.server_key' => 'different-api-key', 'midtrans.signature_key' => 'unit-test-secret']);
         $body = ['order_id' => $attempt->order_id, 'status_code' => '200', 'gross_amount' => '150000.00'];
         $body['signature_key'] = hash('sha512', $body['order_id'].'200150000.00unit-test-secret');
 

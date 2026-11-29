@@ -27,7 +27,7 @@
                     </div>
                     <div>
                         <h6 class="fw-bold mb-1" style="color: var(--bb-text-primary);">Alamat Lembaga:</h6>
-                        <p class="small text-secondary mb-0">Jl. Anggrek Ceria Raya No. 12, Rawamangun, Jakarta Timur, DKI Jakarta 13220</p>
+                        <p class="small text-secondary mb-0">{{ $institution['institution_address'] ?: 'Hubungi Bimba Bravo untuk informasi alamat.' }}</p>
                     </div>
                 </div>
 
@@ -37,9 +37,9 @@
                     </div>
                     <div>
                         <h6 class="fw-bold mb-1" style="color: var(--bb-text-primary);">WhatsApp Resmi:</h6>
-                        <p class="small text-secondary mb-2">0812-3456-7890 (Layanan Informasi & Admin)</p>
-                        <a href="https://wa.me/6281234567890" target="_blank" class="btn btn-sm btn-bimba-soft-blue">
-                            <i class="bi bi-chat-text"></i> Chat WhatsApp Sekarang
+                        <p class="small text-secondary mb-2">{{ $institution['institution_whatsapp'] ?: 'Nomor WhatsApp belum tersedia. Silakan hubungi melalui email.' }}</p>
+                        <a href="{{ $contactUrl }}" class="btn btn-sm btn-bimba-soft-blue">
+                            Hubungi Bimba Bravo
                         </a>
                     </div>
                 </div>
@@ -50,7 +50,8 @@
                     </div>
                     <div>
                         <h6 class="fw-bold mb-1" style="color: var(--bb-text-primary);">Jam Operasional:</h6>
-                        <p class="small text-secondary mb-0">Senin - Sabtu: 08.00 - 17.30 WIB<br>Minggu & Hari Libur: Tutup</p>
+                        <p class="small text-secondary mb-0">{{ $institution['operating_hours'] ?: 'Jam layanan administrasi belum dikonfirmasi.' }}</p>
+                        <a class="small" href="{{ route('public.schedule') }}">Jadwal les Jumat–Minggu</a>
                     </div>
                 </div>
 
@@ -60,7 +61,7 @@
                     </div>
                     <div>
                         <h6 class="fw-bold mb-1" style="color: var(--bb-text-primary);">Surat Elektronik (Email):</h6>
-                        <p class="small text-secondary mb-0">halo@bimbabravo.id / akademik@bimbabravo.id</p>
+                        <a class="small" href="mailto:{{ $institution['institution_email'] }}">{{ $institution['institution_email'] }}</a>
                     </div>
                 </div>
             </div>

@@ -83,11 +83,11 @@
                 <div class="p-3 rounded-4 mb-4" style="background-color: var(--bb-extra-light); border: 1.5px solid var(--bb-border);">
                     <div class="d-flex justify-content-between mb-2 small text-secondary">
                         <span>Biaya Pendaftaran:</span>
-                        <strong style="color: var(--bb-text-primary);">{{ $program->registration_fee > 0 ? 'Rp ' . number_format($program->registration_fee, 0, ',', '.') : 'Gratis' }}</strong>
+                        <strong style="color: var(--bb-text-primary);">{{ $program->registration_fee_label }}</strong>
                     </div>
                     <div class="d-flex justify-content-between mb-2 small text-secondary">
                         <span>SPP Bulanan:</span>
-                        <strong class="fs-5" style="color: var(--bb-blue);">Rp {{ number_format($program->monthly_fee, 0, ',', '.') }}</strong>
+                        <strong class="fs-5" style="color: var(--bb-blue);">{{ $program->monthly_fee_label }}</strong>
                     </div>
                     <div class="d-flex justify-content-between small text-secondary">
                         <span>Frekuensi:</span>
@@ -96,15 +96,15 @@
                 </div>
 
                 <div class="p-3 rounded-3 mb-4 small" style="background-color: var(--bb-light-blue); border: 1px solid rgba(0, 150, 199, 0.3); color: var(--bb-text-primary);">
-                    <i class="bi bi-info-circle-fill me-1" style="color: var(--bb-blue);"></i> Biaya di atas sudah termasuk seluruh modul cetak, evaluasi berkala, dan akses E-Rapor digital.
+                    <i class="bi bi-info-circle-fill me-1" style="color: var(--bb-blue);"></i> Konfirmasikan rincian biaya dan fasilitas program kepada Bimba Bravo.
                 </div>
 
                 <div class="d-grid gap-2">
                     <a href="{{ route('public.registration', ['program' => $program->id]) }}" class="btn btn-bimba-primary py-2 fw-bold">
                         <i class="bi bi-pencil-square"></i> Daftar Program Ini
                     </a>
-                    <a href="https://wa.me/6281234567890?text=Halo%20BIMBA%20BRAVO,%20saya%20tertarik%20dengan%20{{ urlencode($program->name) }}" target="_blank" class="btn btn-bimba-outline-blue py-2">
-                        <i class="bi bi-whatsapp"></i> Tanya via WhatsApp
+                    <a href="{{ $contactUrl }}" target="_blank" class="btn btn-bimba-outline-blue py-2">
+                        <i class="bi bi-whatsapp"></i> Hubungi Bimba Bravo
                     </a>
                 </div>
             </div>

@@ -12,7 +12,8 @@ class MidtransGateway
     {
         return ! config('midtrans.is_production')
             && str_starts_with((string) config('midtrans.server_key'), 'SB-Mid-server-')
-            && str_starts_with((string) config('midtrans.client_key'), 'SB-Mid-client-')
+            && preg_match('/^(SB-)?Mid-client-[A-Za-z0-9_-]+$/', (string) config('midtrans.client_key'))
+            && filled(config('midtrans.signature_key'))
             && ! preg_match('/DEMO|xxxx/i', config('midtrans.server_key').config('midtrans.client_key'));
     }
 
@@ -23,7 +24,7 @@ class MidtransGateway
         Config::$isProduction = false;
         Config::$isSanitized = true;
         Config::$is3ds = true;
-        Config::$curlOptions = [CURLOPT_CONNECTTIMEOUT => 5, CURLOPT_TIMEOUT => 15];
+        Config::$curlOptions = [CURLOPT_CONNECTTIMEOUT => 5, CURLOPT_TIMEOUT => 15, CURLOPT_HTTPHEADER => []];
     }
 
     public function token(array $parameters): string
