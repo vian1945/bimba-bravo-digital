@@ -9,14 +9,18 @@ use Illuminate\Support\Str;
 
 class ConvertAccountToTutor extends Command
 {
-    protected $signature = 'akun:tutor {email}';
+    protected $signature = 'akun:tutor {email?} {--id= : ID akun dari daftar pengguna}';
     protected $description = 'Ubah akun orang tua tanpa siswa menjadi tutor dan buat profil pengajar';
 
     public function handle(): int
     {
         try {
             DB::transaction(function () {
-                $user = User::whereRaw('LOWER(email) = ?', [strtolower(trim($this->argument('email')))])->lockForUpdate()->first();
+                if ($this->option('id')) {
+                    $user = User::whereKey($this->option('id'))->lockForUpdate()->first();
+                } else {
+                    $user = User::whereRaw('LOWER(email) = ?', [strtolower(trim((string) $this->argument('email')))])->lockForUpdate()->first();
+                }
                 if (! $user || ! in_array($user->role, ['parent', 'tutor'], true)) {
                     throw new \RuntimeException('Akun tidak ditemukan atau bukan akun orang tua/tutor.');
                 }

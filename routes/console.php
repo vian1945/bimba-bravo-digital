@@ -5,6 +5,15 @@ use App\Services\MidtransService;
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;
 
+Artisan::command('akun:cari {nama}', function () {
+    $search = (string) $this->argument('nama');
+    $users = \App\Models\User::where(function ($query) use ($search) {
+        $query->where('name', 'like', '%'.$search.'%')->orWhere('email', 'like', '%'.$search.'%');
+    })->limit(20)->get(['id', 'name', 'email', 'role']);
+    $this->table(['ID', 'Nama', 'Email', 'Role'], $users->toArray());
+    $this->line('Database: '.config('database.default'));
+})->purpose('Cari ID dan peran akun tanpa menampilkan password');
+
 Artisan::command('tarif:sync', function () {
     \Illuminate\Support\Facades\DB::transaction(function () {
         foreach (config('fees.monthly') as $slug => $amount) {
