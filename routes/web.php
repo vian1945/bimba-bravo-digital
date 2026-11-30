@@ -8,6 +8,8 @@ use App\Http\Controllers\PublicController;
 use App\Http\Controllers\Tutor as TutorControllers;
 use Illuminate\Support\Facades\Route;
 
+Route::get('/foto-galeri/{gallery}', \App\Http\Controllers\GalleryPhotoController::class)->name('gallery.photo');
+
 Route::get('/foto-tutor/{tutor}', \App\Http\Controllers\TutorPhotoController::class)->name('tutors.photo');
 
 Route::get('/admin/students/{student}/photo', \App\Http\Controllers\StudentPhotoController::class)

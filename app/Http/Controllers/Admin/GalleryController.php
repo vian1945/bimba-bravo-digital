@@ -27,18 +27,19 @@ class GalleryController extends Controller
             'category' => 'required|string|max:100',
             'event_date' => 'nullable|date',
             'description' => 'nullable|string',
-            'image_upload' => 'nullable|image|max:3072',
-            'image_url' => 'nullable|string|max:500',
+            'image_upload' => 'required_without:image_url|nullable|image|mimes:jpg,jpeg,png,webp|max:3072',
+            'image_url' => 'required_without:image_upload|nullable|url:http,https|max:500',
             'is_published' => 'boolean',
         ]);
 
         $validated['is_published'] = $request->boolean('is_published', true);
 
         if ($request->hasFile('image_upload')) {
-            $path = $request->file('image_upload')->store('public/galleries');
-            $validated['image_path'] = 'storage/'.str_replace('public/', '', $path);
+            $path = $request->file('image_upload')->store('galleries', 'public');
+            abort_unless($path, 503, 'Foto belum dapat disimpan. Hubungi administrator.');
+            $validated['image_path'] = $path;
         } else {
-            $validated['image_path'] = $request->input('image_url') ?: 'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=800&q=80';
+            $validated['image_path'] = $request->input('image_url');
         }
 
         Gallery::create($validated);
@@ -62,16 +63,17 @@ class GalleryController extends Controller
             'category' => 'required|string|max:100',
             'event_date' => 'nullable|date',
             'description' => 'nullable|string',
-            'image_upload' => 'nullable|image|max:3072',
-            'image_url' => 'nullable|string|max:500',
+            'image_upload' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:3072',
+            'image_url' => 'nullable|url:http,https|max:500',
             'is_published' => 'boolean',
         ]);
 
         $validated['is_published'] = $request->boolean('is_published', true);
 
         if ($request->hasFile('image_upload')) {
-            $path = $request->file('image_upload')->store('public/galleries');
-            $validated['image_path'] = 'storage/'.str_replace('public/', '', $path);
+            $path = $request->file('image_upload')->store('galleries', 'public');
+            abort_unless($path, 503, 'Foto belum dapat disimpan. Hubungi administrator.');
+            $validated['image_path'] = $path;
         } elseif ($request->filled('image_url')) {
             $validated['image_path'] = $request->input('image_url');
         }

@@ -7,6 +7,13 @@ use Illuminate\Database\Eloquent\Model;
 
 class Gallery extends Model
 {
+    public function getImageUrlAttribute(): string
+    {
+        return str_starts_with((string) $this->image_path, 'galleries/')
+            ? route('gallery.photo', $this)
+            : (str_starts_with((string) $this->image_path, 'http') ? $this->image_path : asset($this->image_path));
+    }
+
     use HasFactory;
 
     protected $fillable = [

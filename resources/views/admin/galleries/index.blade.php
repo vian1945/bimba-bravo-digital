@@ -20,7 +20,7 @@
     <div class="col-sm-6 col-md-4 col-lg-3">
         <div class="card border-0 shadow-sm rounded-4 h-100 overflow-hidden">
             <div class="position-relative">
-                <img src="{{ Str::startsWith($gal->image_path, 'http') ? $gal->image_path : asset($gal->image_path) }}" 
+                <img src="{{ $gal->image_url }}" 
                      alt="{{ $gal->title }}" class="card-img-top object-fit-cover" style="height: 180px;">
                 <span class="position-absolute top-0 start-0 m-2 badge bg-dark bg-opacity-75 rounded-pill">
                     {{ $gal->category }}

@@ -31,7 +31,7 @@
         @forelse($galleries as $gal)
             <div class="col-lg-4 col-md-6">
                 <div class="bimba-card overflow-hidden h-100 d-flex flex-column">
-                    <img src="{{ $gal->image_path }}" alt="{{ $gal->title }}" class="img-fluid w-100" style="height: 240px; object-fit: cover;">
+                    <img src="{{ $gal->image_url }}" alt="{{ $gal->title }}" class="img-fluid w-100" style="height: 240px; object-fit: cover;">
                     <div class="p-4 d-flex flex-column flex-grow-1">
                         <div class="d-flex justify-content-between align-items-center mb-2">
                             <span class="badge-bimba-blue small">{{ $gal->category }}</span>

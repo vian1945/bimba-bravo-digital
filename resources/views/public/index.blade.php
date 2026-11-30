@@ -231,7 +231,7 @@
             @foreach($galleries as $gal)
                 <div class="col-lg-4 col-md-6">
                     <div class="bimba-card h-100 overflow-hidden">
-                        <img src="{{ $gal->image_path }}" alt="{{ $gal->title }}" class="img-fluid w-100" style="height: 220px; object-fit: cover;">
+                        <img src="{{ $gal->image_url }}" alt="{{ $gal->title }}" class="img-fluid w-100" style="height: 220px; object-fit: cover;">
                         <div class="p-4">
                             <span class="badge-bimba-blue mb-2 small d-inline-block">{{ $gal->category }}</span>
                             <h5 class="fw-bold mb-2" style="color: var(--bb-text-primary);">{{ $gal->title }}</h5>

@@ -61,7 +61,7 @@
                     <div class="mb-3">
                         <label class="form-label fw-semibold">Foto Saat Ini</label>
                         <div class="mb-2">
-                            <img src="{{ Str::startsWith($gallery->image_path, 'http') ? $gallery->image_path : asset($gallery->image_path) }}" 
+                            <img src="{{ $gallery->image_url }}" 
                                  alt="Current" class="rounded-3 shadow-sm" style="max-height: 140px; object-fit: cover;">
                         </div>
                         <label for="image_upload" class="form-label fw-semibold">Ganti File Gambar</label>
