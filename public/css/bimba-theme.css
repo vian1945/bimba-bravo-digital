@@ -793,3 +793,25 @@ p {
   .home-page .accordion-button { padding: 14px; font-size: 14px; line-height: 1.5; }
   .home-page > section:last-child .p-5 { padding: 24px 18px !important; }
 }
+
+@media (max-width: 767.98px) {
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  .public-site, .parent-portal { font-size: 14px; }
+  .public-site .badge-bimba-blue, .public-site .badge-bimba-orange,
+  .public-site .badge-bimba-yellow, .parent-portal .badge-bimba-blue,
+  .parent-portal .badge-bimba-orange { font-size: 11px; padding: 4px 9px; line-height: 1.4; }
+  .public-site .stat-icon, .parent-portal .stat-icon { width: 36px; height: 36px; font-size: 18px; flex-shrink: 0; }
+  .public-site .stat-icon i, .parent-portal .stat-icon i { font-size: 18px; }
+  .public-site .bimba-card.p-4, .parent-portal .bimba-card.p-4 { padding: 16px !important; }
+  .public-site .bimba-card.p-md-5, .parent-portal .bimba-card.p-5 { padding: 20px 16px !important; }
+  .public-site h1 { font-size: 26px; line-height: 1.3; }
+  .public-site h2 { font-size: 22px; line-height: 1.35; }
+  .public-site h4, .public-site h5 { font-size: 17px; line-height: 1.4; }
+  .public-site .form-control, .public-site .form-select,
+  .parent-portal .form-control, .parent-portal .form-select { font-size: 16px; padding: 9px 12px; }
+  .public-site .dropdown-item, .parent-portal .dropdown-item { font-size: 14px; white-space: normal; }
+  .public-site .btn-whatsapp-float { width: 42px; height: 42px; font-size: 22px; right: 12px; bottom: 16px; }
+  .public-site .home-hero-actions { flex-direction: row; }
+  .public-site .home-hero-actions .btn { width: auto; flex: 1 1 145px; min-height: 40px; }
+  .parent-portal .parent-onboarding .btn { min-height: 40px; }
+}
