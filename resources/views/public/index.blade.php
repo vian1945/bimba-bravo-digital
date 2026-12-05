@@ -143,9 +143,9 @@
                     <div class="stat-icon blue mb-3">
                         <i class="bi bi-qr-code-scan"></i>
                     </div>
-                    <h5 class="fw-bold mb-2" style="color: var(--bb-text-primary);">Informasi Biaya</h5>
+                    <h5 class="fw-bold mb-2" style="color: var(--bb-text-primary);">Pembayaran Online</h5>
                     <p class="small mb-0" style="color: var(--bb-text-secondary);">
-                        Konfirmasikan biaya program, produk, dan mekanisme pembayaran kepada Bimba Bravo.
+                        Bayar tagihan melalui portal orang tua dengan metode pembayaran yang tersedia. Status pembayaran dan kuitansi dapat dilihat di menu Tagihan &amp; QRIS.
                     </p>
                 </div>
             </div>
