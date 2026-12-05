@@ -12,7 +12,7 @@ class GalleryUploadTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_public_gallery_detail_shows_full_description_and_hides_unpublished_entries(): void
+    public function test_public_gallery_detail_shows_photo_and_hides_unpublished_entries(): void
     {
         $gallery = Gallery::create([
             'title' => 'Belajar bersama', 'category' => 'Kegiatan Belajar',
@@ -21,7 +21,7 @@ class GalleryUploadTest extends TestCase
         ]);
         $this->get(route('public.gallery'))->assertOk()->assertSee(route('public.gallery.show', $gallery));
         $this->get(route('public.gallery.show', $gallery))->assertOk()
-            ->assertSee('Berlatih membaca bersama tutor.')->assertSee('Buka foto penuh');
+            ->assertSee('Buka foto ukuran penuh')->assertDontSee('Tentang dokumentasi ini');
         $gallery->update(['is_published' => false]);
         $this->get(route('public.gallery.show', $gallery))->assertNotFound();
     }
