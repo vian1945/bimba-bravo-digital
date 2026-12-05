@@ -17,8 +17,8 @@
 <div class="container py-5">
     <div class="row align-items-center g-5 mb-5">
         <div class="col-lg-6">
-            <span class="badge-bimba-blue mb-2 d-inline-block">FILOSOFI PENDIDIKAN</span>
-            <h2 class="fw-extrabold mb-3" style="color: var(--bb-text-primary);">Menciptakan Pengalaman Belajar yang Melekat Sepanjang Hayat</h2>
+            <span class="badge-bimba-blue mb-2 d-inline-block">TENTANG PEMBELAJARAN</span>
+            <h2 class="fw-extrabold mb-3" style="color: var(--bb-text-primary);">Pendampingan Belajar Sesuai Kebutuhan Anak</h2>
             <p class="lh-lg mb-3" style="color: var(--bb-text-secondary);">
                 {{ $institution['history'] ?: $institution['about_short'] }}
             </p>
