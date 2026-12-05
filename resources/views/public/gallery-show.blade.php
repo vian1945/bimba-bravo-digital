@@ -12,7 +12,6 @@
                     <img src="{{ $gallery->image_url }}" alt="{{ $gallery->title }}" style="display:block;width:100%;max-height:80vh;object-fit:contain;">
                 </a>
             </div>
-            <p class="small text-secondary mt-2">Ketuk foto untuk membuka ukuran penuh. Di HP, gunakan dua jari untuk memperbesar foto.</p>
             <div class="mx-auto pt-3 pb-2" style="max-width:800px;">
                 <h1 class="h4 fw-bold" style="color:#243746;overflow-wrap:anywhere;">{{ $gallery->title }}</h1>
                 @if($gallery->event_date)
