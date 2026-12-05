@@ -25,7 +25,7 @@ class ProgramController extends Controller
     {
         $validated = $request->validate([
             'name' => 'required|string|max:255',
-            'category' => 'required|in:calistung,sd',
+            'category' => 'required|in:calistung,sd,smp,privat_sd',
             'level_name' => 'required|string|max:100',
             'short_description' => 'required|string|max:500',
             'full_description' => 'required|string',
@@ -61,7 +61,7 @@ class ProgramController extends Controller
 
         $validated = $request->validate([
             'name' => 'required|string|max:255',
-            'category' => 'required|in:calistung,sd',
+            'category' => 'required|in:calistung,sd,smp,privat_sd',
             'level_name' => 'required|string|max:100',
             'short_description' => 'required|string|max:500',
             'full_description' => 'required|string',

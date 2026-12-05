@@ -54,7 +54,7 @@ class PublicController extends Controller
         $category = $request->query('category');
         $query = Program::where('is_active', true);
 
-        if ($category && in_array($category, ['calistung', 'sd'])) {
+        if ($category && in_array($category, ['calistung', 'sd', 'smp', 'privat_sd'])) {
             $query->where('category', $category);
         }
 
@@ -121,7 +121,7 @@ class PublicController extends Controller
             return redirect()->route('login')->with('info', 'Silakan masuk ke akun Anda atau buat akun terlebih dahulu untuk mendaftarkan siswa baru.');
         }
 
-        $programs = Program::where('is_active', true)->get();
+        $programs = Program::where('is_active', true)->whereNotNull('registration_fee')->get();
         $selectedProgramId = $request->query('program');
 
         return view('public.registration', compact('programs', 'selectedProgramId'));
@@ -132,6 +132,9 @@ class PublicController extends Controller
      */
     public function storeRegistration(Request $request)
     {
+        if ($request->filled('program_id') && Program::whereKey($request->input('program_id'))->whereNull('registration_fee')->exists()) {
+            return back()->withInput()->with('error', 'Hubungi admin untuk mengonfirmasi ketentuan pendaftaran program ini.');
+        }
         if (! Auth::check()) {
             return redirect()->route('login')->with('error', 'Sesi Anda telah berakhir. Silakan masuk terlebih dahulu.');
         }

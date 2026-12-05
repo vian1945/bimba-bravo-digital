@@ -194,7 +194,7 @@
     </div>
 </div>
 @else
-<div class="bimba-card p-5 text-center my-4 border-0 shadow-sm" style="background: linear-gradient(180deg, #FFFFFF 0%, var(--bb-extra-light) 100%);">
+<div class="bimba-card parent-onboarding p-5 text-center my-4 border-0 shadow-sm" style="background: linear-gradient(180deg, #FFFFFF 0%, var(--bb-extra-light) 100%);">
     <div class="d-inline-flex align-items-center justify-content-center rounded-circle mb-3 shadow-sm" style="width: 76px; height: 76px; background-color: var(--bb-light-orange); color: var(--bb-orange);">
         <i class="bi bi-mortarboard-fill fs-1"></i>
     </div>
@@ -203,13 +203,13 @@
         Selamat datang di Portal Keluarga BIMBA BRAVO! Akun Anda telah siap. Silakan klik tombol di bawah ini untuk mengisi formulir pendaftaran calon siswa (program Calistung atau SD). Data kontak Anda akan otomatis terhubung.
     </p>
     <div class="d-flex flex-wrap justify-content-center gap-3">
-        <a href="{{ route('public.registration') }}" class="btn btn-bimba-primary btn-lg px-4 shadow-sm">
-            <i class="bi bi-pencil-square me-2"></i> Formulir Pendaftaran Siswa Baru
+        <a href="{{ route('public.registration') }}" class="btn btn-bimba-primary px-4 shadow-sm">
+            <i class="bi bi-pencil-square me-2"></i> Daftarkan Anak
         </a>
-        <a href="{{ route('public.programs') }}" class="btn btn-bimba-outline-blue btn-lg px-4">
+        <a href="{{ route('public.programs') }}" class="btn btn-bimba-outline-blue px-4">
             <i class="bi bi-journal-bookmark me-2"></i> Lihat Program & Biaya
         </a>
-        <a href="https://wa.me/6281234567890?text=Halo%20Admin%20BIMBA%20BRAVO,%20saya%20sudah%20membuat%20akun%20dan%20ingin%20konsultasi%20pendaftaran" target="_blank" class="btn btn-outline-success btn-lg px-4">
+        <a href="https://wa.me/6281234567890?text=Halo%20Admin%20BIMBA%20BRAVO,%20saya%20sudah%20membuat%20akun%20dan%20ingin%20konsultasi%20pendaftaran" target="_blank" class="btn btn-outline-success px-4">
             <i class="bi bi-whatsapp me-2"></i> Tanya Admin via WA
         </a>
     </div>

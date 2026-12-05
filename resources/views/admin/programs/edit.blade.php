@@ -25,7 +25,7 @@
                             <select name="category" class="form-select" required>
                                 <option value="calistung" {{ old('category', $program->category) === 'calistung' ? 'selected' : '' }}>Calistung (Membaca, Menulis, Hitung)</option>
                                 <option value="sd" {{ old('category', $program->category) === 'sd' ? 'selected' : '' }}>Sekolah Dasar (SD Kelas 1-6)</option>
-                            </select>
+                            <option value="smp" {{ old('category', $program->category ?? '') === 'smp' ? 'selected' : '' }}>SMP</option><option value="privat_sd" {{ old('category', $program->category ?? '') === 'privat_sd' ? 'selected' : '' }}>Privat SD</option></select>
                         </div>
                         <div class="col-md-6">
                             <label class="form-label small fw-semibold">Tingkatan / Sasaran Usia <span class="text-danger">*</span></label>

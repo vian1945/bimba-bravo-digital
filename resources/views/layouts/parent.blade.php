@@ -154,7 +154,7 @@
     </style>
     @yield('styles')
 </head>
-<body>
+<body class="parent-portal">
 
     <!-- Sidebar Samping Kiri (Parent Portal) -->
     <aside class="parent-sidebar" id="parentSidebar">
@@ -385,6 +385,14 @@
     <!-- Sidebar Mobile Toggle Script -->
     <script>
         document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('.mobile-records').forEach(table => {
+                const labels = Array.from(table.querySelectorAll('thead th'), th => th.textContent.trim());
+                table.querySelectorAll('tbody tr').forEach(row => {
+                    Array.from(row.cells).forEach((cell, index) => {
+                        if (!cell.hasAttribute('colspan')) cell.dataset.label = labels[index] || '';
+                    });
+                });
+            });
             const sidebar = document.getElementById('parentSidebar');
             const toggleBtn = document.getElementById('sidebarToggleBtn');
             const closeBtn = document.getElementById('sidebarCloseBtn');

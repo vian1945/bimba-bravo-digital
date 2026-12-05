@@ -79,7 +79,7 @@
                     </div>
                     <div class="d-flex justify-content-between small text-secondary">
                         <span>Frekuensi:</span>
-                        <span>{{ $program->sessions_per_week }}x / Minggu ({{ $program->session_duration_minutes }} menit)</span>
+                        <span>{{ $program->sessions_per_week ? $program->sessions_per_week.'x / Minggu' : 'Konfirmasi admin' }}@if($program->session_duration_minutes) ({{ $program->session_duration_minutes }} menit)@endif</span>
                     </div>
                 </div>
 
@@ -88,9 +88,11 @@
                 </div>
 
                 <div class="d-grid gap-2">
+                    @if($program->registration_fee !== null)
                     <a href="{{ route('public.registration', ['program' => $program->id]) }}" class="btn btn-bimba-primary py-2 fw-bold">
                         <i class="bi bi-pencil-square"></i> Daftar Program Ini
                     </a>
+                    @endif
                     <a href="{{ $contactUrl }}" target="_blank" class="btn btn-bimba-outline-blue py-2">
                         <i class="bi bi-whatsapp"></i> Hubungi Bimba Bravo
                     </a>

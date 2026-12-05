@@ -710,3 +710,40 @@ p {
     scroll-behavior: auto !important;
   }
 }
+
+/* Keep the family portal within the viewport; records become readable cards on phones. */
+.parent-portal .parent-wrapper, .parent-portal main { min-width: 0; }
+.parent-portal .parent-sidebar { height: 100dvh; min-height: 0; overflow: hidden; }
+.parent-portal .parent-sidebar .brand-header, .parent-portal .parent-sidebar > div:last-child { flex-shrink: 0; }
+.parent-portal .parent-sidebar nav { min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+@media (max-width: 575.98px) {
+  .parent-portal { font-size: 14px; }
+  .parent-portal .parent-topbar { height: 60px; padding: 0 12px; gap: 8px; }
+  .parent-portal .parent-topbar > div:first-child { min-width: 0; flex: 1; gap: 8px !important; }
+  .parent-portal .parent-topbar > div:last-child { gap: 6px !important; flex-shrink: 0; }
+  .parent-portal .parent-topbar > div:last-child > form { display: none !important; }
+  .parent-portal .parent-topbar .badge-bimba-orange { font-size: 11px; padding: 6px 8px; white-space: nowrap; }
+  .parent-portal .parent-topbar .dropdown { min-width: 0; max-width: 100%; }
+  .parent-portal .parent-topbar .dropdown-toggle { max-width: 100%; padding: 6px 8px !important; }
+  .parent-portal .parent-topbar .dropdown-toggle > span { overflow: hidden; text-overflow: ellipsis; }
+  .parent-portal .parent-topbar .dropdown-toggle .badge-bimba-blue { display: none; }
+  .parent-portal .parent-topbar .dropdown-menu { max-width: calc(100vw - 24px); }
+  .parent-portal #sidebarToggleBtn { width: 36px; height: 36px; padding: 0; flex-shrink: 0; }
+  .parent-portal main.p-4 { padding: 20px 14px !important; }
+  .parent-portal main h3 { font-size: 1.2rem; line-height: 1.4; }
+  .parent-portal main p { overflow-wrap: anywhere; }
+  .parent-portal main .btn { font-size: 14px; line-height: 1.4; padding: 10px 14px; }
+  .parent-portal .parent-onboarding { padding: 24px 18px !important; margin: 0 !important; }
+  .parent-portal .parent-onboarding > .d-flex { flex-direction: column; gap: 10px !important; }
+  .parent-portal .parent-onboarding .btn { width: 100%; min-height: 44px; border-radius: 12px; }
+  .parent-portal .parent-onboarding p { font-size: 14px !important; }
+  .parent-portal footer { font-size: 12px; line-height: 1.7; padding: 16px 12px !important; }
+  .parent-portal .mobile-records, .parent-portal .mobile-records tbody { display: block; width: 100%; }
+  .parent-portal .mobile-records thead { display: none; }
+  .parent-portal .mobile-records tr { display: block; padding: 12px; border-bottom: 1px solid var(--bb-border); }
+  .parent-portal .mobile-records td { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 9px 4px !important; border: 0; white-space: normal; overflow-wrap: anywhere; font-size: 13px; }
+  .parent-portal .mobile-records td[data-label]::before { content: attr(data-label); flex: 0 0 40%; font-weight: 600; color: #536779; }
+  .parent-portal .mobile-records td[colspan] { display: block; padding: 28px 12px !important; width: 100%; }
+  .parent-portal .mobile-records td[colspan] h6 { font-size: 15px; line-height: 1.5; }
+  .parent-portal .mobile-records td[colspan] p { font-size: 13px; line-height: 1.7; }
+}

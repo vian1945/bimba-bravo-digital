@@ -55,7 +55,7 @@
                                 {{ strtoupper($prog->category) }}
                             </span>
                             <span class="small text-muted fw-semibold">
-                                <i class="bi bi-clock me-1 text-primary"></i> {{ $prog->sessions_per_week }}x / Minggu
+                                <i class="bi bi-clock me-1 text-primary"></i> {{ $prog->sessions_per_week ? $prog->sessions_per_week.'x / Minggu' : 'Jadwal: hubungi admin' }}
                             </span>
                         </div>
                         
