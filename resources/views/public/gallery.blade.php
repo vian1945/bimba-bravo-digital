@@ -33,7 +33,6 @@
                 <div class="bimba-card overflow-hidden h-100 d-flex flex-column">
                     <a href="{{ route('public.gallery.show', $gal) }}" class="gallery-preview" aria-label="Lihat foto dan detail {{ $gal->title }}">
                         <img src="{{ $gal->image_url }}" alt="{{ $gal->title }}" loading="lazy" decoding="async">
-                        <span><i class="bi bi-arrows-fullscreen me-1"></i> Lihat foto</span>
                     </a>
                     <div class="p-4 d-flex flex-column flex-grow-1">
                         <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
@@ -43,7 +42,7 @@
                             @endif
                         </div>
                         <h5 class="fw-bold mb-2 fs-6" style="color: var(--bb-text-primary);">{{ $gal->title }}</h5>
-                        <p class="small mb-3 flex-grow-1" style="color: var(--bb-text-secondary); line-height: 1.7;">{{ \Illuminate\Support\Str::limit($gal->description, 150) }}</p>
+                        <p class="small mb-3 flex-grow-1" style="color: var(--bb-text-secondary); line-height: 1.7;">{{ \Illuminate\Support\Str::limit($gal->display_description, 150) }}</p>
                         <a href="{{ route('public.gallery.show', $gal) }}" class="fw-semibold text-decoration-none">Lihat detail <i class="bi bi-arrow-right ms-1"></i></a>
                     </div>
                 </div>
@@ -63,7 +62,6 @@
 <style>
 .gallery-preview { position:relative; display:flex; align-items:center; justify-content:center; aspect-ratio:4/3; background:#eaf2f6; padding:12px; overflow:hidden; }
 .gallery-preview img { width:100%; height:100%; object-fit:contain; transition:transform .2s; }
-.gallery-preview span { position:absolute; bottom:16px; right:16px; padding:6px 10px; border-radius:20px; background:#fff; color:#005979; font-size:12px; box-shadow:0 2px 8px #0002; }
 .gallery-preview:hover img { transform:scale(1.025); }
 .gallery-preview:focus-visible { outline:3px solid #ff8a00; outline-offset:-3px; }
 @media(max-width:575px) { .gallery-preview { aspect-ratio: 4/3; } }

@@ -21,7 +21,8 @@ class GalleryUploadTest extends TestCase
         ]);
         $this->get(route('public.gallery'))->assertOk()->assertSee(route('public.gallery.show', $gallery));
         $this->get(route('public.gallery.show', $gallery))->assertOk()
-            ->assertSee('Buka foto ukuran penuh')->assertDontSee('Tentang dokumentasi ini');
+            ->assertSee('Buka foto ukuran penuh')->assertSee('Berlatih membaca bersama tutor.')
+            ->assertDontSee('Tentang dokumentasi ini');
         $gallery->update(['is_published' => false]);
         $this->get(route('public.gallery.show', $gallery))->assertNotFound();
     }
