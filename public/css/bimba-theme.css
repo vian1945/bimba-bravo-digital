@@ -772,3 +772,24 @@ p {
   .parent-portal .parent-onboarding .btn { min-height: 42px; }
   .btn:hover { transform: none; }
 }
+
+/* Home is an overview; full information stays on the dedicated pages. */
+.home-page > section.py-5 { padding-top: 32px !important; padding-bottom: 32px !important; }
+.home-page > section > .container.py-3 { padding-top: 0 !important; padding-bottom: 0 !important; }
+.home-page .mb-5 { margin-bottom: 24px !important; }
+@media (max-width: 767.98px) {
+  .home-page > section.py-5 { padding-top: 24px !important; padding-bottom: 24px !important; }
+  .home-page .row { --bs-gutter-y: 16px; }
+  .home-page .home-hero h1 { font-size: 27px; }
+  .home-page .home-hero .lead { font-size: 14px !important; line-height: 1.6 !important; margin-bottom: 16px !important; }
+  .home-page .home-hero-actions { margin-bottom: 0 !important; gap: 8px !important; }
+  .home-page h2 { font-size: 22px; line-height: 1.35; }
+  .home-page .bimba-card.p-4 { padding: 18px !important; }
+  .home-page img[src*="pemilik-bimba"] { max-height: 180px !important; }
+  .home-page .home-gallery { flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; }
+  .home-page .home-gallery > div { width: 82%; flex: 0 0 82%; scroll-snap-align: start; }
+  .home-page .home-gallery img { height: 170px !important; }
+  .home-page .home-gallery .p-4 { padding: 14px !important; }
+  .home-page .accordion-button { padding: 14px; font-size: 14px; line-height: 1.5; }
+  .home-page > section:last-child .p-5 { padding: 24px 18px !important; }
+}

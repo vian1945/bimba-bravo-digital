@@ -3,6 +3,7 @@
 @section('title', 'BIMBA BRAVO Digital - Platform Bimbingan Belajar Calistung & SD Modern')
 
 @section('content')
+<div class="home-page">
 <!-- Hero Section (Figma Match: Warm, Bright & Friendly) -->
 <section class="home-hero py-5" style="background: linear-gradient(180deg, var(--bb-bg-main) 0%, var(--bb-light-blue) 100%);">
     <div class="container py-lg-4">
@@ -15,7 +16,7 @@
                 </h1>
                 
                 <p class="lead mb-4" style="color: var(--bb-text-secondary); font-size: 1.15rem; line-height: 1.7;">
-                    Bimbingan belajar anak ramah dan terpercaya untuk fondasi <strong>Calistung</strong> dan <strong>Sekolah Dasar</strong>. Memadukan tutor berdedikasi, metode <em>fun learning</em> yang ceria, serta portal pemantauan akademik digital yang mudah diakses orang tua kapan saja.
+                    Belajar Calistung, SD, dan SMP bersama BIMBA BRAVO. Pantau perkembangan anak dan bayar tagihan melalui portal orang tua.
                 </p>
 
                 <div class="home-hero-actions d-flex flex-wrap gap-3 mb-4">
@@ -50,40 +51,11 @@
             @foreach($programs as $prog)
                 <div class="col-lg-6 col-md-6">
                     <div class="bimba-card h-100 d-flex flex-column p-4">
-                        <div class="d-flex justify-content-between align-items-center mb-3">
-                            <span class="{{ $prog->category === 'calistung' ? 'badge-bimba-orange' : 'badge-bimba-blue' }}">
-                                {{ strtoupper($prog->category) }}
-                            </span>
-                            <span class="small text-muted fw-semibold">
-                                <i class="bi bi-clock me-1 text-primary"></i> {{ $prog->sessions_per_week ? $prog->sessions_per_week.'x / Minggu' : 'Jadwal: hubungi admin' }}
-                            </span>
-                        </div>
-                        
-                        <h4 class="fw-bold mb-2" style="color: var(--bb-text-primary);">{{ $prog->name }}</h4>
-                        <div class="small text-muted mb-3"><i class="bi bi-tag-fill me-1" style="color: var(--bb-blue);"></i> {{ $prog->level_name }}</div>
-                        
-                        <p class="small flex-grow-1 mb-4" style="color: var(--bb-text-secondary); line-height: 1.6;">
-                            {{ $prog->short_description }}
-                        </p>
-
-                        <div class="p-3 rounded-4 mb-4" style="background-color: var(--bb-extra-light); border: 1px solid var(--bb-border);">
-                            <div class="d-flex justify-content-between align-items-center mb-1">
-                                <span class="small text-muted">Biaya Pendaftaran:</span>
-                                <span class="fw-bold small" style="color: var(--bb-text-primary);">{{ $prog->registration_fee_label }}</span>
-                            </div>
-                            <div class="d-flex justify-content-between align-items-center">
-                                <span class="small text-muted">SPP Bulanan:</span>
-                                <span class="fw-extrabold fs-5" style="color: var(--bb-blue);">{{ $prog->monthly_fee_label }}</span>
-                            </div>
-                        </div>
-
-                        <div class="d-grid gap-2">
-                            <a href="{{ route('public.registration', ['program' => $prog->id]) }}" class="btn btn-bimba-primary btn-sm">
-                                <i class="bi bi-pencil-square"></i> Daftar Program Ini
-                            </a>
-                            <a href="{{ route('public.programs.show', $prog->slug) }}" class="btn btn-bimba-soft-blue btn-sm text-center">
-                                Detail Program
-                            </a>
+                        <h3 class="h5 fw-bold mb-2">{{ $prog->name }}</h3>
+                        <p class="small text-secondary mb-3">{{ $prog->level_name }}</p>
+                        <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mt-auto">
+                            <span class="fw-bold" style="color:var(--bb-dark-blue);">{{ $prog->monthly_fee_label }}<small class="fw-normal text-secondary"> / bulan</small></span>
+                            <a href="{{ route('public.programs.show', $prog->slug) }}" class="btn btn-bimba-soft-blue btn-sm">Detail program <i class="bi bi-arrow-right"></i></a>
                         </div>
                     </div>
                 </div>
@@ -139,8 +111,6 @@
             </div>
 
 
-            </div>
-
             <div class="col-md-6">
                 <div class="bimba-card p-4 h-100">
                     <div class="stat-icon orange mb-3">
@@ -153,8 +123,6 @@
                 </div>
             </div>
 
-
-            </div>
         </div>
     </div>
 </section>
@@ -178,12 +146,6 @@
                 <h2 class="fw-extrabold mb-3" style="color: var(--bb-text-primary);">{{ $institution['owner_name'] }}</h2>
                 <p class="lh-lg mb-3" style="color: var(--bb-text-secondary);">
                     {{ $institution['owner_bio'] }}
-                </p>
-                @if($institution['owner_greeting'])
-                    <p class="lh-lg mb-3" style="color: var(--bb-text-secondary); white-space: pre-line;">{{ $institution['owner_greeting'] }}</p>
-                @endif
-                <p class="lh-lg mb-4" style="color: var(--bb-text-secondary);">
-                    Dengan platform digital yang terintegrasi, para orang tua kini dapat senantiasa mendampingi dan memantau langkah demi langkah kemajuan belajar putra-putrinya secara transparan.
                 </p>
                 <div class="d-flex align-items-center gap-3">
                     <a href="{{ route('public.about') }}" class="btn btn-bimba-outline-blue">
@@ -209,8 +171,8 @@
             </a>
         </div>
 
-        <div class="row g-4">
-            @foreach($galleries as $gal)
+        <div class="row g-4 home-gallery">
+            @foreach($galleries->take(3) as $gal)
                 <div class="col-lg-4 col-md-6">
                     <div class="bimba-card h-100 overflow-hidden">
                         <img src="{{ $gal->image_url }}" alt="{{ $gal->title }}" class="img-fluid w-100" style="height: 220px; object-fit: cover;">
@@ -243,12 +205,12 @@
                     <!-- FAQ 1 -->
                     <div class="accordion-item">
                         <h2 class="accordion-header" id="headingOne">
-                            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="false" aria-controls="collapseOne">
                                 <i class="bi bi-people-fill me-3" style="color: var(--bb-orange);"></i>
                                 Apa yang dimaksud dengan sistem "Kelas Kecil" di BIMBA BRAVO?
                             </button>
                         </h2>
-                        <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#faqAccordion">
+                        <div id="collapseOne" class="accordion-collapse collapse" aria-labelledby="headingOne" data-bs-parent="#faqAccordion">
                             <div class="accordion-body">
                                 Belajar dilakukan dalam kelompok agar anak dapat berlatih bersama dan memperoleh pendampingan dari tutor. Di BIMBA BRAVO tersedia kelompok Calistung dan kelas 1–6 SD. Jumlah peserta serta penempatan kelompok dapat ditanyakan kepada admin; jadwalnya bisa dilihat pada menu Jadwal Bimbingan.
                             </div>
@@ -368,4 +330,5 @@
         </div>
     </div>
 </section>
+</div>
 @endsection
