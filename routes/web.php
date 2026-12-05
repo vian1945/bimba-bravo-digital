@@ -40,6 +40,7 @@ Route::get('/produk', [PublicController::class, 'products'])->name('public.produ
 Route::get('/produk/{slug}', [PublicController::class, 'productDetail'])->name('public.products.show');
 Route::post('/produk/{slug}/beli', [PublicController::class, 'orderProduct'])->name('public.products.order');
 Route::get('/galeri', [PublicController::class, 'gallery'])->name('public.gallery');
+Route::get('/galeri/{gallery}', [PublicController::class, 'galleryShow'])->name('public.gallery.show');
 Route::get('/kontak', [PublicController::class, 'contact'])->name('public.contact');
 Route::post('/kontak/saran', [PublicController::class, 'storeFeedback'])->name('public.feedback.store');
 

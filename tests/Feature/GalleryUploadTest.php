@@ -12,6 +12,20 @@ class GalleryUploadTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_public_gallery_detail_shows_full_description_and_hides_unpublished_entries(): void
+    {
+        $gallery = Gallery::create([
+            'title' => 'Belajar bersama', 'category' => 'Kegiatan Belajar',
+            'description' => "Mengenal huruf.\nBerlatih membaca bersama tutor.",
+            'image_path' => 'images/test.jpg', 'is_published' => true,
+        ]);
+        $this->get(route('public.gallery'))->assertOk()->assertSee(route('public.gallery.show', $gallery));
+        $this->get(route('public.gallery.show', $gallery))->assertOk()
+            ->assertSee('Berlatih membaca bersama tutor.')->assertSee('Buka foto penuh');
+        $gallery->update(['is_published' => false]);
+        $this->get(route('public.gallery.show', $gallery))->assertNotFound();
+    }
+
     public function test_admin_upload_uses_persistent_public_disk_and_respects_publication(): void
     {
         Storage::fake('public');

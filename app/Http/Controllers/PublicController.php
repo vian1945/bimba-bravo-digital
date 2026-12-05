@@ -326,10 +326,17 @@ class PublicController extends Controller
             $query->where('category', $category);
         }
 
-        $galleries = $query->latest()->paginate(12);
+        $galleries = $query->latest()->paginate(12)->withQueryString();
         $categories = Gallery::where('is_published', true)->distinct()->pluck('category');
 
         return view('public.gallery', compact('galleries', 'categories', 'category'));
+    }
+
+    public function galleryShow(Gallery $gallery)
+    {
+        abort_unless($gallery->is_published, 404);
+
+        return view('public.gallery-show', compact('gallery'));
     }
 
     /**
