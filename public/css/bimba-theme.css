@@ -747,3 +747,28 @@ p {
   .parent-portal .mobile-records td[colspan] h6 { font-size: 15px; line-height: 1.5; }
   .parent-portal .mobile-records td[colspan] p { font-size: 13px; line-height: 1.7; }
 }
+
+/* Compact phone controls, including Bootstrap size and spacing utilities. */
+@media (max-width: 767.98px) {
+  .btn:not(.btn-close) {
+    font-size: 14px !important;
+    line-height: 1.4 !important;
+    letter-spacing: normal;
+    max-width: 100%;
+    gap: 6px;
+    overflow-wrap: anywhere;
+  }
+  main .btn:not(.rounded-circle), section .btn:not(.rounded-circle),
+  .public-site .btn:not(.rounded-circle):not(.btn-whatsapp-float) {
+    padding: 9px 12px !important;
+    min-height: 40px;
+    border-radius: 10px;
+  }
+  .btn > i { font-size: 16px !important; flex-shrink: 0; }
+  .btn > .me-2 { margin-right: 2px !important; }
+  .public-site .home-hero-actions .btn { min-height: 42px; font-size: 14px !important; }
+  .public-site .public-nav-actions { gap: 6px !important; }
+  .public-site .public-nav-actions .btn { padding: 8px 10px !important; min-height: 38px; font-size: 13px !important; }
+  .parent-portal .parent-onboarding .btn { min-height: 42px; }
+  .btn:hover { transform: none; }
+}
