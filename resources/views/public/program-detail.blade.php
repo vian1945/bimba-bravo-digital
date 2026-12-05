@@ -34,30 +34,28 @@
 
                 <h5 class="fw-bold mb-3" style="color: var(--bb-text-primary);"><i class="bi bi-calendar-week-fill me-2" style="color: var(--bb-blue);"></i> Jadwal Bimbingan Tersedia</h5>
                 @if($schedules->count() > 0)
-                    <div class="table-responsive">
-                        <table class="table table-hover align-middle small border rounded-3 overflow-hidden">
-                            <thead style="background-color: var(--bb-extra-light);">
-                                <tr>
-                                    <th>Hari</th>
-                                    <th>Waktu Belajar</th>
-                                    <th>Materi / Fokus</th>
-                                    <th>Tutor Pembimbing</th>
-                                    <th>Mode</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                @foreach($schedules as $sched)
-                                    <tr>
-                                        <td class="fw-bold" style="color: var(--bb-blue);">{{ $sched->day_of_week }}</td>
-                                        <td>{{ $sched->time_range }}</td>
-                                        <td>{{ $sched->subject }}</td>
-                                        <td>{{ $sched->tutor->user->name ?? '-' }}</td>
-                                        <td><span class="badge-bimba-blue">{{ strtoupper($sched->learning_mode) }}</span></td>
-                                    </tr>
+                    @foreach($schedules->groupBy('day_of_week') as $day => $daySchedules)
+                        @php
+                            $sessions = $daySchedules->groupBy(fn ($item) => json_encode([$item->start_time, $item->end_time, $item->subject, $item->tutor_id, $item->learning_mode]));
+                        @endphp
+                        <details class="program-day mb-2">
+                            <summary class="fw-semibold p-3">{{ $day }} <span class="small fw-normal text-secondary ms-2">{{ $sessions->count() }} sesi · lihat jadwal</span></summary>
+                            <div class="px-3 pb-2">
+                                @foreach($sessions as $session)
+                                    @php($sched = $session->first())
+                                    <div class="py-2 border-top">
+                                        <div class="d-flex flex-wrap justify-content-between gap-2">
+                                            <strong>{{ $sched->time_range }}</strong>
+                                            <span class="small text-secondary">{{ $sched->learning_mode === 'offline' ? 'Tatap muka' : 'Online' }}</span>
+                                        </div>
+                                        <div class="small mt-1">{{ $session->pluck('bimbaClass.name')->filter()->unique()->join(', ') }}</div>
+                                        <div class="small text-secondary mt-1">{{ $sched->subject }}@if($sched->tutor) · {{ $sched->tutor->user->name }}@endif</div>
+                                    </div>
                                 @endforeach
-                            </tbody>
-                        </table>
-                    </div>
+                            </div>
+                        </details>
+                    @endforeach
+                    <style>.program-day { border:1px solid var(--bb-border); border-radius:12px; background:#fff; } .program-day summary { cursor:pointer; color:var(--bb-dark-blue); } .program-day[open] summary { background:var(--bb-extra-light); border-radius:12px 12px 0 0; }</style>
                 @else
                     <p class="text-muted small">Jadwal bimbingan untuk kelompok baru akan disesuaikan saat pendaftaran.</p>
                 @endif

@@ -69,7 +69,7 @@ class PublicController extends Controller
     public function programDetail($slug)
     {
         $program = Program::where('slug', $slug)->where('is_active', true)->firstOrFail();
-        $schedules = Schedule::where('program_id', $program->id)->where('is_published', true)->with('tutor.user')->get();
+        $schedules = Schedule::where('program_id', $program->id)->where('is_published', true)->with(['tutor.user', 'bimbaClass'])->chronological()->get();
         $otherPrograms = Program::where('id', '!=', $program->id)->where('is_active', true)->take(3)->get();
 
         return view('public.program-detail', compact('program', 'schedules', 'otherPrograms'));
