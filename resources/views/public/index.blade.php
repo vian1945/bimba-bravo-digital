@@ -102,7 +102,7 @@
         </div>
 
         <div class="row g-4">
-            <div class="col-md-4">
+            <div class="col-md-6">
                 <div class="bimba-card p-4 h-100">
                     <div class="stat-icon orange mb-3">
                         <i class="bi bi-emoji-smile"></i>
@@ -114,7 +114,7 @@
                 </div>
             </div>
             
-            <div class="col-md-4">
+            <div class="col-md-6">
                 <div class="bimba-card p-4 h-100">
                     <div class="stat-icon blue mb-3">
                         <i class="bi bi-people"></i>
@@ -126,7 +126,7 @@
                 </div>
             </div>
 
-            <div class="col-md-4">
+            <div class="col-md-6">
                 <div class="bimba-card p-4 h-100">
                     <div class="stat-icon yellow mb-3">
                         <i class="bi bi-phone"></i>
@@ -138,19 +138,10 @@
                 </div>
             </div>
 
-            <div class="col-md-4">
-                <div class="bimba-card p-4 h-100">
-                    <div class="stat-icon blue mb-3">
-                        <i class="bi bi-qr-code-scan"></i>
-                    </div>
-                    <h5 class="fw-bold mb-2" style="color: var(--bb-text-primary);">Pembayaran Online</h5>
-                    <p class="small mb-0" style="color: var(--bb-text-secondary);">
-                        Bayar tagihan melalui portal orang tua dengan metode pembayaran yang tersedia. Status pembayaran dan kuitansi dapat dilihat di menu Tagihan &amp; QRIS.
-                    </p>
-                </div>
+
             </div>
 
-            <div class="col-md-4">
+            <div class="col-md-6">
                 <div class="bimba-card p-4 h-100">
                     <div class="stat-icon orange mb-3">
                         <i class="bi bi-award"></i>
@@ -162,16 +153,7 @@
                 </div>
             </div>
 
-            <div class="col-md-4">
-                <div class="bimba-card p-4 h-100">
-                    <div class="stat-icon blue mb-3">
-                        <i class="bi bi-shield-check"></i>
-                    </div>
-                    <h5 class="fw-bold mb-2" style="color: var(--bb-text-primary);">Informasi Tempat Belajar</h5>
-                    <p class="small mb-0" style="color: var(--bb-text-secondary);">
-                        Hubungi Bimba Bravo untuk informasi lokasi dan fasilitas belajar yang tersedia.
-                    </p>
-                </div>
+
             </div>
         </div>
     </div>
