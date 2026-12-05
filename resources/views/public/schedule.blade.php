@@ -49,7 +49,6 @@
 </div>
 
 <div class="container py-5">
-    <div class="alert alert-info mb-4">Assalamualaikum, Mamah. Mohon anak-anak datang sesuai jadwal agar pembelajaran berlangsung kondusif. Terima kasih.</div>
     <div class="bimba-card overflow-hidden">
         <div class="table-responsive">
             <table class="table table-hover align-middle mb-0">
