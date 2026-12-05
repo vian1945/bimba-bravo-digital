@@ -7,7 +7,7 @@ return [
         'institution_tagline' => 'Bimbingan Belajar Calistung dan SD',
         'about_short' => 'Bimba Bravo menyediakan bimbingan membaca, menulis, dan berhitung serta pendampingan belajar untuk siswa kelas 1–6 SD.',
         'institution_email' => 'bimbabravo22@gmail.com',
-        'institution_address' => '',
+        'institution_address' => 'Perumahan Griya Ayu Utama, Jl. Cengkir Raya Blok D No. 2, RT 027/RW 006, Singajaya, Indramayu.',
         'institution_phone' => '',
         'institution_whatsapp' => '+6287879119915',
         'operating_hours' => '',
