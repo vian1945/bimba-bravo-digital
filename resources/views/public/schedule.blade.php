@@ -48,65 +48,36 @@
     </div>
 </div>
 
-<div class="container py-5">
-    <div class="bimba-card overflow-hidden">
-        <div class="table-responsive">
-            <table class="table table-hover align-middle mb-0">
-                <thead style="background-color: var(--bb-extra-light);">
-                    <tr>
-                        <th class="ps-4">Hari & Jam</th>
-                        <th>Program</th>
-                        <th>Kelompok / Kelas</th>
-                        <th>Materi / Fokus Belajar</th>
-                        <th>Tutor Pembimbing</th>
-                        <th>Ruangan / Tautan</th>
-                        <th class="text-center">Mode</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @forelse($schedules as $sched)
-                        <tr>
-                            <td class="ps-4">
-                                <span class="badge-bimba-blue mb-1 d-inline-block">{{ $sched->day_of_week }}</span>
-                                <div class="fw-bold small" style="color: var(--bb-text-primary);">{{ $sched->time_range }}</div>
-                            </td>
-                            <td>
-                                <strong style="color: var(--bb-text-primary);">{{ $sched->program->name ?? '-' }}</strong>
-                            </td>
-                            <td>
-                                <span class="badge bg-light text-secondary border">{{ $sched->bimbaClass->name ?? $sched->subject }}</span>
-                            </td>
-                            <td>
-                                <div class="fw-semibold" style="color: var(--bb-text-primary);">{{ $sched->subject }}</div>
-                            </td>
-                            <td>
-                                <div class="d-flex align-items-center gap-2">
-                                    <i class="bi bi-person-circle" style="color: var(--bb-blue);"></i>
-                                    <span class="small fw-semibold" style="color: var(--bb-text-primary);">{{ $sched->tutor->user->name ?? '-' }}</span>
-                                </div>
-                            </td>
-                            <td>
-                                <span class="small text-muted">{{ $sched->room_or_link ?: 'Hubungi admin' }}</span>
-                            </td>
-                            <td class="text-center">
-                                @if($sched->learning_mode === 'offline')
-                                    <span class="badge-bimba-blue">Tatap Muka</span>
-                                @else
-                                    <span class="badge-bimba-orange">Online</span>
-                                @endif
-                            </td>
-                        </tr>
-                    @empty
-                        <tr>
-                            <td colspan="7" class="text-center py-5 text-muted">
-                                <i class="bi bi-calendar-x fs-2 d-block mb-2"></i>
-                                Tidak ditemukan jadwal yang sesuai dengan filter pencarian Anda.
-                            </td>
-                        </tr>
-                    @endforelse
-                </tbody>
-            </table>
-        </div>
-    </div>
+<div class="container py-4">
+    <p class="small text-secondary mb-3">Pilih hari untuk melihat jam, kelas, dan materi belajar.</p>
+    @forelse($schedules->groupBy('day_of_week') as $day => $daySchedules)
+        @php
+            $sessions = $daySchedules->groupBy(fn ($item) => json_encode([$item->program_id, $item->start_time, $item->end_time, $item->subject, $item->tutor_id, $item->learning_mode, $item->room_or_link]));
+        @endphp
+        <details class="bimba-card mb-3 schedule-day">
+            <summary class="p-3 fw-bold" style="color:var(--bb-dark-blue);cursor:pointer;">{{ $day }} <span class="small fw-normal text-secondary ms-2">{{ $sessions->count() }} sesi</span></summary>
+            <div class="px-3 pb-2">
+                @foreach($sessions as $session)
+                    @php($sched = $session->first())
+                    <div class="py-3 border-top">
+                        <div class="d-flex justify-content-between flex-wrap gap-2 mb-1">
+                            <strong>{{ $sched->time_range }}</strong>
+                            <span class="small text-secondary">{{ $sched->learning_mode === 'offline' ? 'Tatap muka' : 'Online' }}</span>
+                        </div>
+                        <div class="fw-semibold small">{{ $sched->program->name ?? '-' }} · {{ $session->pluck('bimbaClass.name')->filter()->unique()->join(', ') }}</div>
+                        <div class="small text-secondary mt-1">{{ $sched->subject }}</div>
+                        @if($sched->tutor || $sched->room_or_link)
+                            <div class="small text-secondary mt-1">
+                                @if($sched->tutor)Tutor: {{ $sched->tutor->user->name }}@endif
+                                @if($sched->room_or_link) · {{ $sched->room_or_link }}@endif
+                            </div>
+                        @endif
+                    </div>
+                @endforeach
+            </div>
+        </details>
+    @empty
+        <div class="bimba-card text-center p-4 text-secondary">Tidak ditemukan jadwal yang sesuai dengan filter pencarian Anda.</div>
+    @endforelse
 </div>
 @endsection
