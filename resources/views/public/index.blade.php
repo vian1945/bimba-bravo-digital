@@ -24,7 +24,7 @@
                         <i class="bi bi-pencil-square"></i> Daftar Sekarang
                     </a>
                     <a href="{{ route('public.programs') }}" class="btn btn-bimba-outline-blue btn-lg">
-                        <i class="bi bi-compass"></i> Lihat Program Belajar
+                        <i class="bi bi-compass"></i> Lihat Program
                     </a>
                 </div>
 
@@ -39,11 +39,11 @@
         <div class="d-flex justify-content-between align-items-end flex-wrap gap-2 mb-4">
             <div>
                 <span class="badge-bimba-orange mb-2 d-inline-block">PROGRAM UNGGULAN</span>
-                <h2 class="fw-extrabold mb-1" style="color: var(--bb-text-primary);">Program Belajar BIMBA BRAVO</h2>
-                <p class="text-secondary mb-0">Dirancang khusus sesuai tahapan usia emas dan kurikulum sekolah terkini</p>
+                <h2 class="fw-extrabold mb-1" style="color: var(--bb-text-primary);">Pilihan Program</h2>
+                <p class="text-secondary mb-0">Pilih program sesuai kebutuhan belajar anak.</p>
             </div>
             <a href="{{ route('public.programs') }}" class="btn btn-bimba-outline-blue">
-                Lihat Semua Program <i class="bi bi-arrow-right ms-1"></i>
+                Semua Program <i class="bi bi-arrow-right ms-1"></i>
             </a>
         </div>
 
@@ -55,7 +55,7 @@
                         <p class="small text-secondary mb-3">{{ $prog->level_name }}</p>
                         <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mt-auto">
                             <span class="fw-bold" style="color:var(--bb-dark-blue);">{{ $prog->monthly_fee_label }}<small class="fw-normal text-secondary"> / bulan</small></span>
-                            <a href="{{ route('public.programs.show', $prog->slug) }}" class="btn btn-bimba-soft-blue btn-sm">Detail program <i class="bi bi-arrow-right"></i></a>
+                            <a href="{{ route('public.programs.show', $prog->slug) }}" class="btn btn-bimba-soft-blue btn-sm">Detail <i class="bi bi-arrow-right"></i></a>
                         </div>
                     </div>
                 </div>
