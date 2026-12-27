@@ -34,10 +34,10 @@
                 <div class="bimba-card p-4 p-md-5 h-100 d-flex flex-column">
                     <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
                         <span class="{{ $prog->category === 'calistung' ? 'badge-bimba-orange' : 'badge-bimba-blue' }}">
-                            {{ $prog->category === 'calistung' ? 'PROGRAM CALISTUNG' : 'PROGRAM SEKOLAH DASAR (SD)' }}
+                            {{ $prog->name }}
                         </span>
                         <span class="badge rounded-pill px-3 py-2" style="background-color: var(--bb-extra-light); color: var(--bb-text-secondary); border: 1px solid var(--bb-border);">
-                            <i class="bi bi-clock-history me-1" style="color: var(--bb-blue);"></i> {{ $prog->sessions_per_week }}x Pertemuan / Minggu
+                            <i class="bi bi-clock-history me-1" style="color: var(--bb-blue);"></i> {{ $prog->sessions_per_week ? $prog->sessions_per_week.'x Pertemuan / Minggu' : 'Jadwal: hubungi admin' }}
                         </span>
                     </div>
 
@@ -68,13 +68,13 @@
                             <div class="col-sm-6 mb-2 mb-sm-0 border-end">
                                 <span class="small text-muted d-block">Biaya Pendaftaran:</span>
                                 <span class="fw-bold fs-6" style="color: var(--bb-text-primary);">
-                                    {{ $prog->registration_fee > 0 ? 'Rp ' . number_format($prog->registration_fee, 0, ',', '.') : 'Gratis' }}
+                                    {{ $prog->registration_fee_label }}
                                 </span>
                             </div>
                             <div class="col-sm-6 ps-sm-4">
                                 <span class="small text-muted d-block">Iuran / SPP Bulanan:</span>
                                 <span class="fw-extrabold fs-5" style="color: var(--bb-blue);">
-                                    Rp {{ number_format($prog->monthly_fee, 0, ',', '.') }}
+                                    {{ $prog->monthly_fee_label }}
                                 </span>
                             </div>
                         </div>

@@ -24,12 +24,15 @@ class AuthController extends Controller
     /**
      * Tampilkan Halaman Pendaftaran Akun Baru (Register)
      */
-    public function showRegister()
+    public function showRegister(Request $request)
     {
         if (Auth::check()) {
             return $this->redirectBasedOnRole(Auth::user());
         }
 
+        if (config('whatsapp.required') && ! WhatsappVerificationController::verifiedPhone($request)) {
+            return redirect()->route('whatsapp.verify');
+        }
         return view('auth.register');
     }
 
@@ -38,6 +41,13 @@ class AuthController extends Controller
      */
     public function register(Request $request)
     {
+        $phone = WhatsappVerificationController::verifiedPhone($request);
+        if (config('whatsapp.required') && ! $phone) {
+            return redirect()->route('whatsapp.verify')->with('error', 'Verifikasi nomor WhatsApp terlebih dahulu.');
+        }
+        if (config('whatsapp.required')) {
+            $request->merge(['phone' => $phone]);
+        }
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|email|max:255|unique:users,email',
@@ -67,6 +77,8 @@ class AuthController extends Controller
         $user->parentProfile()->create([
             'whatsapp_number' => $validated['phone'],
         ]);
+
+        $request->session()->forget(['wa_verified', 'wa_challenge']);
 
         // Login otomatis setelah pendaftaran akun
         Auth::login($user);

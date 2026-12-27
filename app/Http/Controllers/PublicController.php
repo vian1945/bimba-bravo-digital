@@ -10,7 +10,6 @@ use App\Models\Program;
 use App\Models\Schedule;
 use App\Models\Student;
 use App\Models\Tutor;
-use App\Services\MidtransService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -29,10 +28,9 @@ class PublicController extends Controller
         $products = Product::where('is_active', true)->take(4)->get();
 
         $stats = [
-            'students' => Student::where('status', 'active')->count() ?: 128,
-            'tutors' => Tutor::where('is_active', true)->count() ?: 12,
-            'programs' => Program::where('is_active', true)->count() ?: 4,
-            'satisfaction' => '98%',
+            'students' => Student::where('status', 'active')->count(),
+            'tutors' => Tutor::where('is_active', true)->count(),
+            'programs' => Program::where('is_active', true)->count(),
         ];
 
         return view('public.index', compact('programs', 'tutors', 'galleries', 'products', 'stats'));
@@ -56,7 +54,7 @@ class PublicController extends Controller
         $category = $request->query('category');
         $query = Program::where('is_active', true);
 
-        if ($category && in_array($category, ['calistung', 'sd'])) {
+        if ($category && in_array($category, ['calistung', 'sd', 'smp', 'privat_sd'])) {
             $query->where('category', $category);
         }
 
@@ -71,7 +69,7 @@ class PublicController extends Controller
     public function programDetail($slug)
     {
         $program = Program::where('slug', $slug)->where('is_active', true)->firstOrFail();
-        $schedules = Schedule::where('program_id', $program->id)->where('is_published', true)->with('tutor.user')->get();
+        $schedules = Schedule::where('program_id', $program->id)->where('is_published', true)->with(['tutor.user', 'bimbaClass'])->chronological()->get();
         $otherPrograms = Program::where('id', '!=', $program->id)->where('is_active', true)->take(3)->get();
 
         return view('public.program-detail', compact('program', 'schedules', 'otherPrograms'));
@@ -106,7 +104,7 @@ class PublicController extends Controller
             $query->where('learning_mode', $request->mode);
         }
 
-        $schedules = $query->orderBy('day_of_week')->orderBy('start_time')->get();
+        $schedules = $query->chronological()->get();
         $programs = Program::where('is_active', true)->get();
 
         return view('public.schedule', compact('schedules', 'programs'));
@@ -123,7 +121,7 @@ class PublicController extends Controller
             return redirect()->route('login')->with('info', 'Silakan masuk ke akun Anda atau buat akun terlebih dahulu untuk mendaftarkan siswa baru.');
         }
 
-        $programs = Program::where('is_active', true)->get();
+        $programs = Program::where('is_active', true)->whereNotNull('registration_fee')->get();
         $selectedProgramId = $request->query('program');
 
         return view('public.registration', compact('programs', 'selectedProgramId'));
@@ -134,6 +132,9 @@ class PublicController extends Controller
      */
     public function storeRegistration(Request $request)
     {
+        if ($request->filled('program_id') && Program::whereKey($request->input('program_id'))->whereNull('registration_fee')->exists()) {
+            return back()->withInput()->with('error', 'Hubungi admin untuk mengonfirmasi ketentuan pendaftaran program ini.');
+        }
         if (! Auth::check()) {
             return redirect()->route('login')->with('error', 'Sesi Anda telah berakhir. Silakan masuk terlebih dahulu.');
         }
@@ -167,7 +168,7 @@ class PublicController extends Controller
             'learning_mode.required' => 'Pilih mode bimbingan (Tatap Muka / Online).',
         ]);
 
-        $program = Program::findOrFail($validated['program_id']);
+        $program = Program::where('is_active', true)->findOrFail($validated['program_id']);
 
         $registrationNumber = DB::transaction(function () use ($validated, $program) {
             $user = Auth::user();
@@ -196,8 +197,7 @@ class PublicController extends Controller
 
             // Generate registration number: REG-YYYYMM-XXXX
             $datePrefix = Carbon::now()->format('Ym');
-            $countToday = Student::where('registration_number', 'LIKE', "REG-{$datePrefix}-%")->count();
-            $regNumber = sprintf('REG-%s-%04d', $datePrefix, $countToday + 1);
+            $regNumber = 'REG-'.$datePrefix.'-'.strtoupper((string) \Illuminate\Support\Str::uuid());
 
             // Create student record with status 'pending'
             $student = Student::create([
@@ -205,14 +205,14 @@ class PublicController extends Controller
                 'program_id' => $program->id,
                 'registration_number' => $regNumber,
                 'full_name' => $validated['full_name'],
-                'nickname' => $validated['nickname'],
+                'nickname' => $validated['nickname'] ?? null,
                 'gender' => $validated['gender'],
-                'birth_place' => $validated['birth_place'],
+                'birth_place' => $validated['birth_place'] ?? null,
                 'birth_date' => $validated['birth_date'],
-                'school_origin' => $validated['school_origin'],
-                'school_grade' => $validated['school_grade'],
+                'school_origin' => $validated['school_origin'] ?? null,
+                'school_grade' => $validated['school_grade'] ?? null,
                 'learning_mode' => $validated['learning_mode'],
-                'notes' => $validated['notes'],
+                'notes' => $validated['notes'] ?? null,
                 'status' => 'pending',
             ]);
 
@@ -230,10 +230,6 @@ class PublicController extends Controller
                     'due_date' => Carbon::now()->addDays(3),
                     'status' => 'unpaid',
                 ]);
-
-                // Pre-generate dynamic QRIS for immediate payment option
-                $midtrans = app(MidtransService::class);
-                $midtrans->createQrisTransaction($invoice);
             }
 
             return $regNumber;
@@ -249,6 +245,7 @@ class PublicController extends Controller
     public function registrationSuccess($regNumber)
     {
         $student = Student::where('registration_number', $regNumber)->with(['parent', 'program'])->firstOrFail();
+        abort_unless(Auth::check() && (Auth::id() === $student->parent_id || Auth::user()->role === 'admin'), 403);
         $invoice = Invoice::where('student_id', $student->id)->where('type', 'pendaftaran')->latest()->first();
 
         return view('public.registration-success', compact('student', 'invoice'));
@@ -282,6 +279,10 @@ class PublicController extends Controller
     {
         $product = Product::where('slug', $slug)->where('is_active', true)->firstOrFail();
 
+        if ($product->price === null) {
+            return back()->with('warning', 'Harga produk belum dikonfirmasi. Silakan hubungi Bimba Bravo.');
+        }
+
         if (! Auth::check()) {
             session()->put('url.intended', route('public.products.show', $slug));
 
@@ -312,11 +313,8 @@ class PublicController extends Controller
             'status' => 'unpaid',
         ]);
 
-        $midtrans = app(MidtransService::class);
-        $midtrans->createQrisTransaction($invoice);
-
         return redirect()->route('payment.show', ['invoiceNumber' => $invoice->invoice_number])
-            ->with('success', 'Pesanan modul berhasil dibuat! Silakan selesaikan pembayaran melalui QRIS dinamis di bawah ini.');
+            ->with('success', 'Pesanan modul berhasil dibuat! Silakan lanjutkan pembayaran melalui Midtrans Sandbox.');
     }
 
     /**
@@ -331,10 +329,17 @@ class PublicController extends Controller
             $query->where('category', $category);
         }
 
-        $galleries = $query->latest()->paginate(12);
+        $galleries = $query->latest()->paginate(12)->withQueryString();
         $categories = Gallery::where('is_published', true)->distinct()->pluck('category');
 
         return view('public.gallery', compact('galleries', 'categories', 'category'));
+    }
+
+    public function galleryShow(Gallery $gallery)
+    {
+        abort_unless($gallery->is_published, 404);
+
+        return view('public.gallery-show', compact('gallery'));
     }
 
     /**
@@ -366,8 +371,8 @@ class PublicController extends Controller
         Feedback::create([
             'user_id' => auth()->id(),
             'name' => $validated['name'],
-            'email' => $validated['email'],
-            'phone' => $validated['phone'],
+            'email' => $validated['email'] ?? null,
+            'phone' => $validated['phone'] ?? null,
             'category' => $validated['category'],
             'subject' => $validated['subject'],
             'message' => $validated['message'],

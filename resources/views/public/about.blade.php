@@ -17,31 +17,31 @@
 <div class="container py-5">
     <div class="row align-items-center g-5 mb-5">
         <div class="col-lg-6">
-            <span class="badge-bimba-blue mb-2 d-inline-block">FILOSOFI PENDIDIKAN</span>
-            <h2 class="fw-extrabold mb-3" style="color: var(--bb-text-primary);">Menciptakan Pengalaman Belajar yang Melekat Sepanjang Hayat</h2>
+            <span class="badge-bimba-blue mb-2 d-inline-block">TENTANG PEMBELAJARAN</span>
+            <h2 class="fw-extrabold mb-3" style="color: var(--bb-text-primary);">Pendampingan Belajar Sesuai Kebutuhan Anak</h2>
             <p class="lh-lg mb-3" style="color: var(--bb-text-secondary);">
-                <strong>BIMBA BRAVO Digital</strong> didirikan dengan semangat memberikan ruang belajar yang ramah, aman, dan memerdekakan potensi anak. Kami memahami bahwa usia emas anak (golden age) membutuhkan stimulasi yang tepat: bukan paksaan belajar yang menimbulkan trauma, melainkan metode yang membangkitkan rasa ingin tahu alami.
+                {{ $institution['history'] ?: $institution['about_short'] }}
             </p>
             <p class="lh-lg mb-4" style="color: var(--bb-text-secondary);">
-                Sebagai bimbingan belajar modern, kami memadukan interaksi langsung tatap muka yang penuh empati bersama tutor-tutor bersertifikasi dengan sistem pemantauan digital. Orang tua tidak lagi bertanya-tanya tentang progres anak karena seluruh data absensi, capaian modul, dan e-rapor dapat diakses dengan mudah dan transparan.
+                Program SD mengikuti materi sekolah per semester: Bahasa Inggris, Matematika, Bahasa Indonesia, dan IPAS. Kelas 1 dan 2 tidak mendapatkan IPAS.
             </p>
             <div class="row g-3">
                 <div class="col-6">
                     <div class="p-3 rounded-4 border" style="background-color: var(--bb-extra-light); border-color: var(--bb-border) !important;">
-                        <div class="fw-extrabold fs-4 mb-0" style="color: var(--bb-blue);">100%</div>
-                        <small class="text-muted">Metode Fun & Ramah Anak</small>
+                        <div class="fw-extrabold fs-4 mb-0" style="color: var(--bb-blue);">3x</div>
+                        <small class="text-muted">Pertemuan per Minggu</small>
                     </div>
                 </div>
                 <div class="col-6">
                     <div class="p-3 rounded-4 border" style="background-color: var(--bb-extra-light); border-color: var(--bb-border) !important;">
-                        <div class="fw-extrabold fs-4 mb-0" style="color: var(--bb-orange);">6 - 8</div>
-                        <small class="text-muted">Maksimal Anak Per Kelas</small>
+                        <div class="fw-extrabold fs-4 mb-0" style="color: var(--bb-orange);">60</div>
+                        <small class="text-muted">Menit per Sesi</small>
                     </div>
                 </div>
             </div>
         </div>
         <div class="col-lg-6">
-            <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=700&q=80" alt="Ruang Belajar Ceria" class="img-fluid rounded-4 shadow-md border border-4 border-white">
+            <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=700&q=80" alt="Ilustrasi ruang belajar" class="img-fluid rounded-4 shadow-md border border-4 border-white">
         </div>
     </div>
 
@@ -56,7 +56,7 @@
                     <h3 class="fw-bold mb-0" style="color: var(--bb-text-primary);">Visi Kami</h3>
                 </div>
                 <p class="lh-lg mb-0" style="color: var(--bb-text-secondary);">
-                    Menjadi lembaga bimbingan belajar anak terdepan yang terpercaya dalam membangun fondasi literasi, numerasi, dan karakter mulia anak Indonesia melalui pendekatan humanis berbasis teknologi digital.
+                    {{ $institution['vision'] ?: 'Visi lembaga belum dipublikasikan.' }}
                 </p>
             </div>
         </div>
@@ -69,10 +69,9 @@
                     <h3 class="fw-bold mb-0" style="color: var(--bb-text-primary);">Misi Kami</h3>
                 </div>
                 <ul class="lh-lg mb-0 ps-3" style="color: var(--bb-text-secondary);">
-                    <li>Menumbuhkan minat baca dan kecintaan belajar pada anak sejak usia dini secara mandiri dan bahagia.</li>
-                    <li>Mengembangkan metode pembelajaran Calistung dan tematik SD yang kreatif, aplikatif, dan tanpa tekanan.</li>
-                    <li>Membangun kolaborasi erat dengan orang tua melalui laporan perkembangan belajar digital yang transparan.</li>
-                    <li>Menyediakan tenaga pendidik (tutor) yang berdedikasi, sabar, dan memiliki pemahaman psikologi perkembangan anak.</li>
+                    @foreach(preg_split('/\r\n|\r|\n/', $institution['mission'] ?: 'Misi lembaga belum dipublikasikan.', -1, PREG_SPLIT_NO_EMPTY) as $mission)
+                        <li>{{ $mission }}</li>
+                    @endforeach
                 </ul>
             </div>
         </div>
@@ -89,7 +88,7 @@
         @foreach($tutors as $tutor)
             <div class="col-md-6 col-lg-4">
                 <div class="bimba-card text-center p-4 h-100">
-                    <img src="{{ $tutor->photo ?: 'https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=300&q=80' }}" alt="{{ $tutor->user->name }}" class="rounded-circle shadow-sm mb-3 border border-3 border-white mx-auto" style="width: 110px; height: 110px; object-fit: cover;">
+                    <img src="{{ $tutor->photo_url ?: 'https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=300&q=80' }}" alt="{{ $tutor->user->name }}" class="rounded-circle shadow-sm mb-3 border border-3 border-white mx-auto" style="width: 110px; height: 110px; object-fit: cover;">
                     <h5 class="fw-bold mb-1" style="color: var(--bb-text-primary);">{{ $tutor->user->name }}</h5>
                     <div class="badge-bimba-blue mb-2 small d-inline-block">{{ $tutor->specializations }}</div>
                     <p class="small text-muted mb-3">{{ $tutor->education }}</p>
@@ -97,6 +96,7 @@
                 </div>
             </div>
         @endforeach
+        @include('public.partials.tutor-names')
     </div>
 </div>
 @endsection

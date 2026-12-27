@@ -48,7 +48,7 @@ class AttendanceController extends Controller
         return view('admin.attendances.index', compact('attendances', 'tutors', 'students', 'stats'));
     }
 
-    public function correct(Request $request, $id)
+    public function correct(Request $request, string $id)
     {
         $attendance = Attendance::findOrFail($id);
 
@@ -62,7 +62,7 @@ class AttendanceController extends Controller
         $oldStatus = $attendance->status;
         $attendance->update([
             'status' => $validated['status'],
-            'correction_note' => "Dikoreksi dari '{$oldStatus}' menjadi '{$validated['status']}' oleh Admin (".auth()->user()->name.') pada '.Carbon::now()->format('d/m/Y H:i').'. Alasan: '.$validated['correction_reason'],
+            'correction_note' => "Dikoreksi dari '{$oldStatus}' menjadi '{$validated['status']}' oleh Admin (".$request->user()->name.') pada '.Carbon::now()->format('d/m/Y H:i').'. Alasan: '.$validated['correction_reason'],
         ]);
 
         return back()->with('success', 'Catatan absensi berhasil dikoreksi dengan audit log.');

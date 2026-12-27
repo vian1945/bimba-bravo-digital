@@ -43,7 +43,7 @@
                         <div class="col-md-3">
                             <label for="price" class="form-label fw-semibold">Harga (Rp) <span class="text-danger">*</span></label>
                             <input type="number" name="price" id="price" class="form-control @error('price') is-invalid @enderror" 
-                                   value="{{ old('price', $product->price) }}" min="0" required>
+                                   value="{{ old('price', $product->price) }}" min="0">
                             @error('price')
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
@@ -51,7 +51,7 @@
                         <div class="col-md-3">
                             <label for="stock" class="form-label fw-semibold">Stok <span class="text-danger">*</span></label>
                             <input type="number" name="stock" id="stock" class="form-control @error('stock') is-invalid @enderror" 
-                                   value="{{ old('stock', $product->stock) }}" min="0" required>
+                                   value="{{ old('stock', $product->stock) }}" min="0">
                             @error('stock')
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror

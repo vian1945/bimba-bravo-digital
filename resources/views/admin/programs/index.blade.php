@@ -42,8 +42,8 @@
                             </span>
                         </td>
                         <td>{{ $p->level_name }}</td>
-                        <td class="fw-bold">Rp {{ number_format($p->registration_fee, 0, ',', '.') }}</td>
-                        <td class="fw-bold text-primary fs-6">Rp {{ number_format($p->monthly_fee, 0, ',', '.') }}</td>
+                        <td class="fw-bold">{{ $p->registration_fee_label }}</td>
+                        <td class="fw-bold text-primary fs-6">{{ $p->monthly_fee_label }}</td>
                         <td>{{ $p->sessions_per_week }}x ({{ $p->session_duration_minutes }} mnt)</td>
                         <td>
                             @if($p->is_active)

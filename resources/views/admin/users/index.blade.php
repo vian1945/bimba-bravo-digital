@@ -102,7 +102,7 @@
                                 
                                 <!-- Toggle Active Status -->
                                 @if($user->id !== auth()->id())
-                                <form action="{{ route('admin.users.toggle', $user->id) }}" method="POST" class="d-inline">
+                                <form action="{{ route('admin.users.toggle-status', $user->id) }}" method="POST" class="d-inline">
                                     @csrf
                                     <button type="submit" class="btn btn-sm {{ $user->is_active ? 'btn-outline-warning' : 'btn-outline-success' }}" 
                                             title="{{ $user->is_active ? 'Nonaktifkan Akun' : 'Aktifkan Akun' }}">

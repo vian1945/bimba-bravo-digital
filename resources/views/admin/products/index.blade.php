@@ -46,10 +46,12 @@
                             <span class="badge bg-light text-dark border">{{ $product->category }}</span>
                         </td>
                         <td class="fw-bold text-primary">
-                            Rp {{ number_format($product->price, 0, ',', '.') }}
+                            {{ $product->price_label }}
                         </td>
                         <td>
-                            @if($product->stock > 10)
+                            @if($product->stock === null)
+                                <span class="badge bg-secondary">Belum dikonfirmasi</span>
+                            @elseif($product->stock > 10)
                                 <span class="badge bg-success-subtle text-success">{{ $product->stock }} unit</span>
                             @elseif($product->stock > 0)
                                 <span class="badge bg-warning-subtle text-warning">{{ $product->stock }} unit (Menipis)</span>

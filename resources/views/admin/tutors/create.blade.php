@@ -12,8 +12,9 @@
                 <a href="{{ route('admin.tutors.index') }}" class="btn btn-sm btn-outline-secondary">Kembali</a>
             </div>
             <div class="admin-card-body">
-                <form action="{{ route('admin.tutors.store') }}" method="POST">
+                <form action="{{ route('admin.tutors.store') }}" method="POST" enctype="multipart/form-data">
                     @csrf
+<div class="mb-3"><label class="form-label" for="photo_upload">Foto Tutor</label><input id="photo_upload" type="file" name="photo_upload" accept="image/jpeg,image/png,image/webp" class="form-control"><small class="text-muted">JPG, PNG, atau WebP; maksimal 5 MB. Kosongkan untuk mempertahankan foto.</small></div>
                     <div class="row g-3 mb-4">
                         <div class="col-md-6">
                             <label class="form-label small fw-semibold">Nama Lengkap & Gelar <span class="text-danger">*</span></label>

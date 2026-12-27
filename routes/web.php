@@ -8,6 +8,20 @@ use App\Http\Controllers\PublicController;
 use App\Http\Controllers\Tutor as TutorControllers;
 use Illuminate\Support\Facades\Route;
 
+Route::get('/foto-galeri/{gallery}', \App\Http\Controllers\GalleryPhotoController::class)->name('gallery.photo');
+
+Route::get('/foto-tutor/{tutor}', \App\Http\Controllers\TutorPhotoController::class)->name('tutors.photo');
+
+Route::get('/admin/students/{student}/photo', \App\Http\Controllers\StudentPhotoController::class)
+    ->middleware(['auth', 'role:admin'])->name('admin.students.photo');
+
+Route::get('/materi/{material}/unduh', \App\Http\Controllers\MaterialDownloadController::class)
+    ->middleware(['auth', 'role:admin,parent'])->name('materials.download');
+Route::middleware(['auth', 'role:admin,parent'])->group(function () {
+    Route::get('/belajar/{material}', [\App\Http\Controllers\ModuleReaderController::class, 'show'])->name('materials.read');
+    Route::get('/belajar/{material}/halaman/{page}', [\App\Http\Controllers\ModuleReaderController::class, 'image'])->whereNumber('page')->name('materials.page');
+});
+
 /*
 |--------------------------------------------------------------------------
 | Public Routes (Pengunjung)
@@ -26,6 +40,7 @@ Route::get('/produk', [PublicController::class, 'products'])->name('public.produ
 Route::get('/produk/{slug}', [PublicController::class, 'productDetail'])->name('public.products.show');
 Route::post('/produk/{slug}/beli', [PublicController::class, 'orderProduct'])->name('public.products.order');
 Route::get('/galeri', [PublicController::class, 'gallery'])->name('public.gallery');
+Route::get('/galeri/{gallery}', [PublicController::class, 'galleryShow'])->name('public.gallery.show');
 Route::get('/kontak', [PublicController::class, 'contact'])->name('public.contact');
 Route::post('/kontak/saran', [PublicController::class, 'storeFeedback'])->name('public.feedback.store');
 
@@ -34,9 +49,12 @@ Route::post('/kontak/saran', [PublicController::class, 'storeFeedback'])->name('
 | Payment & Midtrans QRIS Routes
 |--------------------------------------------------------------------------
 */
-Route::get('/pembayaran/{invoiceNumber}', [MidtransController::class, 'show'])->name('payment.show');
-Route::get('/pembayaran/{invoiceNumber}/status', [MidtransController::class, 'checkStatus'])->name('payment.status');
-Route::post('/pembayaran/{invoiceNumber}/simulasi', [MidtransController::class, 'simulatePayment'])->name('payment.simulate');
+Route::middleware(['auth', 'role:admin,parent'])->group(function () {
+    Route::get('/pembayaran/{invoiceNumber}', [MidtransController::class, 'show'])->name('payment.show');
+    Route::get('/pembayaran/{invoiceNumber}/status', [MidtransController::class, 'checkStatus'])->name('payment.status');
+    Route::get('/pembayaran/{invoiceNumber}/struk', [MidtransController::class, 'receipt'])->name('payment.receipt');
+    Route::post('/pembayaran/{invoiceNumber}/snap-token', [MidtransController::class, 'token'])->middleware('throttle:10,1')->name('payment.token');
+});
 Route::post('/api/midtrans/callback', [MidtransController::class, 'webhook'])->name('midtrans.webhook');
 Route::post('/midtrans/callback', [MidtransController::class, 'webhook']);
 
@@ -46,7 +64,16 @@ Route::post('/midtrans/callback', [MidtransController::class, 'webhook']);
 |--------------------------------------------------------------------------
 */
 Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
-Route::post('/register', [AuthController::class, 'register'])->name('register.attempt');
+Route::middleware(['guest', 'throttle:15,1'])->group(function () {
+    Route::get('/auth/google', [\App\Http\Controllers\GoogleLoginController::class, 'redirect'])->block(30, 30)->name('google.login');
+    Route::get('/auth/google/callback', [\App\Http\Controllers\GoogleLoginController::class, 'callback'])->block(30, 30)->name('google.callback');
+});
+Route::post('/register', [AuthController::class, 'register'])->middleware('throttle:10,1')->block(30, 30)->name('register.attempt');
+Route::middleware('guest')->group(function () {
+    Route::get('/verifikasi-whatsapp', [\App\Http\Controllers\WhatsappVerificationController::class, 'show'])->name('whatsapp.verify');
+    Route::post('/verifikasi-whatsapp/kirim', [\App\Http\Controllers\WhatsappVerificationController::class, 'send'])->middleware('throttle:5,10')->block(30, 30)->name('whatsapp.send');
+    Route::post('/verifikasi-whatsapp/cek', [\App\Http\Controllers\WhatsappVerificationController::class, 'verify'])->middleware('throttle:10,5')->block(30, 30)->name('whatsapp.check');
+});
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
 Route::post('/login', [AuthController::class, 'login'])->name('login.attempt');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');

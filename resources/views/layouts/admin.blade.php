@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'Admin Dashboard') - BIMBA BRAVO Digital</title>
     <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="{{ asset('images/logo-bimba-bravo.svg') }}">
+    <link rel="icon" type="image/svg+xml" href="{{ asset('images/logo-bimba-bravo.svg').'?v='.filemtime(public_path('images/logo-bimba-bravo.svg')) }}">
     <!-- Google Fonts: Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,7 +15,7 @@
     <!-- Bootstrap Icons -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <!-- BIMBA BRAVO Theme CSS -->
-    <link rel="stylesheet" href="{{ asset('css/bimba-theme.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/bimba-theme.css').'?v='.filemtime(public_path('css/bimba-theme.css')) }}">
     <!-- Chart.js for DB Charts -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
@@ -37,19 +37,22 @@
             width: var(--bb-sidebar-w);
             background: linear-gradient(180deg, var(--bb-dark-blue) 0%, #00567A 100%);
             color: #E6F4FB;
-            min-height: 100vh;
+            height: 100vh;
+            height: 100dvh;
+            min-height: 0;
             position: fixed;
             top: 0;
             left: 0;
             z-index: 1040;
             transition: var(--bb-transition);
-            overflow-y: auto;
+            overflow: hidden;
             display: flex;
             flex-direction: column;
             box-shadow: 4px 0 20px rgba(0, 77, 112, 0.12);
         }
 
         .admin-sidebar .brand-header {
+            flex-shrink: 0;
             padding: 18px 20px;
             background: #004D70;
             border-bottom: 1px solid rgba(255, 255, 255, 0.1);
@@ -63,6 +66,18 @@
             color: rgba(255, 255, 255, 0.55);
             padding: 16px 20px 6px;
         }
+
+        .admin-sidebar > nav {
+            flex: 1 1 0;
+            min-height: 0;
+            overflow-y: auto;
+            overflow-x: hidden;
+            overscroll-behavior-y: contain;
+            scrollbar-width: thin;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .admin-sidebar > .mt-auto { flex-shrink: 0; }
 
         .admin-sidebar .nav-link {
             color: rgba(255, 255, 255, 0.85);
@@ -184,7 +199,7 @@
     <aside class="admin-sidebar" id="adminSidebar">
         <div class="brand-header d-flex align-items-center justify-content-between">
             <a href="{{ route('admin.dashboard') }}" class="text-decoration-none d-flex align-items-center gap-2">
-                <img src="{{ asset('images/logo-bimba-bravo-white.svg') }}" height="32" alt="BIMBA BRAVO">
+                <img src="{{ asset('images/logo-bimba-bravo-white.svg').'?v='.filemtime(public_path('images/logo-bimba-bravo-white.svg')) }}" height="32" alt="BIMBA BRAVO">
             </a>
             <button class="btn btn-sm text-white-50 d-lg-none" id="sidebarCloseBtn">
                 <i class="bi bi-x-lg"></i>

@@ -18,6 +18,9 @@ class LearningMaterialController extends Controller
         if ($student) {
             $materials = LearningMaterial::where('program_id', $student->program_id)
                 ->where('is_published', true)
+                ->where(function ($query) use ($student) {
+                    $query->whereNull('class_id')->orWhere('class_id', $student->class_id);
+                })
                 ->with(['tutor.user', 'program'])
                 ->latest()
                 ->paginate(12);

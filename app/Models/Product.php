@@ -30,4 +30,9 @@ class Product extends Model
     {
         return $this->hasMany(Invoice::class);
     }
+
+    public function getPriceLabelAttribute(): string
+    {
+        return $this->price === null ? 'Hubungi admin' : 'Rp '.number_format($this->price, 0, ',', '.');
+    }
 }

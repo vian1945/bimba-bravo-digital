@@ -73,7 +73,7 @@
                             <label class="form-label small fw-semibold d-block">Jenis Kelamin <span class="text-danger">*</span></label>
                             <div class="d-flex gap-3 pt-2">
                                 <div class="form-check">
-                                    <input class="form-check-input" type="radio" name="gender" id="g_l" value="L" {{ old('gender') === 'L' ? 'checked' : '' }} required>
+                                    <input class="form-check-input" type="radio" name="gender" id="g_l" value="L" {{ old('gender') === 'L' ? 'checked' : '' }}>
                                     <label class="form-check-label" for="g_l">Laki-laki</label>
                                 </div>
                                 <div class="form-check">
@@ -88,7 +88,7 @@
                         </div>
                         <div class="col-md-4">
                             <label class="form-label small fw-semibold">Tanggal Lahir <span class="text-danger">*</span></label>
-                            <input type="date" name="birth_date" class="form-control" value="{{ old('birth_date') }}" required>
+                            <input type="date" name="birth_date" class="form-control" value="{{ old('birth_date') }}">
                         </div>
                         <div class="col-md-6">
                             <label class="form-label small fw-semibold">Asal Sekolah</label>

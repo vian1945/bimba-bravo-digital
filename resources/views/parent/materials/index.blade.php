@@ -1,11 +1,11 @@
 @extends('layouts.parent')
 
-@section('title', 'Materi & Lembar Kerja Anak')
+@section('title', 'Belajar & Modul Anak')
 
 @section('content')
 <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3">
     <div>
-        <h3 class="fw-bold mb-1"><i class="bi bi-file-earmark-text text-primary me-2"></i>Materi & Lembar Aktivitas Belajar</h3>
+        <h3 class="fw-bold mb-1"><i class="bi bi-file-earmark-text text-primary me-2"></i>Belajar & Modul Anak</h3>
         @if($student)
             <p class="text-muted mb-0">Unduh lembar kerja, modul baca, dan video pembelajaran untuk ananda <strong>{{ $student->full_name }}</strong>.</p>
         @else
@@ -38,7 +38,10 @@
 
             <div class="border-top pt-3">
                 @if($mat->file_path)
-                    <a href="{{ asset($mat->file_path) }}" target="_blank" class="btn btn-primary rounded-pill w-100 btn-sm">
+                    @if(str_starts_with($mat->file_path, 'modul-'))
+                        <a href="{{ route('materials.read', $mat) }}" class="btn btn-primary rounded-pill w-100 mb-2">Baca / Mulai Belajar</a>
+                    @endif
+                    <a href="{{ str_starts_with($mat->file_path, 'modul-') ? route('materials.download', $mat) : asset($mat->file_path) }}" target="_blank" class="btn btn-primary rounded-pill w-100 btn-sm">
                         <i class="bi bi-download me-1"></i> Unduh Berkas Materi
                     </a>
                 @elseif($mat->external_link)

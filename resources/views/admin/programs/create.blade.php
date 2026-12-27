@@ -24,7 +24,7 @@
                             <select name="category" class="form-select" required>
                                 <option value="calistung" {{ old('category') === 'calistung' ? 'selected' : '' }}>Calistung (Membaca, Menulis, Hitung)</option>
                                 <option value="sd" {{ old('category') === 'sd' ? 'selected' : '' }}>Sekolah Dasar (SD Kelas 1-6)</option>
-                            </select>
+                            <option value="smp" {{ old('category', $program->category ?? '') === 'smp' ? 'selected' : '' }}>SMP</option><option value="privat_sd" {{ old('category', $program->category ?? '') === 'privat_sd' ? 'selected' : '' }}>Privat SD</option></select>
                         </div>
                         <div class="col-md-6">
                             <label class="form-label small fw-semibold">Tingkatan / Sasaran Usia <span class="text-danger">*</span></label>
@@ -40,11 +40,11 @@
                         </div>
                         <div class="col-md-6">
                             <label class="form-label small fw-semibold">Biaya Pendaftaran (Rp) <span class="text-danger">*</span></label>
-                            <input type="number" name="registration_fee" class="form-control" value="{{ old('registration_fee', 150000) }}" min="0" required>
+                            <input type="number" name="registration_fee" class="form-control" value="{{ old('registration_fee') }}" min="0">
                         </div>
                         <div class="col-md-6">
                             <label class="form-label small fw-semibold">SPP Bulanan (Rp) <span class="text-danger">*</span></label>
-                            <input type="number" name="monthly_fee" class="form-control" value="{{ old('monthly_fee', 350000) }}" min="0" required>
+                            <input type="number" name="monthly_fee" class="form-control" value="{{ old('monthly_fee') }}" min="0">
                         </div>
                         <div class="col-12">
                             <label class="form-label small fw-semibold">Deskripsi Singkat (Tampil di Beranda) <span class="text-danger">*</span></label>

@@ -45,23 +45,15 @@
                             <small class="text-muted">{{ $inv->due_date ? \Carbon\Carbon::parse($inv->due_date)->format('d M Y') : '-' }}</small>
                         </td>
                         <td>
-                            @if($inv->status === 'paid')
-                                <span class="badge bg-success-subtle text-success border border-success-subtle px-2 py-1"><i class="bi bi-check-circle-fill me-1"></i> Lunas</span>
-                            @elseif($inv->status === 'pending')
-                                <span class="badge bg-warning-subtle text-dark border border-warning-subtle px-2 py-1"><i class="bi bi-clock-history me-1"></i> Menunggu Bayar</span>
-                            @elseif($inv->status === 'expired')
-                                <span class="badge bg-secondary-subtle text-secondary px-2 py-1">Kedaluwarsa</span>
-                            @else
-                                <span class="badge bg-danger-subtle text-danger px-2 py-1">Belum Bayar</span>
-                            @endif
+                            {!! $inv->status_badge !!}
                         </td>
                         <td class="text-end pe-4">
                             @if($inv->status !== 'paid')
                                 <a href="{{ route('parent.invoices.show', $inv->id) }}" class="btn btn-sm btn-primary rounded-pill px-3 shadow-sm">
-                                    <i class="bi bi-qr-code me-1"></i> Bayar QRIS
+                                    <i class="bi bi-credit-card me-1"></i> Lihat Pembayaran
                                 </a>
                             @else
-                                <a href="{{ route('payment.show', $inv->invoice_number) }}" class="btn btn-sm btn-outline-success rounded-pill px-3">
+                                <a href="{{ route(in_array($inv->gateway_status, ['refund', 'partial_refund']) ? 'payment.show' : 'payment.receipt', $inv->invoice_number) }}" class="btn btn-sm btn-outline-success rounded-pill px-3">
                                     <i class="bi bi-receipt me-1"></i> Kuitansi
                                 </a>
                             @endif

@@ -34,6 +34,7 @@
                         </div>
                     @endif
 
+                    @include('partials.google-login')
                     <form action="{{ route('login.attempt') }}" method="POST">
                         @csrf
                         <div class="mb-3">
@@ -78,39 +79,9 @@
                             Daftar Akun Baru
                         </a>
                     </div>
-
-                    <!-- Testing / Demo Helper -->
-                    <div class="mt-4 pt-3 border-top">
-                        <div class="text-center small text-muted mb-2 fw-semibold">
-                            <i class="bi bi-key-fill text-warning me-1"></i> Akun Pengujian Cepat:
-                        </div>
-                        <div class="d-grid gap-2">
-                            <button type="button" class="btn btn-sm text-start d-flex justify-content-between align-items-center py-2" style="background-color: var(--bb-extra-light); border: 1px solid var(--bb-border);" onclick="fillDemo('admin@bimbabravo.test', 'password')">
-                                <span style="color: var(--bb-text-primary);"><i class="bi bi-shield-check me-2" style="color: var(--bb-dark-blue);"></i> <strong>Admin</strong> (admin@bimbabravo.test)</span>
-                                <span class="badge-bimba-blue">Isi Cepat</span>
-                            </button>
-                            <button type="button" class="btn btn-sm text-start d-flex justify-content-between align-items-center py-2" style="background-color: var(--bb-extra-light); border: 1px solid var(--bb-border);" onclick="fillDemo('tutor1@bimbabravo.test', 'password')">
-                                <span style="color: var(--bb-text-primary);"><i class="bi bi-person-video3 me-2" style="color: var(--bb-blue);"></i> <strong>Tutor</strong> (tutor1@bimbabravo.test)</span>
-                                <span class="badge-bimba-blue">Isi Cepat</span>
-                            </button>
-                            <button type="button" class="btn btn-sm text-start d-flex justify-content-between align-items-center py-2" style="background-color: var(--bb-extra-light); border: 1px solid var(--bb-border);" onclick="fillDemo('ortu@bimbabravo.test', 'password')">
-                                <span style="color: var(--bb-text-primary);"><i class="bi bi-people-fill me-2" style="color: var(--bb-orange);"></i> <strong>Orang Tua</strong> (ortu@bimbabravo.test)</span>
-                                <span class="badge-bimba-orange">Isi Cepat</span>
-                            </button>
-                        </div>
-                    </div>
                 </div>
             </div>
         </div>
     </div>
 </div>
-@endsection
-
-@section('scripts')
-<script>
-    function fillDemo(email, pass) {
-        document.getElementById('email').value = email;
-        document.getElementById('password').value = pass;
-    }
-</script>
 @endsection

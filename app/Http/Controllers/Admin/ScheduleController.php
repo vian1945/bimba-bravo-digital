@@ -27,7 +27,7 @@ class ScheduleController extends Controller
             $query->where('tutor_id', $request->tutor_id);
         }
 
-        $schedules = $query->orderBy('day_of_week')->orderBy('start_time')->get();
+        $schedules = $query->chronological()->get();
         $programs = Program::where('is_active', true)->get();
         $tutors = Tutor::where('is_active', true)->with('user')->get();
 
@@ -48,7 +48,7 @@ class ScheduleController extends Controller
         $validated = $request->validate([
             'program_id' => 'required|exists:programs,id',
             'class_id' => 'nullable|exists:classes,id',
-            'tutor_id' => 'required|exists:tutors,id',
+            'tutor_id' => 'nullable|exists:tutors,id',
             'day_of_week' => 'required|in:Senin,Selasa,Rabu,Kamis,Jumat,Sabtu,Minggu',
             'start_time' => 'required|date_format:H:i',
             'end_time' => 'required|date_format:H:i|after:start_time',
@@ -59,19 +59,13 @@ class ScheduleController extends Controller
         ]);
 
         // Check for tutor schedule collision
-        $clash = Schedule::where('tutor_id', $validated['tutor_id'])
-            ->where('day_of_week', $validated['day_of_week'])
-            ->where(function ($q) use ($validated) {
-                $q->whereBetween('start_time', [$validated['start_time'], $validated['end_time']])
-                    ->orWhereBetween('end_time', [$validated['start_time'], $validated['end_time']]);
-            })
-            ->first();
+        $clash = $this->findTutorClash($validated);
 
         if ($clash) {
             return back()->withInput()->with('error', "Peringatan bentrok jadwal! Tutor yang bersangkutan telah memiliki jadwal bimbingan pada hari {$validated['day_of_week']} jam {$clash->time_range} ({$clash->subject}).");
         }
 
-        $validated['is_published'] = $request->boolean('is_published', true);
+        $validated['is_published'] = $request->boolean('is_published');
         Schedule::create($validated);
 
         return redirect()->route('admin.schedules.index')
@@ -95,21 +89,40 @@ class ScheduleController extends Controller
         $validated = $request->validate([
             'program_id' => 'required|exists:programs,id',
             'class_id' => 'nullable|exists:classes,id',
-            'tutor_id' => 'required|exists:tutors,id',
+            'tutor_id' => 'nullable|exists:tutors,id',
             'day_of_week' => 'required|in:Senin,Selasa,Rabu,Kamis,Jumat,Sabtu,Minggu',
-            'start_time' => 'required',
-            'end_time' => 'required|after:start_time',
+            'start_time' => 'required|date_format:H:i',
+            'end_time' => 'required|date_format:H:i|after:start_time',
             'subject' => 'required|string|max:255',
             'learning_mode' => 'required|in:offline,online',
             'room_or_link' => 'nullable|string|max:255',
             'is_published' => 'boolean',
         ]);
 
-        $validated['is_published'] = $request->boolean('is_published', true);
+        if ($clash = $this->findTutorClash($validated, $schedule->id)) {
+            return back()->withInput()->with('error', "Tutor sudah memiliki jadwal pada {$clash->day_of_week}, {$clash->time_range}.");
+        }
+
+        $validated['is_published'] = $request->boolean('is_published');
         $schedule->update($validated);
 
         return redirect()->route('admin.schedules.index')
             ->with('success', 'Jadwal bimbingan berhasil diperbarui.');
+    }
+
+    private function findTutorClash(array $data, ?int $exceptId = null): ?Schedule
+    {
+        if (empty($data['tutor_id'])) {
+            return null;
+        }
+
+        // Interval terbuka mengizinkan sesi berurutan, tetapi menolak semua tumpang tindih.
+        return Schedule::where('tutor_id', $data['tutor_id'])
+            ->when($exceptId, fn ($query) => $query->where('id', '!=', $exceptId))
+            ->where('day_of_week', $data['day_of_week'])
+            ->where('start_time', '<', $data['end_time'])
+            ->where('end_time', '>', $data['start_time'])
+            ->first();
     }
 
     public function destroy($id)

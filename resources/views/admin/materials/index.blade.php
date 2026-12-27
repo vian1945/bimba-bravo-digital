@@ -43,7 +43,7 @@
                                     <i class="bi bi-box-arrow-up-right me-1"></i> Buka Tautan
                                 </a>
                             @elseif($mat->file_path)
-                                <a href="{{ asset($mat->file_path) }}" target="_blank" class="btn btn-sm btn-light border py-0 px-2 text-success">
+                                <a href="{{ str_starts_with($mat->file_path, 'modul-') ? route('materials.download', $mat) : asset($mat->file_path) }}" target="_blank" class="btn btn-sm btn-light border py-0 px-2 text-success">
                                     <i class="bi bi-download me-1"></i> Unduh File
                                 </a>
                             @else

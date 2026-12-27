@@ -9,10 +9,26 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Student extends Model
 {
+    public function getRegistrationWhatsappUrlAttribute(): ?string
+    {
+        $phone = preg_replace('/\D/', '', (string) Setting::get('institution_whatsapp', config('bimba.profile.institution_whatsapp')));
+        if (str_starts_with($phone, '0')) {
+            $phone = '62'.substr($phone, 1);
+        }
+        if (! preg_match('/\A62\d{8,13}\z/', $phone)) {
+            return null;
+        }
+        $message = "Halo Admin BIMBA BRAVO, saya ingin mengonfirmasi pendaftaran.\nKode pendaftaran: ".$this->registration_number."\nNama siswa: ".$this->full_name."\nProgram: ".($this->program?->name ?? '-')."\nMohon informasi proses verifikasi selanjutnya. Terima kasih.";
+        return 'https://wa.me/'.$phone.'?text='.rawurlencode($message);
+    }
+
     use HasFactory;
 
     protected $fillable = [
         'parent_id',
+        'private_photo',
+        'import_reference',
+        'guardian_is_fictional',
         'program_id',
         'class_id',
         'registration_number',
@@ -87,7 +103,11 @@ class Student extends Model
 
     public function getGenderLabelAttribute(): string
     {
-        return $this->gender === 'L' ? 'Laki-laki' : 'Perempuan';
+        return match ($this->gender) {
+            'L' => 'Laki-laki',
+            'P' => 'Perempuan',
+            default => 'Belum diisi',
+        };
     }
 
     public function getStatusBadgeAttribute(): string

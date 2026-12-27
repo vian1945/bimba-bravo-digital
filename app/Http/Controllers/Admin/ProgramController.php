@@ -25,12 +25,12 @@ class ProgramController extends Controller
     {
         $validated = $request->validate([
             'name' => 'required|string|max:255',
-            'category' => 'required|in:calistung,sd',
+            'category' => 'required|in:calistung,sd,smp,privat_sd',
             'level_name' => 'required|string|max:100',
             'short_description' => 'required|string|max:500',
             'full_description' => 'required|string',
-            'registration_fee' => 'required|numeric|min:0',
-            'monthly_fee' => 'required|numeric|min:0',
+            'registration_fee' => 'nullable|numeric|min:0',
+            'monthly_fee' => 'nullable|numeric|min:0',
             'facilities' => 'nullable|string',
             'sessions_per_week' => 'required|integer|min:1|max:7',
             'session_duration_minutes' => 'required|integer|min:30|max:180',
@@ -61,12 +61,12 @@ class ProgramController extends Controller
 
         $validated = $request->validate([
             'name' => 'required|string|max:255',
-            'category' => 'required|in:calistung,sd',
+            'category' => 'required|in:calistung,sd,smp,privat_sd',
             'level_name' => 'required|string|max:100',
             'short_description' => 'required|string|max:500',
             'full_description' => 'required|string',
-            'registration_fee' => 'required|numeric|min:0',
-            'monthly_fee' => 'required|numeric|min:0',
+            'registration_fee' => 'nullable|numeric|min:0',
+            'monthly_fee' => 'nullable|numeric|min:0',
             'facilities' => 'nullable|string',
             'sessions_per_week' => 'required|integer|min:1|max:7',
             'session_duration_minutes' => 'required|integer|min:30|max:180',

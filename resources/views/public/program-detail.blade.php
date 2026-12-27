@@ -32,44 +32,30 @@
 
                 <hr class="my-4" style="border-color: var(--bb-border);">
 
-                <h5 class="fw-bold mb-3" style="color: var(--bb-text-primary);"><i class="bi bi-star-fill me-2" style="color: var(--bb-yellow);"></i> Fasilitas & Layanan Siswa</h5>
-                <ul class="list-group list-group-flush mb-4">
-                    @foreach($program->facilities_list as $f)
-                        <li class="list-group-item px-0 d-flex align-items-center gap-2 border-0" style="color: var(--bb-text-secondary);">
-                            <i class="bi bi-check-circle-fill text-success fs-5"></i>
-                            <span>{{ $f }}</span>
-                        </li>
-                    @endforeach
-                </ul>
-
-                <hr class="my-4" style="border-color: var(--bb-border);">
-
                 <h5 class="fw-bold mb-3" style="color: var(--bb-text-primary);"><i class="bi bi-calendar-week-fill me-2" style="color: var(--bb-blue);"></i> Jadwal Bimbingan Tersedia</h5>
                 @if($schedules->count() > 0)
-                    <div class="table-responsive">
-                        <table class="table table-hover align-middle small border rounded-3 overflow-hidden">
-                            <thead style="background-color: var(--bb-extra-light);">
-                                <tr>
-                                    <th>Hari</th>
-                                    <th>Waktu Belajar</th>
-                                    <th>Materi / Fokus</th>
-                                    <th>Tutor Pembimbing</th>
-                                    <th>Mode</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                @foreach($schedules as $sched)
-                                    <tr>
-                                        <td class="fw-bold" style="color: var(--bb-blue);">{{ $sched->day_of_week }}</td>
-                                        <td>{{ $sched->time_range }}</td>
-                                        <td>{{ $sched->subject }}</td>
-                                        <td>{{ $sched->tutor->user->name ?? '-' }}</td>
-                                        <td><span class="badge-bimba-blue">{{ strtoupper($sched->learning_mode) }}</span></td>
-                                    </tr>
+                    @foreach($schedules->groupBy('day_of_week') as $day => $daySchedules)
+                        @php
+                            $sessions = $daySchedules->groupBy(fn ($item) => json_encode([$item->start_time, $item->end_time, $item->subject, $item->tutor_id, $item->learning_mode]));
+                        @endphp
+                        <details class="program-day mb-2">
+                            <summary class="fw-semibold p-3">{{ $day }} <span class="small fw-normal text-secondary ms-2">{{ $sessions->count() }} sesi · lihat jadwal</span></summary>
+                            <div class="px-3 pb-2">
+                                @foreach($sessions as $session)
+                                    @php($sched = $session->first())
+                                    <div class="py-2 border-top">
+                                        <div class="d-flex flex-wrap justify-content-between gap-2">
+                                            <strong>{{ $sched->time_range }}</strong>
+                                            <span class="small text-secondary">{{ $sched->learning_mode === 'offline' ? 'Tatap muka' : 'Online' }}</span>
+                                        </div>
+                                        <div class="small mt-1">{{ $session->pluck('bimbaClass.name')->filter()->unique()->join(', ') }}</div>
+                                        <div class="small text-secondary mt-1">{{ $sched->subject }}@if($sched->tutor) · {{ $sched->tutor->user->name }}@endif</div>
+                                    </div>
                                 @endforeach
-                            </tbody>
-                        </table>
-                    </div>
+                            </div>
+                        </details>
+                    @endforeach
+                    <style>.program-day { border:1px solid var(--bb-border); border-radius:12px; background:#fff; } .program-day summary { cursor:pointer; color:var(--bb-dark-blue); } .program-day[open] summary { background:var(--bb-extra-light); border-radius:12px 12px 0 0; }</style>
                 @else
                     <p class="text-muted small">Jadwal bimbingan untuk kelompok baru akan disesuaikan saat pendaftaran.</p>
                 @endif
@@ -83,28 +69,30 @@
                 <div class="p-3 rounded-4 mb-4" style="background-color: var(--bb-extra-light); border: 1.5px solid var(--bb-border);">
                     <div class="d-flex justify-content-between mb-2 small text-secondary">
                         <span>Biaya Pendaftaran:</span>
-                        <strong style="color: var(--bb-text-primary);">{{ $program->registration_fee > 0 ? 'Rp ' . number_format($program->registration_fee, 0, ',', '.') : 'Gratis' }}</strong>
+                        <strong style="color: var(--bb-text-primary);">{{ $program->registration_fee_label }}</strong>
                     </div>
                     <div class="d-flex justify-content-between mb-2 small text-secondary">
                         <span>SPP Bulanan:</span>
-                        <strong class="fs-5" style="color: var(--bb-blue);">Rp {{ number_format($program->monthly_fee, 0, ',', '.') }}</strong>
+                        <strong class="fs-5" style="color: var(--bb-blue);">{{ $program->monthly_fee_label }}</strong>
                     </div>
                     <div class="d-flex justify-content-between small text-secondary">
                         <span>Frekuensi:</span>
-                        <span>{{ $program->sessions_per_week }}x / Minggu ({{ $program->session_duration_minutes }} menit)</span>
+                        <span>{{ $program->sessions_per_week ? $program->sessions_per_week.'x / Minggu' : 'Konfirmasi admin' }}@if($program->session_duration_minutes) ({{ $program->session_duration_minutes }} menit)@endif</span>
                     </div>
                 </div>
 
                 <div class="p-3 rounded-3 mb-4 small" style="background-color: var(--bb-light-blue); border: 1px solid rgba(0, 150, 199, 0.3); color: var(--bb-text-primary);">
-                    <i class="bi bi-info-circle-fill me-1" style="color: var(--bb-blue);"></i> Biaya di atas sudah termasuk seluruh modul cetak, evaluasi berkala, dan akses E-Rapor digital.
+                    <i class="bi bi-info-circle-fill me-1" style="color: var(--bb-blue);"></i> Konfirmasikan rincian biaya dan fasilitas program kepada Bimba Bravo.
                 </div>
 
                 <div class="d-grid gap-2">
+                    @if($program->registration_fee !== null)
                     <a href="{{ route('public.registration', ['program' => $program->id]) }}" class="btn btn-bimba-primary py-2 fw-bold">
                         <i class="bi bi-pencil-square"></i> Daftar Program Ini
                     </a>
-                    <a href="https://wa.me/6281234567890?text=Halo%20BIMBA%20BRAVO,%20saya%20tertarik%20dengan%20{{ urlencode($program->name) }}" target="_blank" class="btn btn-bimba-outline-blue py-2">
-                        <i class="bi bi-whatsapp"></i> Tanya via WhatsApp
+                    @endif
+                    <a href="{{ $contactUrl }}" target="_blank" class="btn btn-bimba-outline-blue py-2">
+                        <i class="bi bi-whatsapp"></i> Hubungi Bimba Bravo
                     </a>
                 </div>
             </div>

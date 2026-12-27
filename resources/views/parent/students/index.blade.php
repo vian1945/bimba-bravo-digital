@@ -8,6 +8,9 @@
         <h3 class="fw-bold mb-1"><i class="bi bi-people text-primary me-2"></i>Daftar Anak Saya</h3>
         <p class="text-muted mb-0">Informasi data anak yang terdaftar di bimbingan belajar BIMBA BRAVO Digital.</p>
     </div>
+    <a href="{{ route('public.registration') }}" class="btn btn-bimba-primary">
+        <i class="bi bi-person-plus me-1"></i> {{ $students->isEmpty() ? 'Daftarkan Anak' : 'Daftarkan Anak Lain' }}
+    </a>
 </div>
 
 <div class="row g-4">

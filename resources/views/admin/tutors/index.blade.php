@@ -30,7 +30,7 @@
                     <tr>
                         <td class="ps-4">
                             <div class="d-flex align-items-center gap-3">
-                                <img src="{{ $tut->photo ?: 'https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=150&q=80' }}" class="rounded-circle border" style="width: 44px; height: 44px; object-fit: cover;">
+                                <img src="{{ $tut->photo_url ?: 'https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=150&q=80' }}" class="rounded-circle border" style="width: 44px; height: 44px; object-fit: cover;">
                                 <div>
                                     <div class="fw-bold text-dark">{{ $tut->user->name }}</div>
                                     <small class="text-muted">{{ $tut->user->email }} ({{ $tut->user->phone ?? '-' }})</small>

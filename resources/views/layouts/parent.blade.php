@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'Portal Orang Tua & Siswa') - BIMBA BRAVO Digital</title>
     <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="{{ asset('images/logo-bimba-bravo.svg') }}">
+    <link rel="icon" type="image/svg+xml" href="{{ asset('images/logo-bimba-bravo.svg').'?v='.filemtime(public_path('images/logo-bimba-bravo.svg')) }}">
     <!-- Google Fonts: Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,7 +15,7 @@
     <!-- Bootstrap Icons -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <!-- BIMBA BRAVO Theme CSS -->
-    <link rel="stylesheet" href="{{ asset('css/bimba-theme.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/bimba-theme.css').'?v='.filemtime(public_path('css/bimba-theme.css')) }}">
 
     <style>
         :root {
@@ -154,14 +154,14 @@
     </style>
     @yield('styles')
 </head>
-<body>
+<body class="parent-portal">
 
     <!-- Sidebar Samping Kiri (Parent Portal) -->
     <aside class="parent-sidebar" id="parentSidebar">
         <!-- Brand Header -->
         <div class="brand-header d-flex align-items-center justify-content-between">
             <a href="{{ route('parent.dashboard') }}" class="text-decoration-none d-flex align-items-center gap-2">
-                <img src="{{ asset('images/logo-bimba-bravo-white.svg') }}" height="32" alt="BIMBA BRAVO">
+                <img src="{{ asset('images/logo-bimba-bravo-white.svg').'?v='.filemtime(public_path('images/logo-bimba-bravo-white.svg')) }}" height="32" alt="BIMBA BRAVO">
             </a>
             <button class="btn btn-sm text-white-50 d-lg-none" id="sidebarCloseBtn">
                 <i class="bi bi-x-lg"></i>
@@ -196,7 +196,7 @@
                 <i class="bi bi-patch-check-fill"></i> Piagam & Sertifikat
             </a>
             <a href="{{ route('parent.materials.index') }}" class="nav-link {{ request()->routeIs('parent.materials*') ? 'active' : '' }}">
-                <i class="bi bi-journal-text"></i> Materi & Worksheet
+                <i class="bi bi-journal-text"></i> Belajar & Modul
             </a>
 
             <!-- Nav Section: Administrasi & Lainnya -->
@@ -291,10 +291,6 @@
 
             <!-- Topbar Right Actions (Compact & Single-Line) -->
             <div class="d-flex align-items-center gap-2 flex-nowrap">
-                <a href="{{ route('public.registration') }}" class="btn btn-bimba-primary btn-sm px-3 shadow-sm text-nowrap d-inline-flex align-items-center gap-1" style="white-space: nowrap;">
-                    <i class="bi bi-plus-circle"></i> <span>Daftar Siswa</span>
-                </a>
-
                 <a href="{{ route('home') }}" class="btn btn-light btn-sm rounded-circle border p-0 d-none d-sm-inline-flex align-items-center justify-content-center" style="width: 36px; height: 36px;" title="Ke Beranda Website" target="_blank">
                     <i class="bi bi-globe text-secondary"></i>
                 </a>
@@ -320,7 +316,6 @@
                         <i class="bi bi-chevron-down small text-muted" style="font-size: 0.7rem;"></i>
                     </button>
                     <ul class="dropdown-menu dropdown-menu-end shadow-md border-0 rounded-4 mt-2">
-                        <li><a class="dropdown-item py-2 fw-semibold" href="{{ route('public.registration') }}" style="color: var(--bb-orange);"><i class="bi bi-pencil-square me-2"></i> Daftar Siswa Baru</a></li>
                         <li><a class="dropdown-item py-2" href="{{ route('home') }}"><i class="bi bi-house-door me-2"></i> Halaman Publik & Modul</a></li>
                         <li><hr class="dropdown-divider"></li>
                         <li><a class="dropdown-item py-2" href="{{ route('parent.students.index') }}"><i class="bi bi-people me-2"></i> Profil Anak</a></li>
@@ -390,6 +385,14 @@
     <!-- Sidebar Mobile Toggle Script -->
     <script>
         document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('.mobile-records').forEach(table => {
+                const labels = Array.from(table.querySelectorAll('thead th'), th => th.textContent.trim());
+                table.querySelectorAll('tbody tr').forEach(row => {
+                    Array.from(row.cells).forEach((cell, index) => {
+                        if (!cell.hasAttribute('colspan')) cell.dataset.label = labels[index] || '';
+                    });
+                });
+            });
             const sidebar = document.getElementById('parentSidebar');
             const toggleBtn = document.getElementById('sidebarToggleBtn');
             const closeBtn = document.getElementById('sidebarCloseBtn');

@@ -25,6 +25,5 @@
   <g id="brand-text">
     <text x="112" y="48" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif" font-weight="900" font-size="44" fill="#FFFFFF" letter-spacing="1">BIMBA</text>
     <text x="114" y="76" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif" font-weight="800" font-size="21" fill="#FF8A00" letter-spacing="8.5">BRAVO</text>
-    <circle cx="236" cy="69" r="3.2" fill="#FF8A00"/>
   </g>
 </svg>
